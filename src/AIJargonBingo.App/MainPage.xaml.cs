@@ -248,13 +248,13 @@ public sealed partial class MainPage : Page
         }
 
         _engine.Start(level, mode);
-        ShowBoard();
+        ShowBoard(focusClue: true);
         await SaveAsync();
     }
 
     private async void Featured_Click(object sender, RoutedEventArgs e) => await StartRoundAsync(_featuredLevel, GameMode.Classic);
     private async void Level_Click(object sender, RoutedEventArgs e) => await StartRoundAsync((int)((Button)sender).Tag, GameMode.Classic);
-    private void Continue_Click(object sender, RoutedEventArgs e) => ShowBoard();
+    private void Continue_Click(object sender, RoutedEventArgs e) => ShowBoard(focusClue: true);
     private void BackToPlay_Click(object sender, RoutedEventArgs e) => ShowPlay();
     private void Navigation_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
     {
@@ -357,7 +357,8 @@ public sealed partial class MainPage : Page
             _tileButtons.Add(button);
         }
 
-        if (focusClue) ClueText.Focus(FocusState.Programmatic);
+        if (focusClue)
+            (round.Phase == RoundPhase.Explained ? FeedbackText : ClueText).Focus(FocusState.Programmatic);
     }
 
     private async void Tile_Click(object sender, RoutedEventArgs e)

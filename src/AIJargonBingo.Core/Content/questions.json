@@ -220,7 +220,7 @@
       "term": "Transcription",
       "clue": "Quel outil convertit les paroles d’une réunion en texte ?",
       "hint": "Il écrit ce qui est dit.",
-      "explanation": "Un outil de transcription produit un texte. Vérifie les noms et les chiffres."
+      "explanation": "Un outil de transcription produit une transcription provisoire. Vérifie les noms et les chiffres."
     }
   },
   {
@@ -556,7 +556,7 @@
       "term": "Contrôle humain",
       "clue": "Quelle étape demande à une personne de contrôler le travail de l’IA avant validation ?",
       "hint": "Une personne prend la décision finale.",
-      "explanation": "Un professeur qui relit un quiz généré effectue un contrôle humain."
+      "explanation": "Un professeur qui vérifie les réponses d’un quiz généré effectue un contrôle humain."
     }
   },
   {
@@ -662,7 +662,7 @@
       "term": "Plan",
       "clue": "What is an ordered set of steps toward a goal?",
       "hint": "It lays out what to do first and next.",
-      "explanation": "Check calendars, compare times and draft an invitation form a plan."
+      "explanation": "Checking calendars, comparing times and drafting an invitation form a plan."
     },
     "fr": {
       "term": "Plan",

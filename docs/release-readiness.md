@@ -154,6 +154,30 @@ been supplied. Do not publish until the open decisions and checks below are reso
   `dotnet build src\AIJargonBingo.App\AIJargonBingo.App.csproj --configuration Release -p:Platform=x64 -r win-x64 -p:SelfContained=true`;
   `dotnet test tests\AIJargonBingo.Tests\AIJargonBingo.Tests.csproj --configuration Release`
   passed 41 tests with no failures or skips.
+- In the issue #3 follow-up on the same Windows build and 150% scaling,
+  starting or resuming a round could return focus to the title bar. After the
+  fix, UI Automation confirmed focus on the clue for a new round and a resumed
+  unanswered round, and on the feedback for a resumed explained answer.
+  French board, glossary search, progress, settings, results and sharing were
+  inspected at approximately 700-by-800 physical pixels; navigation overflow
+  exposed the localized settings item. This is representative, not exhaustive
+  French expansion or keyboard-only coverage. A further keyboard traversal
+  attempt was blocked because the app was not foreground.
+- UI Automation live-region events were observed for an English hint, correct
+  feedback and score, and a French next clue, incorrect feedback and score.
+  Localized control names were also exposed. Events do not establish that Narrator
+  spoke them or that their timing is usable with a screen reader.
+- All 45 English/French entries were read for cross-language consistency, and
+  each term, clue, hint and explanation was checked for nonempty content. The
+  resource files had matching keys. The French transcription and quiz-answer
+  explanations were aligned with English, and an English plan explanation was
+  corrected grammatically. This does not replace a qualified human translation,
+  example or reference review.
+- The follow-up build
+  `dotnet build src\AIJargonBingo.App\AIJargonBingo.App.csproj --configuration Release -p:Platform=x64 -r win-x64 -p:SelfContained=true --no-restore`
+  passed with zero warnings and errors; the focused content test command
+  `dotnet test tests\AIJargonBingo.Tests\AIJargonBingo.Tests.csproj --configuration Release --filter FullyQualifiedName~ContentTests --no-restore`
+  passed 6 tests.
 - Physical touchscreen testing and Narrator speech were not performed; a
   synthetic touch attempt failed without diagnostic output. System contrast,
   200% Windows text size and reduced-motion configurations were not changed on
@@ -176,7 +200,7 @@ been supplied. Do not publish until the open decisions and checks below are reso
   package/signing requirements through the authorized release workflow.
 - Complete the remaining native combinations and Classic win lines on real
   devices; the rule and save tests and representative native playthroughs above
-  do not replace that coverage. Check French expansion.
+  do not replace that coverage. Check French expansion across configurations.
 - Check keyboard-only play and focus, Narrator announcements, touch, high
   contrast, 200% Windows text size, window resizing and reduced-motion behavior
   on real configurations.
