@@ -228,11 +228,12 @@ been supplied. Do not publish until the open decisions and checks below are reso
   destination-page behavior and that sharing occurs only on request.
 - Repeat copy and exported 1200×630 PNG checks at other DPI settings.
 - Validate all 45 bilingual content entries, examples and named references with
-  a human reviewer. After all remaining issues and assets are finished, capture
-  a final screenshot folder covering a representative tour of Play and level
-  selection, gameplay through one complete level, wrong-answer and hint
-  feedback, results, sharing, glossary, progress and settings; include
-  representative English/French and Classic/Full Board views.
+  a human reviewer. The [native screenshot tour](screenshots/playthrough/README.md)
+  records the merged release-icon build, a complete English level 1 Classic
+  round at 85/100 (one hint and one wrong answer), sharing previews, glossary,
+  progress, settings and representative French/Light views. It does not include
+  Full Board gameplay or a French gameplay round; see its index for exact
+  capture conditions and omissions.
 
 ## Draft listing copy
 
