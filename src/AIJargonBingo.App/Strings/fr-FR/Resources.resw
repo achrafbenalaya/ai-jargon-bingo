@@ -8,6 +8,9 @@
   <data name="Glossary" xml:space="preserve"><value>Lexique</value></data>
   <data name="Progress" xml:space="preserve"><value>Progression</value></data>
   <data name="Settings" xml:space="preserve"><value>Paramètres</value></data>
+  <data name="Sound" xml:space="preserve"><value>Sons du jeu</value></data>
+  <data name="SoundOn" xml:space="preserve"><value>Activés</value></data>
+  <data name="SoundOff" xml:space="preserve"><value>Désactivés</value></data>
   <data name="Loading" xml:space="preserve"><value>Chargement des questions...</value></data>
   <data name="LoadError" xml:space="preserve"><value>Impossible de charger les questions</value></data>
   <data name="Retry" xml:space="preserve"><value>Réessayer</value></data>

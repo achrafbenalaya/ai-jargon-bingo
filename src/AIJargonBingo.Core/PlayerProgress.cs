@@ -6,6 +6,7 @@ public sealed class PlayerProgress
     public string ContentVersion { get; set; } = "1";
     public string Language { get; set; } = "en-US";
     public string Theme { get; set; } = "System";
+    public bool SoundEnabled { get; set; }
     public int HighestUnlockedLevel { get; set; } = 1;
     public Dictionary<int, int?> BestClassic { get; set; } = CreateEmptyScores();
     public Dictionary<int, int?> BestFull { get; set; } = CreateEmptyScores();

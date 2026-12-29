@@ -11,6 +11,24 @@ public sealed class SaveTests : IDisposable
 
     public SaveTests() => Directory.CreateDirectory(_directory);
 
+    [Fact]
+    public async Task SoundSettingPersistsAndOlderSavesDefaultToOff()
+    {
+        var store = new LocalProgressStore(_directory);
+        await store.SaveAsync(new PlayerProgress { SoundEnabled = true });
+        var loaded = await store.LoadAsync(_catalog);
+        Assert.Equal(ProgressLoadStatus.Loaded, loaded.Status);
+        Assert.True(loaded.Progress.SoundEnabled);
+
+        var path = Path.Combine(_directory, "progress.json");
+        var json = System.Text.Json.Nodes.JsonNode.Parse(await File.ReadAllTextAsync(path))!.AsObject();
+        json.Remove("soundEnabled");
+        await File.WriteAllTextAsync(path, json.ToJsonString());
+        loaded = await store.LoadAsync(_catalog);
+        Assert.Equal(ProgressLoadStatus.Loaded, loaded.Status);
+        Assert.False(loaded.Progress.SoundEnabled);
+    }
+
     [Theory]
     [InlineData("wrong")]
     [InlineData("hint")]
