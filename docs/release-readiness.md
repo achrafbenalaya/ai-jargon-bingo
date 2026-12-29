@@ -76,8 +76,11 @@ been supplied. Do not publish until the open decisions and checks below are reso
    normal gameplay start no browser or AI process and produce no live-AI call.
    If the written brief bans even transitive SDK interop files rather than
    browser runtime or usage, only the author of that brief can decide it.
-4. Review the template icons and assets, replace any that are not appropriate
-   original release assets, and check trademarks and the product name.
+4. Newly generated app-icon artwork now replaces the crossed-box placeholders
+   across the desktop icon, package logos and splash/tile artwork; its 1024px
+   source is `src\AIJargonBingo.App\Assets\AppIcon.Source.png`. This does not
+   clear product-name or trademark rights; obtain the authorized owner's
+   approval before publishing.
 5. Determine the Store account, markets, category, ratings and IARC responses
    based on the actual product. Complete identity, legal and policy reviews.
 6. Resolve the missing symbols-package prerequisite if symbols are required.
@@ -235,23 +238,23 @@ been supplied. Do not publish until the open decisions and checks below are reso
 
 ### English
 
-Learn AI vocabulary one clue at a time. Match terms in a row, column or diagonal,
-then try the full board. Explore five levels with 45 examples covering AI basics,
-tools, prompts, checking answers and agents. Review explanations, search the
-glossary and optionally copy or save a scorecard. Play in English or French
-without an in-game account. External sites need internet access and may require
-sign-in. Confirm offline behavior on a clean device before publishing.
+Learn AI vocabulary, one clue at a time. Match terms in a row, column or diagonal
+to score a bingo, then take on the full board. Explore five levels with 45
+examples covering AI basics, tools, prompts, checking answers and agents. Read
+explanations, search the glossary, and optionally copy or save a scorecard. Play
+in English or French, with no in-game account. External links open only when
+selected and may require an internet connection or account.
 
 ### Français
 
-Découvre le vocabulaire de l’IA, un indice à la fois. Aligne des termes en
-ligne, en colonne ou en diagonale, puis essaie la grille complète. Explore cinq
-niveaux et 45 exemples sur les bases de l’IA, les outils, les prompts, la
-vérification des réponses et les agents. Consulte les explications et le
-lexique, puis copie ou enregistre ton score si tu le souhaites. Joue en français
-ou en anglais sans compte dans le jeu. Les sites externes nécessitent Internet et
-peuvent demander une connexion. Vérifier le fonctionnement hors ligne sur un
-appareil vierge avant publication.
+Découvre le vocabulaire de l’IA, un indice à la fois. Aligne des termes sur une
+ligne, une colonne ou une diagonale pour faire un bingo, puis relève le défi de
+la grille complète. Explore cinq niveaux et 45 exemples sur les bases de l’IA,
+les outils, les prompts, la vérification des réponses et les agents. Lis les
+explications, cherche dans le glossaire et, si tu le souhaites, copie ou
+enregistre ta carte de score. Joue en français ou en anglais, sans compte dans
+le jeu. Les liens externes ne s’ouvrent que si tu les sélectionnes et peuvent
+nécessiter une connexion Internet ou un compte.
 
 ## Draft certification notes
 
