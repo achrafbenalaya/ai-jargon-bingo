@@ -84,6 +84,7 @@
   <data name="ResetMessage" xml:space="preserve"><value>Les scores, les paramètres et la partie en cours seront effacés.</value></data>
   <data name="Cancel" xml:space="preserve"><value>Annuler</value></data>
   <data name="SaveWarning" xml:space="preserve"><value>La progression n’a pas pu être enregistrée. Tu peux continuer à jouer, mais les changements risquent d’être perdus.</value></data>
+  <data name="SaveErrorCode" xml:space="preserve"><value>Code d’erreur : {0}.</value></data>
   <data name="RecoveredRound" xml:space="preserve"><value>La partie enregistrée était invalide et a été effacée. Tes scores et paramètres sont conservés.</value></data>
   <data name="CorruptTitle" xml:space="preserve"><value>Impossible de lire la progression enregistrée</value></data>
   <data name="CorruptMessage" xml:space="preserve"><value>La sauvegarde endommagée a été conservée séparément. Recommencer à zéro ?</value></data>

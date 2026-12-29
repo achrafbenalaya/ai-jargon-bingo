@@ -106,14 +106,16 @@ been supplied. Do not publish until the open decisions and checks below are reso
   save location. The native app preserved it as a corrupt file and displayed a
   recovery dialog. Separately, an exclusive file lock on that identity's
   progress file caused a native save warning; this is not an ACL-denial test.
-  In French, the warning included the English system error "Access to the path
-  is denied."; this mixed-language error detail remains unresolved.
-  The test progress was backed up and restored after these checks. Denied
-  clipboard access, offline gameplay/sharing and failed browser launch were not
-  exercised on the shared machine.
+  The original French warning included an English system error. After the fix,
+  repeating the locked-file check in the native French UI showed a localized
+  warning and diagnostic code `0x80070005`, without the system message or path.
+  English and French warning formatting is covered by automated tests.
+  The test progress was backed up and restored after these checks. ACL-denied
+  saves, denied clipboard access, offline gameplay/sharing, failed browser
+  launch and other DPI settings remain unverified.
 - The Release test command
   `dotnet test tests\AIJargonBingo.Tests\AIJargonBingo.Tests.csproj --configuration Release`
-  passed 42 tests with none failed or skipped. The added save/reload integration
+  passed 46 tests with none failed or skipped. The added save/reload integration
   test completes both modes sequentially on every level, checking unlocks,
   scores and persisted progress. The Release build command
   `dotnet build src\AIJargonBingo.App\AIJargonBingo.App.csproj --configuration Release -p:Platform=x64 -r win-x64 -p:SelfContained=true`

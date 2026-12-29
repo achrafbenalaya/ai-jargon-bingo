@@ -24,7 +24,10 @@
 
   <ItemGroup>
     <None Include="..\..\src\AIJargonBingo.Core\Content\questions.json" Link="Content\questions.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\src\AIJargonBingo.App\Strings\en-US\Resources.resw" Link="Strings\en-US\Resources.resw" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\src\AIJargonBingo.App\Strings\fr-FR\Resources.resw" Link="Strings\fr-FR\Resources.resw" CopyToOutputDirectory="PreserveNewest" />
     <Compile Include="..\..\src\AIJargonBingo.App\Services\LocalProgressStore.cs" Link="LocalProgressStore.cs" />
+    <Compile Include="..\..\src\AIJargonBingo.App\Services\SaveWarning.cs" Link="SaveWarning.cs" />
     <Compile Include="..\..\src\AIJargonBingo.App\Services\ShareContent.cs" Link="ShareContent.cs" />
   </ItemGroup>
 

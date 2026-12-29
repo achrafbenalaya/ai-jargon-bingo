@@ -102,7 +102,7 @@ public sealed partial class MainPage : Page
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
-            SetWarning($"{T("SaveWarning")} {exception.Message}");
+            SetWarning(SaveWarning.Format(T("SaveWarning"), T("SaveErrorCode"), exception));
         }
     }
 
