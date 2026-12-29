@@ -122,6 +122,44 @@ public sealed class SaveTests : IDisposable
         await Assert.ThrowsAsync<DirectoryNotFoundException>(() => store.SaveAsync(new PlayerProgress()));
     }
 
+    [Fact]
+    public async Task LockedSaveIsUnavailableAndCanBeReadAfterUnlocking()
+    {
+        var store = new LocalProgressStore(_directory);
+        await store.SaveAsync(new PlayerProgress { Language = "fr-FR" });
+
+        using (File.Open(Path.Combine(_directory, "progress.json"), FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+        {
+            var unavailable = await store.LoadAsync(_catalog);
+            Assert.Equal(ProgressLoadStatus.Unavailable, unavailable.Status);
+        }
+
+        var loaded = await store.LoadAsync(_catalog);
+        Assert.Equal(ProgressLoadStatus.Loaded, loaded.Status);
+        Assert.Equal("fr-FR", loaded.Progress.Language);
+    }
+
+    [Fact]
+    public async Task LockedTemporaryFilePreservesSaveAndAllowsRetry()
+    {
+        var store = new LocalProgressStore(_directory);
+        await store.SaveAsync(new PlayerProgress { Language = "fr-FR" });
+        var updated = new PlayerProgress { Language = "en-US" };
+
+        using (File.Open(Path.Combine(_directory, "progress.json.tmp"), FileMode.Create, FileAccess.ReadWrite, FileShare.None))
+        {
+            await Assert.ThrowsAnyAsync<IOException>(() => store.SaveAsync(updated));
+            var loaded = await store.LoadAsync(_catalog);
+            Assert.Equal(ProgressLoadStatus.Loaded, loaded.Status);
+            Assert.Equal("fr-FR", loaded.Progress.Language);
+        }
+
+        await store.SaveAsync(updated);
+        var retried = await store.LoadAsync(_catalog);
+        Assert.Equal(ProgressLoadStatus.Loaded, retried.Status);
+        Assert.Equal("en-US", retried.Progress.Language);
+    }
+
     [Theory]
     [InlineData("en-US", false, "Error code: 0x80070020.")]
     [InlineData("en-US", true, "Error code: 0x80070005.")]
