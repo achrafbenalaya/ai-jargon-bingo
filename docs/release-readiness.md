@@ -6,30 +6,48 @@ been supplied. Do not publish until the open decisions and checks below are reso
 
 ## Observed package and verification
 
-- Release x64 app build passed with no warnings after replacing reflection-based
-  JSON serialization with source-generated metadata. The first build reported
-  seven IL2026 trimming warnings; these are no longer reported.
-- Release tests: 41 passed, none failed or skipped. The locally registered Release
-  build loaded questions and prior progress, saved a hint, and restored its 95/100
-  score and hint after restart. This is not a clean-device installation test.
-- An unsigned local test MSIX was produced at
-  `src\AIJargonBingo.App\AppPackages\AIJargonBingo.App_1.0.0.0_x64_Test\AIJargonBingo.App_1.0.0.0_x64.msix`.
-  This generated, ignored build artifact is not a signed Store upload. Packaging
-  warned that `mspdbcmf.exe` was not found and did not generate a symbols package.
+- The x64 Release app build passed with zero warnings and errors using
+  `dotnet build src\AIJargonBingo.App\AIJargonBingo.App.csproj --configuration Release -p:Platform=x64 -r win-x64 -p:SelfContained=true`.
+  Release tests passed: 41 passed, none failed or skipped, using
+  `dotnet test tests\AIJargonBingo.Tests\AIJargonBingo.Tests.csproj --configuration Release`.
+  The locally registered Release build previously loaded questions and prior
+  progress, saved a hint, and restored its 95/100 score and hint after restart.
+  These checks are not a clean-device installation test.
+- An unsigned local x64 test bundle was produced at
+  `src\AIJargonBingo.App\AppPackages\AIJargonBingo.App_1.0.0.0_Test\AIJargonBingo.App_1.0.0.0_x64.msixbundle`;
+  it contains `AIJargonBingo.App_1.0.0.0_x64.msix`. The package build used
+  `dotnet build src\AIJargonBingo.App\AIJargonBingo.App.csproj --configuration Release -p:Platform=x64 -r win-x64 -p:SelfContained=true -p:GenerateAppxPackageOnBuild=true -p:AppxPackageSigningEnabled=false`.
+  It succeeded with no errors; packaging warned that `mspdbcmf.exe` was not
+  found and did not generate a symbols package. This ignored build output is
+  not a signed Store upload.
 - The package manifest declares x64, Windows Desktop and Universal minimum
   `10.0.17763.0`, `Microsoft.WindowsAppRuntime.2` minimum `2.7.2.0`,
-  English and French resources, and the capabilities `runFullTrust` and
-  `systemAIModels`. Its application entry point is full trust. Confirm actual OS
-  and dependency support on clean machines; declared minimums are not evidence
-  of successful installation.
-- The archive contains WebView2 interop/loader files and registers a WebView2
-  activatable class, plus a Windows AI Machine Learning DLL. The WinUI package
-  declares a transitive WebView2 dependency. No app-level WebView or AI-model
-  call was found in the reviewed source. **Review and resolve the package
-  components and `systemAIModels` capability against the brief's no-WebView,
-  no-browser-runtime and no-live-AI requirements before release.** Their
-  presence does not establish that the app invokes them, and absence of a full
-  browser runtime from this archive does not establish clean-device compliance.
+  English and French resources, and the `runFullTrust` capability. The unused
+  `systemAIModels` capability was removed: no app-level Windows AI/ML or
+  generated-model API use was found in the reviewed app, core, or test source.
+  The application entry point is full trust. Confirm actual OS and dependency
+  support on clean machines; declared minimums are not evidence of successful
+  installation.
+- `dotnet list src\AIJargonBingo.App\AIJargonBingo.App.csproj package --include-transitive`
+  shows the resolved `Microsoft.WindowsAppSDK` 2.7.2 graph includes
+  `Microsoft.WindowsAppSDK.AI`, `.ML`, `.Search`, `.Widgets`, and `.WinUI`.
+  The `.WinUI` package declares `Microsoft.Web.WebView2` 1.0.3719.77 as a
+  dependency; the `.ML` package declares `Microsoft.Windows.AI.MachineLearning`
+  2.5.103 as a dependency. No app-level WebView or Windows AI/ML API use was
+  found in the reviewed source. Inspection of the generated bundle's nested
+  MSIX found `Microsoft.Web.WebView2.Core.winmd`, `Microsoft.Web.WebView2.Core.dll`,
+  `WebView2Loader.dll`, and `Microsoft.Windows.AI.MachineLearning.dll`; it did
+  not contain `msedgewebview2.exe`. Its generated manifest has the
+  `Microsoft.WindowsAppRuntime.2` dependency at minimum `2.7.2.0` and only the
+  `runFullTrust` capability. These package relationships establish why the
+  dependencies are present in the resolved graph, but do not establish that
+  app code invokes them, that the full browser runtime is bundled, or that a
+  clean device has no WebView2 runtime.
+  **The transitive WebView2 and Windows AI/ML components remain unresolved
+  against the brief's no-WebView/browser-runtime and no-live-AI requirements.**
+  They were not stripped from the Windows App SDK package: no supported,
+  behavior-preserving exclusion was established, and package metadata alone
+  cannot demonstrate that removing them would preserve WinUI behavior.
 - The manifest still contains template identity and display values, including
   `CN=AppPublisher`. These are not verified publisher credentials. The Store
   product ID is unconfigured; shared text contains no Store URL.
@@ -41,9 +59,12 @@ been supplied. Do not publish until the open decisions and checks below are reso
 2. Publish and verify the actual privacy policy at a stable public URL; it is
    **not published for now**. Supply the real URL to the Store. The app currently
    links to a localized in-app notice, not a published policy.
-3. Review the generated manifest, unnecessary AI capability and transitive
-   WebView2/AI components against the product restrictions; decide on a
-   compliant dependency and capability configuration and re-test the package.
+3. The unused `systemAIModels` capability has been removed. Before release,
+   resolve whether the product restrictions prohibit the transitive WebView2
+   and Windows AI/ML package components themselves or their use at runtime.
+   The current package graph proves the dependency edges, not runtime use,
+   clean-device behavior, or a supported way to remove the packages without
+   affecting WinUI. Re-test any approved dependency/configuration change.
 4. Review the template icons and assets, replace any that are not appropriate
    original release assets, and check trademarks and the product name.
 5. Determine the Store account, markets, category, ratings and IARC responses
@@ -112,9 +133,11 @@ appareil vierge avant publication.
   X open only when selected. The player supplies any pasted text or attachment.
 - Switch language and theme in Settings; Reset progress asks for confirmation.
   There is no in-game account or purchase flow in the reviewed app code.
-- The current manifest declares `runFullTrust` and `systemAIModels`; review and
-  explain or correct them before submission. The current package is unsigned,
-  uses placeholder identity values and has not passed Store certification.
+- The manifest declares `runFullTrust`; the unused `systemAIModels` capability
+  was removed. The transitive WebView2 and Windows AI/ML package components
+  remain an unresolved product-restriction review item. The current package is
+  unsigned, uses placeholder identity values and has not passed Store
+  certification.
 
 ## Draft privacy text — review before publication
 
