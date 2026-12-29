@@ -8,7 +8,7 @@ been supplied. Do not publish until the open decisions and checks below are reso
 
 - The x64 Release app build passed with zero warnings and errors using
   `dotnet build src\AIJargonBingo.App\AIJargonBingo.App.csproj --configuration Release -p:Platform=x64 -r win-x64 -p:SelfContained=true`.
-  Release tests passed: 41 passed, none failed or skipped, using
+  The latest Release test run passed: 46 passed, none failed or skipped, using
   `dotnet test tests\AIJargonBingo.Tests\AIJargonBingo.Tests.csproj --configuration Release`.
   The locally registered Release build previously loaded questions and prior
   progress, saved a hint, and restored its 95/100 score and hint after restart.
@@ -17,9 +17,11 @@ been supplied. Do not publish until the open decisions and checks below are reso
   `src\AIJargonBingo.App\AppPackages\AIJargonBingo.App_1.0.0.0_Test\AIJargonBingo.App_1.0.0.0_x64.msixbundle`;
   it contains `AIJargonBingo.App_1.0.0.0_x64.msix`. The package build used
   `dotnet build src\AIJargonBingo.App\AIJargonBingo.App.csproj --configuration Release -p:Platform=x64 -r win-x64 -p:SelfContained=true -p:GenerateAppxPackageOnBuild=true -p:AppxPackageSigningEnabled=false`.
-  It succeeded with no errors; packaging warned that `mspdbcmf.exe` was not
-  found and did not generate a symbols package. This ignored build output is
-  not a signed Store upload.
+  The issue #5 rebuild succeeded with zero errors; packaging warned that
+  `mspdbcmf.exe` was not found and did not generate a symbols package.
+  `SignTool verify /pa /v` returned `No signature found` (exit code 1). The
+  generated MSIX still has the placeholder publisher `CN=AppPublisher`; this
+  ignored build output is not a signed Store upload.
 - The package manifest declares x64, Windows Desktop and Universal minimum
   `10.0.17763.0`, `Microsoft.WindowsAppRuntime.2` minimum `2.7.2.0`,
   English and French resources, and the `runFullTrust` capability. The unused
@@ -148,13 +150,20 @@ been supplied. Do not publish until the open decisions and checks below are reso
   200% Windows text size and reduced-motion configurations were not changed on
   the shared machine, and no isolated configuration was identified for these
   checks. The human review of all 45 bilingual entries remains outstanding.
-- On a clean x64 Windows PC or VM without the development environment, install a
-  properly signed test package and required Windows App Runtime; verify first
-  launch, offline play, language resources, save/resume, update and uninstall.
-  Repeat on the actual minimum supported Windows version and other architectures
-  only if they will be supported. The unsigned local MSIX is not that test.
-- Run Windows App Certification Kit on the final package, inspect its final
-  identity, capabilities and dependencies, and resolve failures. Verify Store
+- **Not verified for issue #5:** The host reported Windows 10 Pro, build 26300,
+  x64. The generated bundle is unsigned and uses the placeholder publisher
+  above; no package installation was attempted. VM enumeration with `Get-VM`
+  failed for lack of permission, so an isolated test VM could not be confirmed
+  or used. Windows App Runtime 2.7.2 is installed for the current user, which
+  does not establish dependency availability on a clean device. Signed
+  installation, first launch, offline play, language resources, save/resume,
+  update, uninstall, dependency acquisition and the actual minimum supported
+  Windows version remain unverified.
+- Windows App Certification Kit command-line and UI tools are installed in the
+  Windows SDK, but WACK was not run: the available package is unsigned and no
+  isolated test environment was accessible. Run WACK on the final signed
+  package in an authorized test environment, inspect its final identity,
+  capabilities and dependencies, and resolve any failures. Verify Store
   package/signing requirements through the authorized release workflow.
 - Complete the remaining native combinations and Classic win lines on real
   devices; the rule and save tests and representative native playthroughs above
