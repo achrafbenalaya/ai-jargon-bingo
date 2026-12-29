@@ -77,6 +77,47 @@ been supplied. Do not publish until the open decisions and checks below are reso
 
 ## Remaining real-device and distribution checks
 
+- Issue #4 integration checks on Windows x64 build 26300 used the x64 Release
+  app with a separate development package identity, a 150% display scale and
+  an approximately 2880-by-1541 physical-pixel app window. UI Automation drove
+  Classic to completion on all five levels: level 1 in English and levels 2–5
+  in French. It also completed level 1 Full Board in English and level 2 Full
+  Board in French. The automation selected answers using the bundled question
+  content; this was not a human content review or a clean-device test.
+- On the native level 1 Classic board, one hint and one wrong answer reduced
+  the score from 100 to 85. Closing and reopening restored the hint, wrong-answer
+  feedback and score; after retry, the wrong tile remained disabled for that
+  clue. Completing the round showed 85/100. A native level 5 Classic replay
+  reached 0/100 after ten wrong answers and finished; Progress still showed its
+  earlier 100/100 Classic best. Other duplicate-input and all eight Classic win
+  lines are covered by automated rule tests, not eight native playthroughs.
+- On that same 150% configuration, native copy and PNG save were exercised in
+  both languages and both modes. The copied text included the mode, score,
+  hints and board, and each exported PNG was inspected and measured 1200×630.
+  Cancelling the native image picker displayed the cancellation message. Other
+  DPI settings remain unverified.
+- LinkedIn and X were each selected, and the app reported that the browser
+  opened during those checks; separate launch responses were not confirmed.
+  The application uses fixed HTTPS destinations without result data or query
+  strings, as also covered by tests. Destination pages and any service-side
+  behavior were not inspected, so this is not confirmation of successful page
+  loading or a complete external-sharing test; no post was submitted.
+- With the app closed, malformed JSON was placed in the separate test identity's
+  save location. The native app preserved it as a corrupt file and displayed a
+  recovery dialog. Separately, an exclusive file lock on that identity's
+  progress file caused a native save warning; this is not an ACL-denial test.
+  In French, the warning included the English system error "Access to the path
+  is denied."; this mixed-language error detail remains unresolved.
+  The test progress was backed up and restored after these checks. Denied
+  clipboard access, offline gameplay/sharing and failed browser launch were not
+  exercised on the shared machine.
+- The Release test command
+  `dotnet test tests\AIJargonBingo.Tests\AIJargonBingo.Tests.csproj --configuration Release`
+  passed 42 tests with none failed or skipped. The added save/reload integration
+  test completes both modes sequentially on every level, checking unlocks,
+  scores and persisted progress. The Release build command
+  `dotnet build src\AIJargonBingo.App\AIJargonBingo.App.csproj --configuration Release -p:Platform=x64 -r win-x64 -p:SelfContained=true`
+  succeeded with zero warnings and errors.
 - Issue #3 validation on Windows 11 Pro x64 build 26300, at 150% display
   scaling, used a separate development package identity and the native UI.
   At an approximately 1575-by-1350 physical-pixel window, Play previously
@@ -113,21 +154,22 @@ been supplied. Do not publish until the open decisions and checks below are reso
 - Run Windows App Certification Kit on the final package, inspect its final
   identity, capabilities and dependencies, and resolve failures. Verify Store
   package/signing requirements through the authorized release workflow.
-- Complete every level, all Classic win lines, Full Board, zero score, replay and
-  best-score preservation. Check both languages and French expansion.
+- Complete the remaining native combinations and Classic win lines on real
+  devices; the rule and save tests and representative native playthroughs above
+  do not replace that coverage. Check French expansion.
 - Check keyboard-only play and focus, Narrator announcements, touch, high
   contrast, 200% Windows text size, window resizing and reduced-motion behavior
   on real configurations.
-- In a controlled environment, test offline gameplay and sharing, denied
-  clipboard access, unwritable and corrupt saves, canceled image picker, and
-  failed browser launch. Confirm LinkedIn and X open only on request, contain no
-  result in the URL, and never post automatically. Clipboard-denied and network
-  errors have so far only been simulated; external launches were not exercised.
-- Verify copy and exported 1200×630 PNG in both languages and modes, and inspect
-  the image at different DPI settings. A local 150%-scale test produced and
-  visually checked English Classic and French Full Board cards.
+- In an isolated environment, test offline gameplay and sharing, denied
+  clipboard access, ACL-denied saves and failed browser launch. Confirm actual
+  destination-page behavior and that sharing occurs only on request.
+- Repeat copy and exported 1200×630 PNG checks at other DPI settings.
 - Validate all 45 bilingual content entries, examples and named references with
-  a human reviewer. Capture original screenshots of the final application.
+  a human reviewer. After all remaining issues and assets are finished, capture
+  a final screenshot folder covering a representative tour of Play and level
+  selection, gameplay through one complete level, wrong-answer and hint
+  feedback, results, sharing, glossary, progress and settings; include
+  representative English/French and Classic/Full Board views.
 
 ## Draft listing copy
 

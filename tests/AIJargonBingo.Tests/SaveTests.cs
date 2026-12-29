@@ -139,5 +139,49 @@ public sealed class SaveTests : IDisposable
         Assert.Equal(clues, loaded.Progress.ActiveRound.ClueOrder);
     }
 
+    [Fact]
+    public async Task AllLevelsUnlockAndBothModesSurviveSaveAndReload()
+    {
+        var store = new LocalProgressStore(_directory);
+        var engine = new GameEngine(_catalog);
+
+        for (var level = 1; level <= QuestionCatalog.LevelCount; level++)
+        {
+            if (level < QuestionCatalog.LevelCount)
+                Assert.Throws<InvalidOperationException>(() => engine.Start(level + 1, GameMode.Classic, 1));
+            Assert.Throws<InvalidOperationException>(() => engine.Start(level, GameMode.FullBoard, 1));
+
+            foreach (var mode in new[] { GameMode.Classic, GameMode.FullBoard })
+            {
+                engine.Start(level, mode, seed: level);
+                var matches = 0;
+                do
+                {
+                    Assert.Equal(SelectionOutcome.Correct, engine.Select(engine.CurrentClue!.Id));
+                    matches++;
+                    if (engine.IsWin()) break;
+                    Assert.True(engine.Next());
+                }
+                while (matches < QuestionCatalog.QuestionsPerLevel);
+
+                Assert.True(engine.IsWin());
+                if (mode == GameMode.FullBoard)
+                    Assert.Equal(QuestionCatalog.QuestionsPerLevel, matches);
+                Assert.True(engine.SeeResults());
+                await store.SaveAsync(engine.Progress);
+
+                var loaded = await store.LoadAsync(_catalog);
+                Assert.Equal(ProgressLoadStatus.Loaded, loaded.Status);
+                engine = new GameEngine(_catalog, loaded.Progress);
+                Assert.Equal(RoundPhase.Complete, engine.Resume()!.Phase);
+                Assert.Equal(100, engine.Progress.GetBestScore(level, mode));
+                Assert.Contains(level, engine.Progress.ClassicCompletedLevels);
+                Assert.Equal(Math.Min(level + 1, QuestionCatalog.LevelCount), engine.Progress.HighestUnlockedLevel);
+            }
+        }
+
+        Assert.Equal(QuestionCatalog.LevelCount * QuestionCatalog.QuestionsPerLevel, engine.Progress.DistinctTermsSeen);
+    }
+
     public void Dispose() => Directory.Delete(_directory, recursive: true);
 }
