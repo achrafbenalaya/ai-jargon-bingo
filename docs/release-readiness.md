@@ -77,6 +77,34 @@ been supplied. Do not publish until the open decisions and checks below are reso
 
 ## Remaining real-device and distribution checks
 
+- Issue #3 validation on Windows 11 Pro x64 build 26300, at 150% display
+  scaling, used a separate development package identity and the native UI.
+  At an approximately 1575-by-1350 physical-pixel window, Play previously
+  clipped the rightmost level card after resizing. Binding the content width to
+  the scroll viewport corrected that reproduction; Play was visually rechecked
+  at approximately 1575-by-1350 and 1050-by-1200 physical pixels. At the
+  narrower size, French Play and board and English results and share were also
+  visually inspected; English glossary search and settings were inspected via
+  UI Automation. This is not exhaustive resize or text-scaling coverage.
+- English and French navigation, board, results, share, glossary, progress and
+  settings were inspected in the native UI across two level 1 Classic rounds.
+  Switching English to French while an answer was
+  pending retained that answer and score; switching French to English on a new
+  round retained its clue, board and score. This is not a review of every
+  string or content entry. Tab focus was checked from the board's back button
+  through the clue, hint and tiles, and one answer was submitted by keyboard;
+  feedback and the next clue received focus. UI Automation exposed localized
+  control names, but this does not verify Narrator speech or a complete
+  keyboard-only journey.
+- The fixed x64 Release build passed with zero warnings and errors using
+  `dotnet build src\AIJargonBingo.App\AIJargonBingo.App.csproj --configuration Release -p:Platform=x64 -r win-x64 -p:SelfContained=true`;
+  `dotnet test tests\AIJargonBingo.Tests\AIJargonBingo.Tests.csproj --configuration Release`
+  passed 41 tests with no failures or skips.
+- Physical touchscreen testing and Narrator speech were not performed; a
+  synthetic touch attempt failed without diagnostic output. System contrast,
+  200% Windows text size and reduced-motion configurations were not changed on
+  the shared machine, and no isolated configuration was identified for these
+  checks. The human review of all 45 bilingual entries remains outstanding.
 - On a clean x64 Windows PC or VM without the development environment, install a
   properly signed test package and required Windows App Runtime; verify first
   launch, offline play, language resources, save/resume, update and uninstall.
