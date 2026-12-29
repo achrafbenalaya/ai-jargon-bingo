@@ -1,0 +1,143 @@
+using AIJargonBingo.Core;
+using AIJargonBingo_App.Services;
+
+namespace AIJargonBingo.Tests;
+
+public sealed class SaveTests : IDisposable
+{
+    private readonly string _directory = Path.Combine(Path.GetTempPath(), $"bingo-test-{Guid.NewGuid():N}");
+    private readonly QuestionCatalog _catalog = TestContent.LoadCatalog();
+
+    public SaveTests() => Directory.CreateDirectory(_directory);
+
+    [Theory]
+    [InlineData("wrong")]
+    [InlineData("hint")]
+    [InlineData("feedback")]
+    public async Task RestoresRoundAtEachInteractivePhase(string phase)
+    {
+        var store = new LocalProgressStore(_directory);
+        var engine = new GameEngine(_catalog);
+        engine.Start(1, GameMode.Classic, 1);
+        if (phase == "wrong")
+            engine.Select("q04");
+        else if (phase == "hint")
+            engine.Hint();
+        else
+            engine.Select("q01");
+        await store.SaveAsync(engine.Progress);
+
+        var loaded = await store.LoadAsync(_catalog);
+        var resumed = new GameEngine(_catalog, loaded.Progress);
+        Assert.Equal(ProgressLoadStatus.Loaded, loaded.Status);
+        Assert.NotNull(resumed.Resume());
+        Assert.Equal(engine.Score, resumed.Score);
+        Assert.Equal(engine.ActiveRound!.ClueOrder, resumed.ActiveRound!.ClueOrder);
+        Assert.Equal(engine.ActiveRound.TileIds, resumed.ActiveRound.TileIds);
+        Assert.Equal(engine.ActiveRound.Phase, resumed.ActiveRound.Phase);
+        Assert.Equal(engine.ActiveRound.PendingTermId, resumed.ActiveRound.PendingTermId);
+        Assert.Equal(engine.ActiveRound.HintUsed, resumed.ActiveRound.HintUsed);
+    }
+
+    [Fact]
+    public async Task InvalidRoundDoesNotDiscardValidScoresOrSettings()
+    {
+        var store = new LocalProgressStore(_directory);
+        var engine = new GameEngine(_catalog);
+        engine.Start(1, GameMode.Classic, 1);
+        engine.Progress.Language = "fr-FR";
+        engine.Progress.Theme = "Dark";
+        engine.Progress.BestClassic[1] = 0;
+        engine.ActiveRound!.TileIds[0] = "unknown";
+        await store.SaveAsync(engine.Progress);
+
+        var loaded = await store.LoadAsync(_catalog);
+        Assert.Equal(ProgressLoadStatus.InvalidRound, loaded.Status);
+        Assert.Null(loaded.Progress.ActiveRound);
+        Assert.Equal(0, loaded.Progress.BestClassic[1]);
+        Assert.Equal("fr-FR", loaded.Progress.Language);
+        Assert.Equal("Dark", loaded.Progress.Theme);
+    }
+
+    [Fact]
+    public async Task MalformedJsonIsQuarantined()
+    {
+        var path = Path.Combine(_directory, "progress.json");
+        await File.WriteAllTextAsync(path, "{not json");
+        var loaded = await new LocalProgressStore(_directory).LoadAsync(_catalog);
+        Assert.Equal(ProgressLoadStatus.Corrupt, loaded.Status);
+        Assert.False(File.Exists(path));
+        Assert.Single(Directory.GetFiles(_directory, "progress.json.corrupt-*"));
+    }
+
+    [Theory]
+    [InlineData("[]")]
+    [InlineData("{\"schemaVersion\":null}")]
+    [InlineData("{\"schemaVersion\":1}")]
+    public async Task InvalidRootOrMissingFieldsAreQuarantined(string json)
+    {
+        await File.WriteAllTextAsync(Path.Combine(_directory, "progress.json"), json);
+        var loaded = await new LocalProgressStore(_directory).LoadAsync(_catalog);
+        Assert.Equal(ProgressLoadStatus.Corrupt, loaded.Status);
+        Assert.Single(Directory.GetFiles(_directory, "progress.json.corrupt-*"));
+    }
+
+    [Fact]
+    public async Task MalformedRoundFieldsPreserveOtherProgress()
+    {
+        var store = new LocalProgressStore(_directory);
+        var engine = new GameEngine(_catalog);
+        engine.Start(1, GameMode.Classic, 1);
+        engine.Progress.Language = "fr-FR";
+        engine.Progress.BestClassic[1] = 0;
+        await store.SaveAsync(engine.Progress);
+        var path = Path.Combine(_directory, "progress.json");
+        var json = await File.ReadAllTextAsync(path);
+        await File.WriteAllTextAsync(path, json.Replace("\"totalErrors\": 0", "\"totalErrors\": \"invalid\""));
+
+        var loaded = await store.LoadAsync(_catalog);
+        Assert.Equal(ProgressLoadStatus.InvalidRound, loaded.Status);
+        Assert.Null(loaded.Progress.ActiveRound);
+        Assert.Equal("fr-FR", loaded.Progress.Language);
+        Assert.Equal(0, loaded.Progress.BestClassic[1]);
+    }
+
+    [Fact]
+    public async Task FutureVersionIsNotQuarantined()
+    {
+        var path = Path.Combine(_directory, "progress.json");
+        const string json = "{\"schemaVersion\":2}";
+        await File.WriteAllTextAsync(path, json);
+        var loaded = await new LocalProgressStore(_directory).LoadAsync(_catalog);
+        Assert.Equal(ProgressLoadStatus.UnsupportedVersion, loaded.Status);
+        Assert.Equal(json, await File.ReadAllTextAsync(path));
+    }
+
+    [Fact]
+    public async Task MissingDirectoryIsUnavailableRatherThanNew()
+    {
+        var store = new LocalProgressStore(Path.Combine(_directory, "missing"));
+        Assert.Equal(ProgressLoadStatus.Unavailable, (await store.LoadAsync(_catalog)).Status);
+        await Assert.ThrowsAsync<DirectoryNotFoundException>(() => store.SaveAsync(new PlayerProgress()));
+    }
+
+    [Fact]
+    public async Task SwitchingLanguageDoesNotChangeTheRound()
+    {
+        var store = new LocalProgressStore(_directory);
+        var engine = new GameEngine(_catalog);
+        engine.Start(1, GameMode.Classic, 1);
+        engine.Hint();
+        var tiles = engine.ActiveRound!.TileIds.ToArray();
+        var clues = engine.ActiveRound.ClueOrder.ToArray();
+        engine.Progress.Language = "fr-FR";
+        await store.SaveAsync(engine.Progress);
+        var loaded = await store.LoadAsync(_catalog);
+        Assert.Equal("fr-FR", loaded.Progress.Language);
+        Assert.Equal(95, loaded.Progress.ActiveRound!.Score);
+        Assert.Equal(tiles, loaded.Progress.ActiveRound.TileIds);
+        Assert.Equal(clues, loaded.Progress.ActiveRound.ClueOrder);
+    }
+
+    public void Dispose() => Directory.Delete(_directory, recursive: true);
+}

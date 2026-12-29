@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "AIJargonBingo.App (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "AIJargonBingo.App (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

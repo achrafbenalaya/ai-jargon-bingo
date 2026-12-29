@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resw</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Play" xml:space="preserve"><value>Jouer</value></data>
+  <data name="Glossary" xml:space="preserve"><value>Lexique</value></data>
+  <data name="Progress" xml:space="preserve"><value>Progression</value></data>
+  <data name="Settings" xml:space="preserve"><value>Paramètres</value></data>
+  <data name="Loading" xml:space="preserve"><value>Chargement des questions...</value></data>
+  <data name="LoadError" xml:space="preserve"><value>Impossible de charger les questions</value></data>
+  <data name="Retry" xml:space="preserve"><value>Réessayer</value></data>
+  <data name="Intro" xml:space="preserve"><value>Découvre le vocabulaire de l’IA, indice après indice.</value></data>
+  <data name="NextFeatured" xml:space="preserve"><value>TON PROCHAIN NIVEAU</value></data>
+  <data name="CurrentFeatured" xml:space="preserve"><value>TA PARTIE EN COURS</value></data>
+  <data name="LevelTitle" xml:space="preserve"><value>Niveau {0} · {1}</value></data>
+  <data name="StartLevel" xml:space="preserve"><value>Commencer le niveau {0}</value></data>
+  <data name="Continue" xml:space="preserve"><value>Continuer la partie</value></data>
+  <data name="MoreLevels" xml:space="preserve"><value>Autres niveaux</value></data>
+  <data name="Locked" xml:space="preserve"><value>Verrouillé</value></data>
+  <data name="NotCompleted" xml:space="preserve"><value>Pas encore terminé</value></data>
+  <data name="BestClassic" xml:space="preserve"><value>Meilleur score classique : {0}/100</value></data>
+  <data name="ReplaceTitle" xml:space="preserve"><value>Remplacer cette partie ?</value></data>
+  <data name="ReplaceMessage" xml:space="preserve"><value>Ta partie en cours sera perdue.</value></data>
+  <data name="Replace" xml:space="preserve"><value>Remplacer la partie</value></data>
+  <data name="KeepPlaying" xml:space="preserve"><value>Continuer à jouer</value></data>
+  <data name="BackPlay" xml:space="preserve"><value>← Jouer</value></data>
+  <data name="Classic" xml:space="preserve"><value>Classique</value></data>
+  <data name="FullBoard" xml:space="preserve"><value>Grille complète</value></data>
+  <data name="BoardTitle" xml:space="preserve"><value>Niveau {0} · {1} · {2}</value></data>
+  <data name="BoardStats" xml:space="preserve"><value>{0} sur 9 associés · Score {1}/100</value></data>
+  <data name="ClueNumber" xml:space="preserve"><value>INDICE {0} SUR 9</value></data>
+  <data name="Hint" xml:space="preserve"><value>Afficher l’aide (−5 points)</value></data>
+  <data name="Correct" xml:space="preserve"><value>✓ Bonne réponse !</value></data>
+  <data name="Incorrect" xml:space="preserve"><value>↻ Pas tout à fait. Réessaie.</value></data>
+  <data name="NextClue" xml:space="preserve"><value>Indice suivant</value></data>
+  <data name="Results" xml:space="preserve"><value>Voir les résultats</value></data>
+  <data name="Matched" xml:space="preserve"><value>associé</value></data>
+  <data name="WrongTile" xml:space="preserve"><value>incorrect pour cet indice</value></data>
+  <data name="Available" xml:space="preserve"><value>disponible</value></data>
+  <data name="TileName" xml:space="preserve"><value>{0}, {1}, ligne {2}, colonne {3}</value></data>
+  <data name="LevelComplete" xml:space="preserve"><value>Niveau terminé !</value></data>
+  <data name="YourMatches" xml:space="preserve"><value>Tes associations</value></data>
+  <data name="PlayAgain" xml:space="preserve"><value>Rejouer</value></data>
+  <data name="NextLevel" xml:space="preserve"><value>Niveau suivant</value></data>
+  <data name="Share" xml:space="preserve"><value>Partager le résultat</value></data>
+  <data name="BackResults" xml:space="preserve"><value>← Résultats</value></data>
+  <data name="ShareInstructions" xml:space="preserve"><value>Le partage est facultatif. Copie ton résultat, puis colle-le sur un site et joins l’image enregistrée si tu le souhaites. Les sites externes peuvent nécessiter une connexion Internet et un compte.</value></data>
+  <data name="SharePreview" xml:space="preserve"><value>Aperçu du texte du résultat</value></data>
+  <data name="ShareHints" xml:space="preserve"><value>Aides utilisées : {0}</value></data>
+  <data name="ShareLegend" xml:space="preserve"><value>■ associé · □ non associé</value></data>
+  <data name="ShareChallenge" xml:space="preserve"><value>Peux-tu battre mon score ?</value></data>
+  <data name="CopyResult" xml:space="preserve"><value>Copier le résultat</value></data>
+  <data name="SavePng" xml:space="preserve"><value>Enregistrer l’image PNG</value></data>
+  <data name="OpenLinkedIn" xml:space="preserve"><value>Ouvrir LinkedIn</value></data>
+  <data name="OpenX" xml:space="preserve"><value>Ouvrir X</value></data>
+  <data name="Copied" xml:space="preserve"><value>Résultat copié. Tu peux le coller toi-même.</value></data>
+  <data name="CopyFailed" xml:space="preserve"><value>Impossible de copier le résultat. Tu peux continuer à jouer.</value></data>
+  <data name="Saved" xml:space="preserve"><value>Image enregistrée.</value></data>
+  <data name="SaveCancelled" xml:space="preserve"><value>Enregistrement de l’image annulé.</value></data>
+  <data name="SaveImageFailed" xml:space="preserve"><value>Impossible d’enregistrer l’image. Tu peux continuer à jouer.</value></data>
+  <data name="BrowserOpened" xml:space="preserve"><value>Navigateur ouvert. Colle ton résultat et joins l’image toi-même si tu le souhaites.</value></data>
+  <data name="BrowserFailed" xml:space="preserve"><value>Impossible d’ouvrir le site. Tu peux continuer à jouer.</value></data>
+  <data name="Search" xml:space="preserve"><value>Rechercher un terme ou un exemple</value></data>
+  <data name="NoResults" xml:space="preserve"><value>Aucun terme correspondant.</value></data>
+  <data name="SeenCount" xml:space="preserve"><value>Termes distincts rencontrés : {0} sur 45</value></data>
+  <data name="Scores" xml:space="preserve"><value>Classique : {0} · Grille complète : {1}</value></data>
+  <data name="NoScore" xml:space="preserve"><value>Non terminé</value></data>
+  <data name="Language" xml:space="preserve"><value>Langue</value></data>
+  <data name="Theme" xml:space="preserve"><value>Thème</value></data>
+  <data name="System" xml:space="preserve"><value>Système</value></data>
+  <data name="Light" xml:space="preserve"><value>Clair</value></data>
+  <data name="Dark" xml:space="preserve"><value>Sombre</value></data>
+  <data name="About" xml:space="preserve"><value>AI Jargon Bingo · Apprends le vocabulaire de l’IA hors connexion.</value></data>
+  <data name="PrivacyLink" xml:space="preserve"><value>Informations sur la confidentialité</value></data>
+  <data name="Privacy" xml:space="preserve"><value>La progression et les paramètres sont stockés sur ce profil Windows. Le jeu n’envoie aucune donnée de jeu à un serveur.</value></data>
+  <data name="Close" xml:space="preserve"><value>Fermer</value></data>
+  <data name="Reset" xml:space="preserve"><value>Réinitialiser la progression</value></data>
+  <data name="ResetTitle" xml:space="preserve"><value>Réinitialiser toute la progression ?</value></data>
+  <data name="ResetMessage" xml:space="preserve"><value>Les scores, les paramètres et la partie en cours seront effacés.</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Annuler</value></data>
+  <data name="SaveWarning" xml:space="preserve"><value>La progression n’a pas pu être enregistrée. Tu peux continuer à jouer, mais les changements risquent d’être perdus.</value></data>
+  <data name="RecoveredRound" xml:space="preserve"><value>La partie enregistrée était invalide et a été effacée. Tes scores et paramètres sont conservés.</value></data>
+  <data name="CorruptTitle" xml:space="preserve"><value>Impossible de lire la progression enregistrée</value></data>
+  <data name="CorruptMessage" xml:space="preserve"><value>La sauvegarde endommagée a été conservée séparément. Recommencer à zéro ?</value></data>
+  <data name="StartFresh" xml:space="preserve"><value>Recommencer</value></data>
+  <data name="MemoryOnly" xml:space="preserve"><value>Partie en mémoire uniquement. La progression enregistrée ne sera pas écrasée.</value></data>
+  <data name="Level1" xml:space="preserve"><value>Bases de l’IA</value></data>
+  <data name="Level2" xml:space="preserve"><value>Outils d’IA</value></data>
+  <data name="Level3" xml:space="preserve"><value>Mieux formuler</value></data>
+  <data name="Level4" xml:space="preserve"><value>Repérer les erreurs</value></data>
+  <data name="Level5" xml:space="preserve"><value>Agents IA</value></data>
+  <data name="Description1" xml:space="preserve"><value>Associe chaque terme à sa définition.</value></data>
+  <data name="Description2" xml:space="preserve"><value>Choisis le bon outil pour chaque tâche.</value></data>
+  <data name="Description3" xml:space="preserve"><value>Transforme une demande vague en consigne claire.</value></data>
+  <data name="Description4" xml:space="preserve"><value>Vérifie les sources et repère les erreurs.</value></data>
+  <data name="Description5" xml:space="preserve"><value>Découvre comment les agents utilisent des outils.</value></data>
+</root>

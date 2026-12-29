@@ -1,0 +1,722 @@
+[
+  {
+    "id": "q01",
+    "level": 1,
+    "en": {
+      "term": "Data",
+      "clue": "What are the examples a model learns from called?",
+      "hint": "Think of a collection of labeled photos.",
+      "explanation": "Photos labeled cat or dog are training data."
+    },
+    "fr": {
+      "term": "Données",
+      "clue": "Comment appelle-t-on les exemples utilisés pour entraîner un modèle ?",
+      "hint": "Pense à un ensemble de photos étiquetées.",
+      "explanation": "Des photos étiquetées chat ou chien sont des données d’entraînement."
+    }
+  },
+  {
+    "id": "q02",
+    "level": 1,
+    "en": {
+      "term": "Model",
+      "clue": "What learns patterns and uses them on new inputs?",
+      "hint": "It is the result of training.",
+      "explanation": "A trained model can classify a photo it has never seen."
+    },
+    "fr": {
+      "term": "Modèle",
+      "clue": "Qu’est-ce qui apprend des régularités pour traiter de nouvelles entrées ?",
+      "hint": "C’est le résultat de l’entraînement.",
+      "explanation": "Un modèle entraîné peut classer une photo inédite."
+    }
+  },
+  {
+    "id": "q03",
+    "level": 1,
+    "en": {
+      "term": "Prompt",
+      "clue": "What do you call the instructions you give an AI?",
+      "hint": "You type it into a chat box.",
+      "explanation": "“Summarize this in three lines” is a prompt."
+    },
+    "fr": {
+      "term": "Prompt",
+      "clue": "Comment appelle-t-on les consignes données à une IA ?",
+      "hint": "Tu le saisis dans la zone de discussion.",
+      "explanation": "« Résume ce texte en trois lignes » est un prompt."
+    }
+  },
+  {
+    "id": "q04",
+    "level": 1,
+    "en": {
+      "term": "Token",
+      "clue": "What small chunk of text does a language model process?",
+      "hint": "One word can contain several.",
+      "explanation": "A token can be a word, part of a word or punctuation."
+    },
+    "fr": {
+      "term": "Jeton",
+      "clue": "Quelle petite unité de texte un modèle de langage traite-t-il ?",
+      "hint": "Un mot peut en contenir plusieurs.",
+      "explanation": "Un jeton peut être un mot, une partie de mot ou un signe de ponctuation."
+    }
+  },
+  {
+    "id": "q05",
+    "level": 1,
+    "en": {
+      "term": "Chatbot",
+      "clue": "What kind of software holds a conversation with you?",
+      "hint": "It takes turns with you.",
+      "explanation": "A support chatbot can answer questions about delivery."
+    },
+    "fr": {
+      "term": "Agent de dialogue",
+      "clue": "Quel logiciel dialogue avec toi par messages ?",
+      "hint": "Il répond à tes messages.",
+      "explanation": "Un agent de dialogue peut répondre aux questions de livraison."
+    }
+  },
+  {
+    "id": "q06",
+    "level": 1,
+    "en": {
+      "term": "Training",
+      "clue": "Which process adjusts a model using examples?",
+      "hint": "It happens before you use the finished model.",
+      "explanation": "During training, a model can adjust its weights to reduce errors."
+    },
+    "fr": {
+      "term": "Entraînement",
+      "clue": "Quel processus ajuste un modèle à partir d’exemples ?",
+      "hint": "Il précède l’utilisation du modèle final.",
+      "explanation": "Pendant l’entraînement, un modèle peut ajuster ses poids pour réduire ses erreurs."
+    }
+  },
+  {
+    "id": "q07",
+    "level": 1,
+    "en": {
+      "term": "Bias",
+      "clue": "What systematic tendency can make results unfair?",
+      "hint": "It can come from unrepresentative examples.",
+      "explanation": "A speech model may perform worse for accents missing from training."
+    },
+    "fr": {
+      "term": "Biais",
+      "clue": "Quelle tendance systématique peut rendre les résultats injustes ?",
+      "hint": "Des exemples peu représentatifs peuvent en être la cause.",
+      "explanation": "Un modèle vocal peut moins bien reconnaître les accents absents de l’entraînement."
+    }
+  },
+  {
+    "id": "q08",
+    "level": 1,
+    "en": {
+      "term": "Prediction",
+      "clue": "What is a model’s estimate of an unknown value?",
+      "hint": "Think of forecasting tomorrow’s sales.",
+      "explanation": "A sales forecast is a prediction, with some uncertainty."
+    },
+    "fr": {
+      "term": "Prédiction",
+      "clue": "Comment nomme-t-on l’estimation d’une valeur inconnue par un modèle ?",
+      "hint": "Imagine les ventes prévues pour demain.",
+      "explanation": "Une prévision des ventes est une prédiction avec une part d’incertitude."
+    }
+  },
+  {
+    "id": "q09",
+    "level": 1,
+    "en": {
+      "term": "Output",
+      "clue": "What general term covers whatever an AI returns?",
+      "hint": "It’s the opposite of input.",
+      "explanation": "A generated image and a written reply are both outputs."
+    },
+    "fr": {
+      "term": "Sortie",
+      "clue": "Quel terme général désigne ce que renvoie une IA ?",
+      "hint": "C’est le contraire de l’entrée.",
+      "explanation": "Une image générée et une réponse écrite sont des sorties."
+    }
+  },
+  {
+    "id": "q10",
+    "level": 2,
+    "en": {
+      "term": "ChatGPT",
+      "clue": "Which conversational assistant is made by OpenAI?",
+      "hint": "Its name ends in GPT.",
+      "explanation": "You can ask ChatGPT to explain a difficult paragraph in plain language."
+    },
+    "fr": {
+      "term": "ChatGPT",
+      "clue": "Quel assistant conversationnel est créé par OpenAI ?",
+      "hint": "Son nom finit par GPT.",
+      "explanation": "Tu peux demander à ChatGPT de simplifier un paragraphe difficile."
+    }
+  },
+  {
+    "id": "q11",
+    "level": 2,
+    "en": {
+      "term": "Claude",
+      "clue": "Which assistant is developed by Anthropic?",
+      "hint": "It shares a name with the painter Monet.",
+      "explanation": "Ask Claude to compare two drafts and highlight differences."
+    },
+    "fr": {
+      "term": "Claude",
+      "clue": "Quel assistant est développé par Anthropic ?",
+      "hint": "Il porte le prénom du peintre Monet.",
+      "explanation": "Demande à Claude de comparer deux brouillons et de relever les différences."
+    }
+  },
+  {
+    "id": "q12",
+    "level": 2,
+    "en": {
+      "term": "Gemini",
+      "clue": "Which AI assistant from Google shares its name with the twins of the zodiac?",
+      "hint": "Its name starts with G.",
+      "explanation": "Ask Gemini for several ways to organize a study plan."
+    },
+    "fr": {
+      "term": "Gemini",
+      "clue": "Quel assistant IA de Google porte le nom anglais des Gémeaux ?",
+      "hint": "Son nom commence par G.",
+      "explanation": "Demande à Gemini plusieurs façons de structurer un programme de révision."
+    }
+  },
+  {
+    "id": "q13",
+    "level": 2,
+    "en": {
+      "term": "GitHub Copilot",
+      "clue": "Which GitHub assistant can suggest code in your editor?",
+      "hint": "It sounds like a second pilot.",
+      "explanation": "Ask GitHub Copilot for unit tests, then review and run them."
+    },
+    "fr": {
+      "term": "GitHub Copilot",
+      "clue": "Quel assistant de GitHub peut proposer du code dans ton éditeur ?",
+      "hint": "Son nom évoque un second pilote.",
+      "explanation": "Demande des tests unitaires à GitHub Copilot, puis vérifie-les et exécute-les."
+    }
+  },
+  {
+    "id": "q14",
+    "level": 2,
+    "en": {
+      "term": "Transcription",
+      "clue": "Which tool turns a recording of a meeting into written words?",
+      "hint": "It writes down what people say.",
+      "explanation": "A transcription tool creates a draft transcript. Check the names and numbers."
+    },
+    "fr": {
+      "term": "Transcription",
+      "clue": "Quel outil convertit les paroles d’une réunion en texte ?",
+      "hint": "Il écrit ce qui est dit.",
+      "explanation": "Un outil de transcription produit un texte. Vérifie les noms et les chiffres."
+    }
+  },
+  {
+    "id": "q15",
+    "level": 2,
+    "en": {
+      "term": "Image generator",
+      "clue": "Which tool could draw a new poster from a description?",
+      "hint": "You describe a scene and receive a picture.",
+      "explanation": "An image generator can turn “a robot in a garden” into an illustration."
+    },
+    "fr": {
+      "term": "Générateur d’images",
+      "clue": "Quel outil peut créer une affiche à partir d’une description ?",
+      "hint": "Tu décris une scène et reçois un visuel.",
+      "explanation": "Un générateur d’images peut illustrer « un robot au jardin »."
+    }
+  },
+  {
+    "id": "q16",
+    "level": 2,
+    "en": {
+      "term": "Translator",
+      "clue": "Which tool converts a French message into English?",
+      "hint": "It changes the language.",
+      "explanation": "A translator can draft a message in another language. Check the tone."
+    },
+    "fr": {
+      "term": "Traducteur",
+      "clue": "Quel outil convertit un message français en anglais ?",
+      "hint": "Il change la langue.",
+      "explanation": "Un traducteur peut rédiger un message dans une autre langue. Vérifie le ton."
+    }
+  },
+  {
+    "id": "q17",
+    "level": 2,
+    "en": {
+      "term": "Text to speech",
+      "clue": "Which tool reads an article aloud using a generated voice?",
+      "hint": "The input is text and the output is audio.",
+      "explanation": "Text to speech can read a lesson to someone on the move."
+    },
+    "fr": {
+      "term": "Synthèse vocale",
+      "clue": "Quel outil lit un article à voix haute avec une voix générée ?",
+      "hint": "Le texte entre, le son sort.",
+      "explanation": "La synthèse vocale peut lire une leçon pendant un trajet."
+    }
+  },
+  {
+    "id": "q18",
+    "level": 2,
+    "en": {
+      "term": "Summarizer",
+      "clue": "Which tool condenses a report into its key points?",
+      "hint": "The result should be shorter.",
+      "explanation": "A summarizer can omit details. Compare important claims with the report."
+    },
+    "fr": {
+      "term": "Outil de résumé",
+      "clue": "Quel outil réduit un rapport à ses points clés ?",
+      "hint": "Le résultat doit être plus court.",
+      "explanation": "Un résumé peut omettre des détails. Compare les points importants au rapport."
+    }
+  },
+  {
+    "id": "q19",
+    "level": 3,
+    "en": {
+      "term": "Role",
+      "clue": "Which part of “Act as a teacher” gives the AI a perspective?",
+      "hint": "Think of a job or character.",
+      "explanation": "Giving a role can guide style. It does not create expertise."
+    },
+    "fr": {
+      "term": "Rôle",
+      "clue": "Quelle notion de « Agis comme un professeur » donne une perspective à l’IA ?",
+      "hint": "Pense à un métier ou à un personnage.",
+      "explanation": "Un rôle peut guider le style sans garantir une expertise."
+    }
+  },
+  {
+    "id": "q20",
+    "level": 3,
+    "en": {
+      "term": "Audience",
+      "clue": "“For first-year students” identifies which part of the task?",
+      "hint": "Who will read the answer?",
+      "explanation": "Naming the audience helps set the vocabulary level."
+    },
+    "fr": {
+      "term": "Public",
+      "clue": "Que précise « pour des étudiants de première année » ?",
+      "hint": "Qui va lire la réponse ?",
+      "explanation": "Préciser le public aide à adapter le vocabulaire."
+    }
+  },
+  {
+    "id": "q21",
+    "level": 3,
+    "en": {
+      "term": "Context",
+      "clue": "What gives the AI background about your situation?",
+      "hint": "Think about why you need help.",
+      "explanation": "“I’m planning a workshop for tomorrow” adds context."
+    },
+    "fr": {
+      "term": "Contexte",
+      "clue": "Qu’est-ce qui donne à l’IA les informations de fond sur ta situation ?",
+      "hint": "Pense à la raison de ta demande.",
+      "explanation": "« Je prépare un atelier pour demain » ajoute du contexte."
+    }
+  },
+  {
+    "id": "q22",
+    "level": 3,
+    "en": {
+      "term": "Format",
+      "clue": "What are you specifying with “Return a table”?",
+      "hint": "Think of the structure of the answer.",
+      "explanation": "A table, checklist or paragraph is a format."
+    },
+    "fr": {
+      "term": "Format",
+      "clue": "Que précises-tu avec « Réponds sous forme de tableau » ?",
+      "hint": "Pense à la structure de la réponse.",
+      "explanation": "Un tableau, une liste ou un paragraphe est un format."
+    }
+  },
+  {
+    "id": "q23",
+    "level": 3,
+    "en": {
+      "term": "Constraint",
+      "clue": "What is “Use at most 50 words”?",
+      "hint": "It sets a limit.",
+      "explanation": "A constraint tells the model which boundary to respect."
+    },
+    "fr": {
+      "term": "Contrainte",
+      "clue": "Que représente « Utilise au maximum 50 mots » ?",
+      "hint": "Cela fixe une limite.",
+      "explanation": "Une contrainte donne une limite à respecter."
+    }
+  },
+  {
+    "id": "q24",
+    "level": 3,
+    "en": {
+      "term": "Example",
+      "clue": "What do you give when you show a finished answer to imitate?",
+      "hint": "It demonstrates what success looks like.",
+      "explanation": "A sample title illustrates the style you want."
+    },
+    "fr": {
+      "term": "Exemple",
+      "clue": "Que fournis-tu en montrant une réponse à imiter ?",
+      "hint": "Cela montre le résultat souhaité.",
+      "explanation": "Un titre modèle illustre le style voulu."
+    }
+  },
+  {
+    "id": "q25",
+    "level": 3,
+    "en": {
+      "term": "Tone",
+      "clue": "Which aspect changes when you ask for a friendlier reply?",
+      "hint": "Formal and playful are two options.",
+      "explanation": "Tone affects how the same message feels."
+    },
+    "fr": {
+      "term": "Ton",
+      "clue": "Quel aspect changes-tu en demandant une réponse plus chaleureuse ?",
+      "hint": "Formel et ludique en sont deux.",
+      "explanation": "Le ton change la façon dont un message est perçu."
+    }
+  },
+  {
+    "id": "q26",
+    "level": 3,
+    "en": {
+      "term": "Task",
+      "clue": "Which part tells the AI what action to perform?",
+      "hint": "Look for a verb like compare.",
+      "explanation": "“Compare these two proposals” states the task."
+    },
+    "fr": {
+      "term": "Tâche",
+      "clue": "Quelle partie indique l’action à accomplir ?",
+      "hint": "Cherche un verbe comme comparer.",
+      "explanation": "« Compare ces deux propositions » précise la tâche."
+    }
+  },
+  {
+    "id": "q27",
+    "level": 3,
+    "en": {
+      "term": "Iteration",
+      "clue": "What is refining a request after seeing the first result called?",
+      "hint": "You improve it over several rounds.",
+      "explanation": "Each iteration can clarify an ambiguous instruction."
+    },
+    "fr": {
+      "term": "Itération",
+      "clue": "Comment appelle-t-on le fait d’affiner une demande après le premier résultat ?",
+      "hint": "Tu l’améliores en plusieurs étapes.",
+      "explanation": "Chaque itération peut clarifier une consigne ambiguë."
+    }
+  },
+  {
+    "id": "q28",
+    "level": 4,
+    "en": {
+      "term": "Hallucination",
+      "clue": "What do we call a plausible but invented fact in an AI answer?",
+      "hint": "Imagine a convincing fake book title.",
+      "explanation": "A fabricated reference is a hallucination. Check the original source."
+    },
+    "fr": {
+      "term": "Hallucination",
+      "clue": "Comment appelle-t-on un fait plausible mais inventé par une IA ?",
+      "hint": "Imagine un titre de livre fictif mais convaincant.",
+      "explanation": "Une référence inventée est une hallucination. Vérifie la source originale."
+    }
+  },
+  {
+    "id": "q29",
+    "level": 4,
+    "en": {
+      "term": "Fact-checking",
+      "clue": "What process compares a claim with reliable evidence?",
+      "hint": "Look it up independently.",
+      "explanation": "Verify the date of an event on its organizer’s website."
+    },
+    "fr": {
+      "term": "Vérification des faits",
+      "clue": "Quel processus confronte une affirmation à des preuves fiables ?",
+      "hint": "Fais une recherche indépendante.",
+      "explanation": "Vérifie la date d’un événement sur le site de son organisateur."
+    }
+  },
+  {
+    "id": "q30",
+    "level": 4,
+    "en": {
+      "term": "Source",
+      "clue": "What is the original document behind a claim called?",
+      "hint": "It is where the information came from.",
+      "explanation": "A research paper can be the source of a statistic."
+    },
+    "fr": {
+      "term": "Source",
+      "clue": "Comment appelle-t-on le document à l’origine d’une affirmation ?",
+      "hint": "C’est l’origine de l’information.",
+      "explanation": "Une étude peut être la source d’une statistique."
+    }
+  },
+  {
+    "id": "q31",
+    "level": 4,
+    "en": {
+      "term": "Citation",
+      "clue": "What points the reader to a supporting document?",
+      "hint": "Look for a footnote or link.",
+      "explanation": "A citation may be incorrect. Open it and check what it says."
+    },
+    "fr": {
+      "term": "Référence",
+      "clue": "Qu’est-ce qui renvoie le lecteur vers un document justificatif ?",
+      "hint": "Cherche une note ou un lien.",
+      "explanation": "Une référence peut être erronée. Ouvre-la et vérifie son contenu."
+    }
+  },
+  {
+    "id": "q32",
+    "level": 4,
+    "en": {
+      "term": "Privacy",
+      "clue": "Which concern arises when pasting someone’s address into a public chat?",
+      "hint": "It concerns personal information.",
+      "explanation": "Remove identifying details before sharing an example."
+    },
+    "fr": {
+      "term": "Vie privée",
+      "clue": "Quel enjeu soulève le partage de l’adresse de quelqu’un dans un chat public ?",
+      "hint": "Cela concerne les informations personnelles.",
+      "explanation": "Retire les détails identifiants avant de partager un exemple."
+    }
+  },
+  {
+    "id": "q33",
+    "level": 4,
+    "en": {
+      "term": "Uncertainty",
+      "clue": "What should a model acknowledge when the evidence is weak?",
+      "hint": "It means not knowing for sure.",
+      "explanation": "A confident tone can hide uncertainty."
+    },
+    "fr": {
+      "term": "Incertitude",
+      "clue": "Que devrait reconnaître un modèle si les preuves sont faibles ?",
+      "hint": "C’est le fait de ne pas être sûr.",
+      "explanation": "Un ton assuré peut masquer une incertitude."
+    }
+  },
+  {
+    "id": "q34",
+    "level": 4,
+    "en": {
+      "term": "Deepfake",
+      "clue": "What is a synthetic video that imitates a real person saying something?",
+      "hint": "It can imitate a face or a voice.",
+      "explanation": "Verify an unexpected video through an independent channel."
+    },
+    "fr": {
+      "term": "Hypertrucage",
+      "clue": "Comment appelle-t-on une vidéo synthétique qui imite une personne réelle ?",
+      "hint": "Cela peut imiter un visage ou une voix.",
+      "explanation": "Vérifie une vidéo inattendue via un canal indépendant."
+    }
+  },
+  {
+    "id": "q35",
+    "level": 4,
+    "en": {
+      "term": "Human review",
+      "clue": "What step asks a person to check AI work before approval?",
+      "hint": "A person makes the final judgment.",
+      "explanation": "A teacher checking generated quiz answers is human review."
+    },
+    "fr": {
+      "term": "Contrôle humain",
+      "clue": "Quelle étape demande à une personne de contrôler le travail de l’IA avant validation ?",
+      "hint": "Une personne prend la décision finale.",
+      "explanation": "Un professeur qui relit un quiz généré effectue un contrôle humain."
+    }
+  },
+  {
+    "id": "q36",
+    "level": 4,
+    "en": {
+      "term": "Outdated data",
+      "clue": "What could explain an AI giving last year’s opening hours?",
+      "hint": "The information was once accurate.",
+      "explanation": "Time-sensitive details can change. Check the latest official listing."
+    },
+    "fr": {
+      "term": "Données périmées",
+      "clue": "Pourquoi une IA pourrait-elle donner les horaires de l’année passée ?",
+      "hint": "L’information était correcte autrefois.",
+      "explanation": "Les informations peuvent changer. Consulte la fiche officielle la plus récente."
+    }
+  },
+  {
+    "id": "q37",
+    "level": 5,
+    "en": {
+      "term": "Agent",
+      "clue": "What AI system can pursue a goal by choosing and using tools?",
+      "hint": "It can take several steps on your behalf.",
+      "explanation": "An agent could look up available times and draft an invitation."
+    },
+    "fr": {
+      "term": "Agent",
+      "clue": "Quel système IA peut poursuivre un objectif en choisissant et utilisant des outils ?",
+      "hint": "Il peut faire plusieurs étapes pour toi.",
+      "explanation": "Un agent peut rechercher des disponibilités et préparer une invitation."
+    }
+  },
+  {
+    "id": "q38",
+    "level": 5,
+    "en": {
+      "term": "Tool",
+      "clue": "What external function lets an agent perform an action?",
+      "hint": "A calculator is one example.",
+      "explanation": "An agent can call a calendar tool to check availability."
+    },
+    "fr": {
+      "term": "Outil",
+      "clue": "Quelle fonction externe permet à un agent d’effectuer une action ?",
+      "hint": "Une calculatrice en est un exemple.",
+      "explanation": "Un agent peut appeler un outil de calendrier pour consulter les disponibilités."
+    }
+  },
+  {
+    "id": "q39",
+    "level": 5,
+    "en": {
+      "term": "Memory",
+      "clue": "What lets an agent retain a preference for a later conversation?",
+      "hint": "Think of remembering a preferred language.",
+      "explanation": "Memory can store a preference when enabled. Check what is saved."
+    },
+    "fr": {
+      "term": "Mémoire",
+      "clue": "Qu’est-ce qui permet de conserver une préférence pour un échange ultérieur ?",
+      "hint": "Pense au fait de retenir une langue préférée.",
+      "explanation": "La mémoire peut retenir une préférence si elle est activée. Vérifie ce qui est conservé."
+    }
+  },
+  {
+    "id": "q40",
+    "level": 5,
+    "en": {
+      "term": "MCP",
+      "clue": "Which open protocol connects AI applications to tools and data sources?",
+      "hint": "Its full name is Model Context Protocol.",
+      "explanation": "An MCP server can expose a document search tool to a compatible client."
+    },
+    "fr": {
+      "term": "MCP",
+      "clue": "Quel protocole ouvert relie des applications IA à des outils et sources de données ?",
+      "hint": "Son nom complet est Model Context Protocol.",
+      "explanation": "Un serveur MCP peut proposer un outil de recherche documentaire à un client compatible."
+    }
+  },
+  {
+    "id": "q41",
+    "level": 5,
+    "en": {
+      "term": "Goal",
+      "clue": "What describes the end result an agent should achieve?",
+      "hint": "Think of the destination.",
+      "explanation": "“Find a time everyone can attend” defines a goal."
+    },
+    "fr": {
+      "term": "Objectif",
+      "clue": "Qu’est-ce qui décrit le résultat final à atteindre ?",
+      "hint": "Pense à la destination.",
+      "explanation": "« Trouve un créneau qui convient à tous » définit un objectif."
+    }
+  },
+  {
+    "id": "q42",
+    "level": 5,
+    "en": {
+      "term": "Plan",
+      "clue": "What is an ordered set of steps toward a goal?",
+      "hint": "It lays out what to do first and next.",
+      "explanation": "Check calendars, compare times and draft an invitation form a plan."
+    },
+    "fr": {
+      "term": "Plan",
+      "clue": "Comment appelle-t-on une suite d’étapes vers un objectif ?",
+      "hint": "Cela indique quoi faire d’abord puis ensuite.",
+      "explanation": "Consulter les agendas, comparer les horaires et préparer une invitation forment un plan."
+    }
+  },
+  {
+    "id": "q43",
+    "level": 5,
+    "en": {
+      "term": "Approval",
+      "clue": "What must an agent wait for when asking “May I send this?”",
+      "hint": "You can accept or decline.",
+      "explanation": "A person can approve an email after reviewing the draft."
+    },
+    "fr": {
+      "term": "Approbation",
+      "clue": "Qu’attend un agent lorsqu’il demande « Puis-je envoyer ce message ? » ?",
+      "hint": "Tu peux accepter ou refuser.",
+      "explanation": "Une personne peut approuver un courriel après relecture du brouillon."
+    }
+  },
+  {
+    "id": "q44",
+    "level": 5,
+    "en": {
+      "term": "Permission",
+      "clue": "What defines which files an agent is allowed to read?",
+      "hint": "Think of access rights.",
+      "explanation": "Read-only permission lets a tool read a file without changing it."
+    },
+    "fr": {
+      "term": "Autorisation",
+      "clue": "Qu’est-ce qui détermine quels fichiers un agent a le droit de lire ?",
+      "hint": "Pense aux droits d’accès.",
+      "explanation": "Une autorisation de lecture seule permet de lire un fichier sans le modifier."
+    }
+  },
+  {
+    "id": "q45",
+    "level": 5,
+    "en": {
+      "term": "Workflow",
+      "clue": "What reusable sequence can run every time a new request arrives?",
+      "hint": "It links a trigger to steps.",
+      "explanation": "A workflow can route new requests to a reviewer and record the outcome."
+    },
+    "fr": {
+      "term": "Flux de travail",
+      "clue": "Quelle séquence réutilisable peut démarrer à chaque nouvelle demande ?",
+      "hint": "Elle relie un déclencheur à des étapes.",
+      "explanation": "Un flux de travail peut envoyer les demandes à un responsable et enregistrer le résultat."
+    }
+  }
+]
