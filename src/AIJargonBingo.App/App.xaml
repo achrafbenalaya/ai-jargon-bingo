@@ -6,6 +6,78 @@
     xmlns:local="using:AIJargonBingo_App">
     <Application.Resources>
         <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <SolidColorBrush x:Key="GameBackgroundBrush" Color="#0C1A2E" />
+                    <SolidColorBrush x:Key="GameSurfaceBrush" Color="#182B43" />
+                    <SolidColorBrush x:Key="GameBorderBrush" Color="#334964" />
+                    <SolidColorBrush x:Key="HeroBackgroundBrush" Color="#034A52" />
+                    <SolidColorBrush x:Key="HeroForegroundBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="HeroAccentBrush" Color="#69EFD0" />
+                    <SolidColorBrush x:Key="HeroAccentForegroundBrush" Color="#092736" />
+                    <SolidColorBrush x:Key="ClueBackgroundBrush" Color="#223C59" />
+                    <SolidColorBrush x:Key="MatchedBackgroundBrush" Color="#174D43" />
+                    <SolidColorBrush x:Key="MatchedForegroundBrush" Color="#B8FBE5" />
+                    <SolidColorBrush x:Key="WrongBackgroundBrush" Color="#603D24" />
+                    <SolidColorBrush x:Key="WrongForegroundBrush" Color="#FFE6BE" />
+                    <LinearGradientBrush x:Key="ResultBackgroundBrush" StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#411DA8" Offset="0" />
+                        <GradientStop Color="#084BF4" Offset="1" />
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="ResultForegroundBrush" Color="#FFFFFF" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="GameBackgroundBrush" Color="#F4F8FF" />
+                    <SolidColorBrush x:Key="GameSurfaceBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="GameBorderBrush" Color="#CFDAEA" />
+                    <SolidColorBrush x:Key="HeroBackgroundBrush" Color="#034A52" />
+                    <SolidColorBrush x:Key="HeroForegroundBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="HeroAccentBrush" Color="#69EFD0" />
+                    <SolidColorBrush x:Key="HeroAccentForegroundBrush" Color="#092736" />
+                    <SolidColorBrush x:Key="ClueBackgroundBrush" Color="#DFEBFF" />
+                    <SolidColorBrush x:Key="MatchedBackgroundBrush" Color="#D3F9E9" />
+                    <SolidColorBrush x:Key="MatchedForegroundBrush" Color="#075B49" />
+                    <SolidColorBrush x:Key="WrongBackgroundBrush" Color="#FFEFD6" />
+                    <SolidColorBrush x:Key="WrongForegroundBrush" Color="#783400" />
+                    <LinearGradientBrush x:Key="ResultBackgroundBrush" StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#411DA8" Offset="0" />
+                        <GradientStop Color="#084BF4" Offset="1" />
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="ResultForegroundBrush" Color="#FFFFFF" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="GameBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="GameSurfaceBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="GameBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="HeroBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="HeroForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="HeroAccentBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                    <SolidColorBrush x:Key="HeroAccentForegroundBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="ClueBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="MatchedBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="MatchedForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="WrongBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="WrongForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="ResultBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="ResultForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+            <Style x:Key="MatchedTileContent" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource MatchedBackgroundBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource MatchedForegroundBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+            </Style>
+            <Style x:Key="WrongTileContent" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource WrongBackgroundBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource WrongForegroundBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+            </Style>
+            <Style x:Key="MatchedTileText" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{ThemeResource MatchedForegroundBrush}" />
+            </Style>
+            <Style x:Key="WrongTileText" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{ThemeResource WrongForegroundBrush}" />
+            </Style>
             <ResourceDictionary.MergedDictionaries>
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
                 <!-- Other merged dictionaries here -->

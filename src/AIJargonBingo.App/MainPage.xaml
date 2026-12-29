@@ -3,7 +3,8 @@
     x:Class="AIJargonBingo_App.MainPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    Background="{ThemeResource GameBackgroundBrush}"
+    FontFamily="Segoe UI Variable">
     <NavigationView
         x:Name="Navigation"
         PaneDisplayMode="Top"
@@ -35,31 +36,57 @@
                 </StackPanel>
 
                 <StackPanel x:Name="PlayPanel" Grid.Row="1" Visibility="Collapsed" Spacing="20">
-                    <TextBlock Text="AI Jargon Bingo" FontSize="36" FontWeight="SemiBold" TextWrapping="Wrap" />
-                    <TextBlock x:Name="PlayIntro" Text="Learn AI vocabulary, one clue at a time." FontSize="18" TextWrapping="Wrap" />
-                    <Border Padding="24" CornerRadius="12"
-                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
-                        <StackPanel Spacing="12">
-                            <TextBlock x:Name="FeaturedHeading" Text="YOUR NEXT LEVEL" FontWeight="SemiBold" />
-                            <TextBlock x:Name="FeaturedTitle" FontSize="26" FontWeight="SemiBold" TextWrapping="Wrap" />
-                            <TextBlock x:Name="FeaturedDescription" TextWrapping="Wrap" />
-                            <TextBlock x:Name="FeaturedStatus" TextWrapping="Wrap" />
-                            <StackPanel Spacing="8">
-                                <Button x:Name="FeaturedButton" MinHeight="44" Margin="0,0,12,8" Click="Featured_Click" />
+                    <TextBlock x:Name="PlayHeading" FontSize="32" FontWeight="Bold" TextWrapping="Wrap" />
+                    <TextBlock x:Name="PlayIntro" Text="Learn AI vocabulary, one clue at a time." FontSize="16" TextWrapping="Wrap" />
+                    <Border Padding="28" CornerRadius="14"
+                            Background="{ThemeResource HeroBackgroundBrush}"
+                            BorderBrush="{ThemeResource GameBorderBrush}" BorderThickness="1">
+                        <Grid ColumnSpacing="16" SizeChanged="HeroLayout_SizeChanged">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition x:Name="HeroArtColumn" Width="2*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Spacing="12" VerticalAlignment="Center">
+                                <TextBlock x:Name="FeaturedHeading" FontWeight="SemiBold" Foreground="{ThemeResource HeroForegroundBrush}" />
+                                <TextBlock x:Name="FeaturedTitle" FontSize="36" FontWeight="Bold" TextWrapping="Wrap" Foreground="{ThemeResource HeroForegroundBrush}" />
+                                <TextBlock x:Name="FeaturedDescription" FontSize="17" TextWrapping="Wrap" Foreground="{ThemeResource HeroForegroundBrush}" />
+                                <TextBlock x:Name="FeaturedStatus" TextWrapping="Wrap" Foreground="{ThemeResource HeroForegroundBrush}" />
+                                <Button x:Name="FeaturedButton" MinHeight="44" HorizontalAlignment="Left"
+                                        Background="{ThemeResource HeroAccentBrush}" Foreground="{ThemeResource HeroAccentForegroundBrush}"
+                                        Click="Featured_Click" />
                                 <Button x:Name="ContinueButton" Content="Continue round" MinHeight="44"
-                                        Margin="0,0,12,8" Visibility="Collapsed" Click="Continue_Click" />
+                                        HorizontalAlignment="Left" Visibility="Collapsed" Click="Continue_Click" />
                             </StackPanel>
-                        </StackPanel>
+                            <Viewbox x:Name="HeroArt" Grid.Column="1" MaxWidth="340" MaxHeight="220"
+                                     IsHitTestVisible="False" AutomationProperties.AccessibilityView="Raw">
+                                <Grid Width="300" Height="190">
+                                    <Ellipse Width="230" Height="110" Fill="#087C79" HorizontalAlignment="Center" VerticalAlignment="Bottom" />
+                                    <Border Width="150" Height="112" CornerRadius="56" Background="#69EFD0"
+                                            BorderBrush="#B4FFF0" BorderThickness="5" VerticalAlignment="Center">
+                                        <Border Margin="9" CornerRadius="40" Background="#0C2942">
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="28">
+                                                <Ellipse Width="17" Height="17" Fill="#69EFD0" />
+                                                <Ellipse Width="17" Height="17" Fill="#69EFD0" />
+                                            </StackPanel>
+                                        </Border>
+                                    </Border>
+                                    <Ellipse Width="16" Height="16" Fill="#69EFD0" VerticalAlignment="Top" Margin="0,12,0,0" />
+                                    <Rectangle Width="5" Height="25" Fill="#69EFD0" VerticalAlignment="Top" Margin="0,26,0,0" />
+                                </Grid>
+                            </Viewbox>
+                        </Grid>
                     </Border>
                     <TextBlock x:Name="MoreLevelsText" Text="More levels" FontSize="24" FontWeight="SemiBold" />
-                    <StackPanel x:Name="LevelCards" Spacing="8" />
+                    <Grid x:Name="LevelCards" ColumnSpacing="14" RowSpacing="14" SizeChanged="LevelCards_SizeChanged" />
                 </StackPanel>
 
                 <StackPanel x:Name="BoardPanel" Grid.Row="1" Visibility="Collapsed" Spacing="16">
                     <Button x:Name="BoardBackButton" Content="← Play" MinHeight="44" HorizontalAlignment="Left" Click="BackToPlay_Click" />
                     <TextBlock x:Name="BoardTitle" FontSize="28" FontWeight="SemiBold" TextWrapping="Wrap" />
                     <TextBlock x:Name="BoardStats" FontSize="16" AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" />
+                    <ProgressBar x:Name="BoardProgress" Minimum="0" Maximum="9" Height="8"
+                                 HorizontalAlignment="Stretch" IsHitTestVisible="False"
+                                 AutomationProperties.AccessibilityView="Raw" />
                     <Grid x:Name="BoardLayout" ColumnSpacing="16" RowSpacing="16" SizeChanged="BoardLayout_SizeChanged">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition x:Name="ClueColumn" Width="35*" />
@@ -70,9 +97,11 @@
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
                         <Border x:Name="ClueCard" Padding="24" CornerRadius="12"
-                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                                Background="{ThemeResource ClueBackgroundBrush}"
+                                BorderBrush="{ThemeResource GameBorderBrush}" BorderThickness="1">
                             <StackPanel Spacing="16">
+                                <FontIcon Glyph="&#xE8BD;" FontFamily="Segoe MDL2 Assets" FontSize="36"
+                                          HorizontalAlignment="Left" AutomationProperties.AccessibilityView="Raw" />
                                 <TextBlock x:Name="ClueNumber" FontWeight="SemiBold" />
                                 <TextBlock x:Name="ClueText" FontSize="22" FontWeight="SemiBold"
                                            TextWrapping="Wrap" IsTabStop="True"
@@ -99,21 +128,55 @@
                             </Grid.RowDefinitions>
                         </Grid>
                     </Grid>
+                    <Border Padding="16" CornerRadius="10" Background="{ThemeResource GameSurfaceBrush}"
+                            BorderBrush="{ThemeResource GameBorderBrush}" BorderThickness="1">
+                        <TextBlock x:Name="BoardInstructions" TextWrapping="Wrap" />
+                    </Border>
                 </StackPanel>
 
                 <StackPanel x:Name="ResultsPanel" Grid.Row="1" Visibility="Collapsed" Spacing="20">
-                    <TextBlock x:Name="ResultsTitle" Text="Level complete!" FontSize="36" FontWeight="SemiBold" />
-                    <TextBlock x:Name="ResultsSummary" FontSize="22" TextWrapping="Wrap" />
-                    <TextBlock x:Name="ResultsMatches" Text="Your matches" FontSize="24" FontWeight="SemiBold" />
-                    <StackPanel x:Name="ResultsTerms" Spacing="10" />
-                    <StackPanel Spacing="8">
-                        <Button x:Name="PlayAgainButton" Content="Play again" MinHeight="44" Margin="0,0,12,8" Click="PlayAgain_Click" />
-                        <Button x:Name="FullBoardButton" Content="Full board" MinHeight="44" Margin="0,0,12,8" Click="FullBoard_Click" />
-                        <Button x:Name="NextLevelButton" Content="Next level" MinHeight="44" Margin="0,0,12,8" Click="NextLevel_Click" />
-                        <Button x:Name="ShareButton" MinHeight="44" Margin="0,0,12,8" Click="Share_Click" />
-                        <Button x:Name="ResultsPlayButton" Content="Play" MinHeight="44" Margin="0,0,12,8" Click="BackToPlay_Click" />
-                        <Button x:Name="ResultsProgressButton" Content="Progress" MinHeight="44" Margin="0,0,12,8" Click="ResultsProgress_Click" />
-                    </StackPanel>
+                    <TextBlock x:Name="ResultsTitle" Text="Level complete!" FontSize="36" FontWeight="Bold" TextWrapping="Wrap" />
+                    <TextBlock x:Name="ResultsSummary" FontSize="18" TextWrapping="Wrap" />
+                    <Grid x:Name="ResultsLayout" ColumnSpacing="16" RowSpacing="16" SizeChanged="ResultsLayout_SizeChanged">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition x:Name="ResultsTermsColumn" Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Border Padding="28" CornerRadius="14" Background="{ThemeResource ResultBackgroundBrush}"
+                                BorderBrush="{ThemeResource GameBorderBrush}" BorderThickness="1">
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <StackPanel Spacing="12">
+                                    <TextBlock Text="AI Jargon Bingo" FontSize="22" FontWeight="Bold" Foreground="{ThemeResource ResultForegroundBrush}" />
+                                    <TextBlock x:Name="ResultLevel" FontSize="18" TextWrapping="Wrap" Foreground="{ThemeResource ResultForegroundBrush}" />
+                                    <TextBlock x:Name="ResultScore" FontSize="44" FontWeight="Bold" TextWrapping="Wrap" Foreground="{ThemeResource ResultForegroundBrush}" />
+                                    <TextBlock x:Name="ResultHints" FontSize="16" TextWrapping="Wrap" Foreground="{ThemeResource ResultForegroundBrush}" />
+                                </StackPanel>
+                                <FontIcon Grid.Column="1" Glyph="&#xE734;" FontFamily="Segoe MDL2 Assets" FontSize="54"
+                                          Foreground="{ThemeResource ResultForegroundBrush}" VerticalAlignment="Center"
+                                          AutomationProperties.AccessibilityView="Raw" />
+                            </Grid>
+                        </Border>
+                        <Border x:Name="ResultsTermsCard" Grid.Column="1" Padding="24" CornerRadius="14"
+                                Background="{ThemeResource GameSurfaceBrush}" BorderBrush="{ThemeResource GameBorderBrush}" BorderThickness="1">
+                            <StackPanel Spacing="16">
+                                <TextBlock x:Name="ResultsMatches" Text="Your matches" FontSize="24" FontWeight="SemiBold" />
+                                <StackPanel x:Name="ResultsTerms" Spacing="14" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                    <Grid x:Name="ResultsActions" ColumnSpacing="12" RowSpacing="12" SizeChanged="ResultsActions_SizeChanged">
+                        <Button x:Name="PlayAgainButton" Content="Play again" MinHeight="44" HorizontalAlignment="Stretch" Click="PlayAgain_Click" />
+                        <Button x:Name="FullBoardButton" Content="Full board" MinHeight="44" HorizontalAlignment="Stretch" Click="FullBoard_Click" />
+                        <Button x:Name="NextLevelButton" Content="Next level" MinHeight="44" HorizontalAlignment="Stretch" Style="{StaticResource AccentButtonStyle}" Click="NextLevel_Click" />
+                        <Button x:Name="ShareButton" MinHeight="44" HorizontalAlignment="Stretch" Click="Share_Click" />
+                        <Button x:Name="ResultsPlayButton" Content="Play" MinHeight="44" HorizontalAlignment="Stretch" Click="BackToPlay_Click" />
+                        <Button x:Name="ResultsProgressButton" Content="Progress" MinHeight="44" HorizontalAlignment="Stretch" Click="ResultsProgress_Click" />
+                    </Grid>
                 </StackPanel>
 
                 <StackPanel x:Name="SharePanel" Grid.Row="1" Visibility="Collapsed" Spacing="16">
