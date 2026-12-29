@@ -17,8 +17,8 @@
             <NavigationViewItem x:Name="ProgressNav" Content="Progress" Tag="Progress" Icon="Favorite" />
             <NavigationViewItem x:Name="SettingsNav" Content="Settings" Tag="Settings" Icon="Setting" />
         </NavigationView.MenuItems>
-        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-            <Grid MaxWidth="1200" Margin="24,24,24,40">
+        <ScrollViewer x:Name="ContentScroller" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <Grid Width="{Binding ViewportWidth, ElementName=ContentScroller}" MaxWidth="1248" Padding="24,24,24,40">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
