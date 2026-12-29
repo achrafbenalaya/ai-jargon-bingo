@@ -19,7 +19,7 @@
             <NavigationViewItem x:Name="SettingsNav" Content="Settings" Tag="Settings" Icon="Setting" />
         </NavigationView.MenuItems>
         <ScrollViewer x:Name="ContentScroller" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-            <Grid Width="{Binding ViewportWidth, ElementName=ContentScroller}" MaxWidth="1248" Padding="24,24,24,40">
+            <Grid Width="{Binding ViewportWidth, ElementName=ContentScroller}" MaxWidth="1360" Padding="24,24,24,40">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
@@ -34,6 +34,45 @@
                     <TextBlock x:Name="ErrorTitle" Text="Questions could not be loaded" FontSize="24" FontWeight="SemiBold" />
                     <TextBlock x:Name="ErrorText" TextWrapping="Wrap" />
                     <Button x:Name="RetryButton" Content="Try again" MinHeight="44" Click="Retry_Click" />
+                </StackPanel>
+
+                <StackPanel x:Name="WelcomePanel" Grid.Row="1" Visibility="Collapsed" Spacing="24" MaxWidth="1160">
+                    <ComboBox x:Name="WelcomeLanguage" HorizontalAlignment="Right" MinHeight="44"
+                              SelectionChanged="WelcomeLanguage_SelectionChanged" />
+                    <Grid x:Name="WelcomeLayout" ColumnSpacing="32" RowSpacing="24" SizeChanged="WelcomeLayout_SizeChanged">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition x:Name="WelcomeTextColumn" Width="45*" />
+                            <ColumnDefinition x:Name="WelcomePracticeColumn" Width="55*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                        <StackPanel Spacing="16" VerticalAlignment="Center">
+                            <TextBlock Text="AI Jargon Bingo" FontSize="18" FontWeight="SemiBold" />
+                            <TextBlock x:Name="WelcomeHeading" FontSize="40" FontWeight="Bold" TextWrapping="Wrap" />
+                            <TextBlock x:Name="WelcomeIntroduction" FontSize="18" TextWrapping="Wrap" />
+                            <TextBlock x:Name="WelcomeGoal" FontSize="17" TextWrapping="Wrap" />
+                            <Button x:Name="WelcomeStart" MinHeight="44" HorizontalAlignment="Left"
+                                    Background="{ThemeResource HeroAccentBrush}" Foreground="{ThemeResource HeroAccentForegroundBrush}"
+                                    Click="WelcomeStart_Click" />
+                            <Button x:Name="WelcomeChoose" MinHeight="44" HorizontalAlignment="Left"
+                                    Click="WelcomeChoose_Click" />
+                            <Button x:Name="WelcomeBack" MinHeight="44" HorizontalAlignment="Left"
+                                    Visibility="Collapsed" Click="WelcomeBack_Click" />
+                        </StackPanel>
+                        <Border x:Name="WelcomePracticeCard" Grid.Column="1" Padding="24" CornerRadius="16"
+                                Background="{ThemeResource GameSurfaceBrush}" BorderBrush="{ThemeResource GameBorderBrush}" BorderThickness="1">
+                            <StackPanel Spacing="16">
+                                <local:FeedbackMascot x:Name="WelcomeMascot" HorizontalAlignment="Left" />
+                                <TextBlock x:Name="PracticeLabel" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                <TextBlock x:Name="PracticeClue" FontSize="22" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                <Grid x:Name="PracticeGrid" ColumnSpacing="8" RowSpacing="8" KeyDown="PracticeGrid_KeyDown">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                                </Grid>
+                                <TextBlock x:Name="PracticeFeedback" FontSize="17" TextWrapping="Wrap"
+                                           AutomationProperties.LiveSetting="Polite" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
                 </StackPanel>
 
                 <StackPanel x:Name="PlayPanel" Grid.Row="1" Visibility="Collapsed" Spacing="20">
@@ -55,28 +94,14 @@
                                 <Button x:Name="FeaturedButton" MinHeight="44" HorizontalAlignment="Left"
                                         Background="{ThemeResource HeroAccentBrush}" Foreground="{ThemeResource HeroAccentForegroundBrush}"
                                         Click="Featured_Click" />
-                                <Button x:Name="ContinueButton" Content="Continue round" MinHeight="44"
-                                        HorizontalAlignment="Left" Visibility="Collapsed" Click="Continue_Click" />
                             </StackPanel>
-                            <Viewbox x:Name="HeroArt" Grid.Column="1" MaxWidth="340" MaxHeight="220"
+                            <Viewbox x:Name="HeroArt" Grid.Column="1" MaxWidth="260" MaxHeight="200"
                                      IsHitTestVisible="False" AutomationProperties.AccessibilityView="Raw">
-                                <Grid Width="300" Height="190">
-                                    <Ellipse Width="230" Height="110" Fill="#087C79" HorizontalAlignment="Center" VerticalAlignment="Bottom" />
-                                    <Border Width="150" Height="112" CornerRadius="56" Background="#69EFD0"
-                                            BorderBrush="#B4FFF0" BorderThickness="5" VerticalAlignment="Center">
-                                        <Border Margin="9" CornerRadius="40" Background="#0C2942">
-                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="28">
-                                                <Ellipse Width="17" Height="17" Fill="#69EFD0" />
-                                                <Ellipse Width="17" Height="17" Fill="#69EFD0" />
-                                            </StackPanel>
-                                        </Border>
-                                    </Border>
-                                    <Ellipse Width="16" Height="16" Fill="#69EFD0" VerticalAlignment="Top" Margin="0,12,0,0" />
-                                    <Rectangle Width="5" Height="25" Fill="#69EFD0" VerticalAlignment="Top" Margin="0,26,0,0" />
-                                </Grid>
+                                <local:FeedbackMascot />
                             </Viewbox>
                         </Grid>
                     </Border>
+                    <TextBlock x:Name="PlayProgress" FontSize="16" TextWrapping="Wrap" />
                     <TextBlock x:Name="MoreLevelsText" Text="More levels" FontSize="24" FontWeight="SemiBold" />
                     <Grid x:Name="LevelCards" ColumnSpacing="14" RowSpacing="14" SizeChanged="LevelCards_SizeChanged" />
                 </StackPanel>
@@ -113,6 +138,18 @@
                                 <StackPanel x:Name="FeedbackPanel" Visibility="Collapsed" Spacing="12">
                                     <TextBlock x:Name="FeedbackText" TextWrapping="Wrap" IsTabStop="True"
                                                FontSize="17" AutomationProperties.LiveSetting="Polite" />
+                                    <Button x:Name="LearnMoreButton" MinHeight="44" HorizontalAlignment="Left"
+                                            Visibility="Collapsed" Click="LearnMore_Click" />
+                                    <StackPanel x:Name="LearningPanel" Visibility="Collapsed" Spacing="8">
+                                        <TextBlock x:Name="LearningMeaningTitle" FontWeight="SemiBold" IsTabStop="True" />
+                                        <TextBlock x:Name="LearningMeaning" TextWrapping="Wrap" />
+                                        <TextBlock x:Name="LearningExampleTitle" FontWeight="SemiBold" />
+                                        <TextBlock x:Name="LearningExample" TextWrapping="Wrap" />
+                                        <TextBlock x:Name="LearningWatchOutTitle" FontWeight="SemiBold" />
+                                        <TextBlock x:Name="LearningWatchOut" TextWrapping="Wrap" />
+                                        <TextBlock x:Name="LearningSourceTitle" FontWeight="SemiBold" />
+                                        <TextBlock x:Name="LearningSource" TextWrapping="Wrap" />
+                                    </StackPanel>
                                     <Button x:Name="NextButton" MinHeight="44" HorizontalAlignment="Left"
                                             Click="Next_Click" />
                                 </StackPanel>
@@ -155,6 +192,12 @@
                                     <TextBlock x:Name="ResultLevel" FontSize="18" TextWrapping="Wrap" Foreground="{ThemeResource ResultForegroundBrush}" />
                                     <TextBlock x:Name="ResultScore" FontSize="44" FontWeight="Bold" TextWrapping="Wrap" Foreground="{ThemeResource ResultForegroundBrush}" />
                                     <TextBlock x:Name="ResultHints" FontSize="16" TextWrapping="Wrap" Foreground="{ThemeResource ResultForegroundBrush}" />
+                                    <TextBlock x:Name="ResultMistakes" FontSize="16" TextWrapping="Wrap" Foreground="{ThemeResource ResultForegroundBrush}" />
+                                    <TextBlock x:Name="ResultBest" FontSize="16" TextWrapping="Wrap" Foreground="{ThemeResource ResultForegroundBrush}" />
+                                    <Grid x:Name="ResultMiniBoard" ColumnSpacing="4" RowSpacing="4" MaxWidth="300" HorizontalAlignment="Left">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                                    </Grid>
                                 </StackPanel>
                                 <local:FeedbackMascot x:Name="ResultsMascot" Grid.Column="1" VerticalAlignment="Center" />
                             </Grid>
@@ -170,10 +213,10 @@
                     <Grid x:Name="ResultsActions" ColumnSpacing="12" RowSpacing="12" SizeChanged="ResultsActions_SizeChanged">
                         <Button x:Name="PlayAgainButton" Content="Play again" MinHeight="44" HorizontalAlignment="Stretch" Click="PlayAgain_Click" />
                         <Button x:Name="FullBoardButton" Content="Full board" MinHeight="44" HorizontalAlignment="Stretch" Click="FullBoard_Click" />
-                        <Button x:Name="NextLevelButton" Content="Next level" MinHeight="44" HorizontalAlignment="Stretch" Style="{StaticResource AccentButtonStyle}" Click="NextLevel_Click" />
+                        <Button x:Name="NextLevelButton" Content="Next level" MinHeight="44" HorizontalAlignment="Stretch" Background="{ThemeResource HeroAccentBrush}" Foreground="{ThemeResource HeroAccentForegroundBrush}" Click="NextLevel_Click" />
                         <Button x:Name="ShareButton" MinHeight="44" HorizontalAlignment="Stretch" Click="Share_Click" />
                         <Button x:Name="ResultsPlayButton" Content="Play" MinHeight="44" HorizontalAlignment="Stretch" Click="BackToPlay_Click" />
-                        <Button x:Name="ResultsProgressButton" Content="Progress" MinHeight="44" HorizontalAlignment="Stretch" Click="ResultsProgress_Click" />
+                        <Button x:Name="ResultsProgressButton" Content="Progress" MinHeight="44" HorizontalAlignment="Stretch" Background="{ThemeResource HeroAccentBrush}" Foreground="{ThemeResource HeroAccentForegroundBrush}" Click="ResultsProgress_Click" />
                     </Grid>
                 </StackPanel>
 
@@ -212,6 +255,8 @@
                 </StackPanel>
 
                 <StackPanel x:Name="GlossaryPanel" Grid.Row="1" Visibility="Collapsed" Spacing="16">
+                    <Button x:Name="GlossaryBackButton" MinHeight="44" HorizontalAlignment="Left"
+                            Visibility="Collapsed" Click="GlossaryBack_Click" />
                     <TextBlock x:Name="GlossaryTitle" FontSize="32" FontWeight="SemiBold" />
                     <TextBox x:Name="GlossarySearch" MinHeight="44" TextChanged="GlossarySearch_TextChanged" />
                     <TextBlock x:Name="GlossaryEmpty" Visibility="Collapsed" TextWrapping="Wrap" />
@@ -221,7 +266,7 @@
                 <StackPanel x:Name="ProgressPanel" Grid.Row="1" Visibility="Collapsed" Spacing="16">
                     <TextBlock x:Name="ProgressTitle" FontSize="32" FontWeight="SemiBold" />
                     <TextBlock x:Name="SeenCount" FontSize="18" TextWrapping="Wrap" />
-                    <StackPanel x:Name="ProgressItems" Spacing="12" />
+                    <Grid x:Name="ProgressItems" ColumnSpacing="14" RowSpacing="14" SizeChanged="ProgressItems_SizeChanged" />
                 </StackPanel>
 
                 <StackPanel x:Name="SettingsPanel" Grid.Row="1" Visibility="Collapsed" Spacing="16" MaxWidth="600" HorizontalAlignment="Left">
@@ -229,6 +274,7 @@
                     <ComboBox x:Name="LanguagePicker" MinHeight="44" SelectionChanged="LanguagePicker_SelectionChanged" />
                     <ComboBox x:Name="ThemePicker" MinHeight="44" SelectionChanged="ThemePicker_SelectionChanged" />
                     <ToggleSwitch x:Name="SoundToggle" Toggled="SoundToggle_Toggled" />
+                    <Button x:Name="HowToPlayButton" MinHeight="44" Click="HowToPlay_Click" />
                     <TextBlock x:Name="AboutText" TextWrapping="Wrap" />
                     <HyperlinkButton x:Name="PrivacyLink" MinHeight="44" Click="Privacy_Click" />
                     <Button x:Name="ResetButton" MinHeight="44" Click="Reset_Click" />

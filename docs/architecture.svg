@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080" font-family="Segoe UI, Arial, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">AI Jargon Bingo architecture</title>
+  <desc id="desc">A native WinUI 3 app project uses a UI-independent core library, bundled question content and a local progress file. Sharing leaves the app only when the player asks. An xUnit project tests the core and selected app services.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .h { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 15px; fill: #475569; }
+      .t { font-size: 17px; font-weight: 600; fill: #0f172a; }
+      .d { font-size: 14px; fill: #334155; }
+      .l { font-size: 14px; fill: #334155; font-style: italic; }
+      .box { fill: #ffffff; stroke-width: 1.5; }
+      .edge { stroke: #334155; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .dash { stroke-dasharray: 7 6; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1080" fill="#f8fafc"/>
+  <text x="40" y="50" font-size="30" font-weight="700" fill="#0f172a">AI Jargon Bingo: architecture</text>
+  <text x="40" y="78" class="s">Native Windows app · C# / XAML / WinUI 3 · works offline · no account, server or live AI calls</text>
+
+  <!-- App layer -->
+  <rect x="40" y="100" width="1220" height="390" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="64" y="134" class="h">AIJargonBingo.App</text>
+  <text x="270" y="134" class="s">net10.0-windows · packaged WinUI 3 · UI, navigation and Windows integration</text>
+
+  <g>
+    <rect x="64" y="156" width="780" height="180" rx="12" class="box" stroke="#2563eb"/>
+    <text x="84" y="186" class="t">MainWindow → MainPage (NavigationView)</text>
+    <text x="84" y="208" class="d">One page that switches between panels:</text>
+    <g font-size="14" fill="#1e3a8a" text-anchor="middle">
+      <g fill="#dbeafe">
+        <rect x="84" y="224" width="175" height="38" rx="8"/><rect x="271" y="224" width="175" height="38" rx="8"/>
+        <rect x="458" y="224" width="175" height="38" rx="8"/><rect x="645" y="224" width="175" height="38" rx="8"/>
+        <rect x="84" y="276" width="175" height="38" rx="8"/><rect x="271" y="276" width="175" height="38" rx="8"/>
+        <rect x="458" y="276" width="175" height="38" rx="8"/><rect x="645" y="276" width="175" height="38" rx="8"/>
+      </g>
+      <text x="171" y="248">Welcome + practice</text><text x="358" y="248">Play hub (levels)</text>
+      <text x="545" y="248">Board + Learn more</text><text x="732" y="248">Results</text>
+      <text x="171" y="300">Share</text><text x="358" y="300">Glossary</text>
+      <text x="545" y="300">Progress</text><text x="732" y="300">Settings</text>
+    </g>
+  </g>
+
+  <rect x="868" y="156" width="368" height="84" rx="12" class="box" stroke="#2563eb"/>
+  <text x="888" y="184" class="t">FeedbackMascot (“Byte”)</text>
+  <text x="888" y="206" class="d">Expressions and wave; the wave respects</text>
+  <text x="888" y="224" class="d">the Windows animation setting</text>
+
+  <rect x="868" y="252" width="368" height="84" rx="12" class="box" stroke="#2563eb"/>
+  <text x="888" y="280" class="t">App.xaml · Strings\*.resw</text>
+  <text x="888" y="302" class="d">Light, Dark, High Contrast resources</text>
+  <text x="888" y="320" class="d">English and French UI text</text>
+
+  <text x="64" y="372" class="t">Services</text>
+  <g>
+    <rect x="64" y="386" width="270" height="84" rx="12" class="box" stroke="#7c3aed"/>
+    <text x="84" y="414" class="t">LocalProgressStore</text>
+    <text x="84" y="436" class="d">Validate, migrate, recover,</text>
+    <text x="84" y="454" class="d">write via temp file + replace</text>
+    <rect x="348" y="386" width="220" height="84" rx="12" class="box" stroke="#7c3aed"/>
+    <text x="368" y="414" class="t">FeedbackSoundPlayer</text>
+    <text x="368" y="436" class="d">Local WAV tones,</text>
+    <text x="368" y="454" class="d">off by default</text>
+    <rect x="582" y="386" width="220" height="84" rx="12" class="box" stroke="#7c3aed"/>
+    <text x="602" y="414" class="t">ShareContent</text>
+    <text x="602" y="436" class="d">Result text, fixed share</text>
+    <text x="602" y="454" class="d">destinations</text>
+    <rect x="816" y="386" width="200" height="84" rx="12" class="box" stroke="#7c3aed"/>
+    <text x="836" y="414" class="t">TermIcons</text>
+    <text x="836" y="436" class="d">Icon per question ID</text>
+    <rect x="1030" y="386" width="206" height="84" rx="12" class="box" stroke="#7c3aed"/>
+    <text x="1050" y="414" class="t">SaveWarning</text>
+    <text x="1050" y="436" class="d">Localized save errors</text>
+  </g>
+
+  <!-- External -->
+  <rect x="1300" y="100" width="260" height="390" rx="16" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+  <text x="1320" y="134" class="h">Outside the app</text>
+  <text x="1320" y="158" class="s">Only when the player asks</text>
+  <g>
+    <rect x="1320" y="180" width="220" height="70" rx="12" class="box" stroke="#ea580c"/>
+    <text x="1340" y="210" class="t">Clipboard</text><text x="1340" y="232" class="d">Copy result text</text>
+    <rect x="1320" y="266" width="220" height="70" rx="12" class="box" stroke="#ea580c"/>
+    <text x="1340" y="296" class="t">PNG file</text><text x="1340" y="318" class="d">Save scorecard image</text>
+    <rect x="1320" y="386" width="220" height="84" rx="12" class="box" stroke="#ea580c"/>
+    <text x="1340" y="414" class="t">Default browser</text><text x="1340" y="436" class="d">LinkedIn or X page;</text><text x="1340" y="454" class="d">no result data in URL</text>
+  </g>
+  <path class="edge dash" d="M1260,295 L1298,295"/>
+
+  <!-- Core -->
+  <rect x="40" y="540" width="1220" height="290" rx="16" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2"/>
+  <text x="64" y="574" class="h">AIJargonBingo.Core</text>
+  <text x="274" y="574" class="s">net10.0 · game rules and content, with no UI dependency</text>
+
+  <rect x="64" y="596" width="300" height="100" rx="12" class="box" stroke="#059669"/>
+  <text x="84" y="624" class="t">QuestionLoader</text>
+  <text x="84" y="646" class="d">Checks 10 × 9 items, unique IDs and</text>
+  <text x="84" y="664" class="d">terms, EN + FR learning details</text>
+  <text x="84" y="682" class="d">(HTTPS source, review date)</text>
+
+  <rect x="64" y="714" width="300" height="94" rx="12" class="box" stroke="#059669"/>
+  <text x="84" y="742" class="t">QuestionCatalog · Question</text>
+  <text x="84" y="764" class="d">Bilingual term, clue, hint,</text>
+  <text x="84" y="782" class="d">explanation and learning card</text>
+
+  <rect x="420" y="596" width="360" height="212" rx="12" class="box" stroke="#059669" stroke-width="3"/>
+  <text x="440" y="626" class="t">GameEngine</text>
+  <text x="440" y="652" class="d">Start / Resume / Select / Hint / Next</text>
+  <text x="440" y="674" class="d">SeeResults / IsWin</text>
+  <text x="440" y="704" class="d">Classic: any of 8 three-in-a-row lines</text>
+  <text x="440" y="726" class="d">Full board: all 9 tiles (after Classic)</text>
+  <text x="440" y="756" class="d">Score 100 − 10 per wrong − 5 per hint</text>
+  <text x="440" y="778" class="d">Validates saved rounds before resume</text>
+
+  <rect x="808" y="596" width="220" height="100" rx="12" class="box" stroke="#059669"/>
+  <text x="828" y="624" class="t">PlayerProgress</text>
+  <text x="828" y="646" class="d">Unlocks, best scores,</text>
+  <text x="828" y="664" class="d">seen terms, settings,</text>
+  <text x="828" y="682" class="d">active round</text>
+
+  <rect x="808" y="714" width="220" height="94" rx="12" class="box" stroke="#059669"/>
+  <text x="828" y="742" class="t">RoundState</text>
+  <text x="828" y="764" class="d">Board order, clue order,</text>
+  <text x="828" y="782" class="d">matches, penalties</text>
+
+  <rect x="1046" y="596" width="190" height="100" rx="12" class="box" stroke="#059669"/>
+  <text x="1064" y="624" class="t">PracticeExercise</text>
+  <text x="1064" y="646" class="d">Tutorial only;</text>
+  <text x="1064" y="664" class="d">never changes</text>
+  <text x="1064" y="682" class="d">progress</text>
+
+  <rect x="1046" y="714" width="190" height="94" rx="12" class="box" stroke="#059669"/>
+  <text x="1064" y="742" class="t">BingoJsonContext</text>
+  <text x="1064" y="764" class="d">Source-generated</text>
+  <text x="1064" y="782" class="d">JSON (trim-safe)</text>
+
+  <path class="edge" d="M214,696 L214,712"/>
+  <path class="edge" d="M364,761 L418,761"/>
+  <path class="edge" d="M780,646 L806,646"/>
+  <path class="edge" d="M780,761 L806,761"/>
+
+  <path class="edge" d="M640,490 L640,538"/>
+  <text x="652" y="520" class="l">App calls Core</text>
+
+  <!-- Data -->
+  <rect x="40" y="880" width="760" height="170" rx="16" fill="#fefce8" stroke="#fde047" stroke-width="2"/>
+  <text x="64" y="914" class="h">Local data</text>
+  <rect x="64" y="932" width="340" height="96" rx="12" class="box" stroke="#ca8a04"/>
+  <text x="84" y="962" class="t">questions.json</text>
+  <text x="84" y="986" class="d">Bundled in the package, read-only</text>
+  <text x="84" y="1006" class="d">90 questions, offline learning cards</text>
+  <rect x="436" y="932" width="340" height="96" rx="12" class="box" stroke="#ca8a04"/>
+  <text x="456" y="962" class="t">progress.json</text>
+  <text x="456" y="986" class="d">App profile LocalFolder, schema v1</text>
+  <text x="456" y="1006" class="d">Corrupt files are set aside, not deleted</text>
+
+  <path class="edge" d="M150,930 L150,810"/>
+  <text x="162" y="846" class="l">loaded and validated at startup</text>
+  <path class="edge" d="M606,930 L606,856 L20,856 L20,428 L62,428" marker-start="url(#arrow)"/>
+  <text x="618" y="862" class="l">read / write by LocalProgressStore</text>
+
+  <!-- Tests -->
+  <rect x="840" y="880" width="720" height="170" rx="16" fill="#faf5ff" stroke="#d8b4fe" stroke-width="2"/>
+  <text x="864" y="914" class="h">tests\AIJargonBingo.Tests</text>
+  <text x="864" y="942" class="s">xUnit · net10.0 · runs without a UI</text>
+  <text x="864" y="976" class="d">• References Core: rules, content, loader, saves, practice, feedback</text>
+  <text x="864" y="1000" class="d">• Compiles LocalProgressStore, ShareContent, SaveWarning, TermIcons</text>
+  <text x="864" y="1024" class="d">• XAML pages and Windows integration are checked manually / by UI automation</text>
+  <path class="edge dash" d="M1200,880 L1200,832"/>
+  <text x="1212" y="862" class="l">tests</text>
+</svg>

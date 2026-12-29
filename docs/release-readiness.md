@@ -4,6 +4,24 @@ This is not a Store submission or an approved legal notice. The release identity
 publisher, support contact, public privacy-policy URL and final listing have not
 been supplied. Do not publish until the open decisions and checks below are resolved.
 
+## Current version: ten levels
+
+The app now has ten levels (90 English/French questions with offline learning
+cards), a first-run Welcome screen with a practice tile, and redesigned screens.
+See the [architecture overview](architecture.md).
+
+- The self-contained x64 Release build passes, and the Release test run passed
+  75 tests with none failed or skipped.
+- No qualified human factual or French review has been performed. Twelve primary
+  sources were checked for the 45 questions added in levels 6–10.
+- Narrator, high contrast, reduced motion, 200% text size, touch, disconnected
+  offline use and clean-device installation have not been verified for this
+  version.
+
+The package, integration and device records below were made for the earlier
+five-level version (45 questions, 41 or 48 tests). They are kept as history and
+do not verify the current one.
+
 ## Observed package and verification
 
 - The x64 Release app build passed with zero warnings and errors using
@@ -227,7 +245,7 @@ been supplied. Do not publish until the open decisions and checks below are reso
   clipboard access, ACL-denied saves and failed browser launch. Confirm actual
   destination-page behavior and that sharing occurs only on request.
 - Repeat copy and exported 1200×630 PNG checks at other DPI settings.
-- Validate all 45 bilingual content entries, examples and named references with
+- Validate all 90 bilingual content entries, examples and named references with
   a human reviewer. The [native screenshot tour](screenshots/playthrough/README.md)
   records the merged release-icon build, a complete English level 1 Classic
   round at 85/100 (one hint and one wrong answer), sharing previews, glossary,
@@ -240,9 +258,11 @@ been supplied. Do not publish until the open decisions and checks below are reso
 ### English
 
 Learn AI vocabulary, one clue at a time. Match terms in a row, column or diagonal
-to score a bingo, then take on the full board. Explore five levels with 45
-examples covering AI basics, tools, prompts, checking answers and agents. Read
-explanations, search the glossary, and optionally copy or save a scorecard. Play
+to score a bingo, then take on the full board. Explore ten levels with 90
+examples covering AI basics, tools, prompts, checking answers, agents, language
+models, sourced answers, privacy and evaluation. Read explanations, open
+offline Learn more cards, search the glossary, and optionally copy or save a
+scorecard. Play
 in English or French, with no in-game account. External links open only when
 selected and may require an internet connection or account.
 
@@ -250,17 +270,18 @@ selected and may require an internet connection or account.
 
 Découvre le vocabulaire de l’IA, un indice à la fois. Aligne des termes sur une
 ligne, une colonne ou une diagonale pour faire un bingo, puis relève le défi de
-la grille complète. Explore cinq niveaux et 45 exemples sur les bases de l’IA,
-les outils, les prompts, la vérification des réponses et les agents. Lis les
-explications, cherche dans le glossaire et, si tu le souhaites, copie ou
-enregistre ta carte de score. Joue en français ou en anglais, sans compte dans
+la grille complète. Explore dix niveaux et 90 exemples sur les bases de l’IA,
+les outils, les prompts, la vérification des réponses, les agents, les modèles
+de langage, les réponses sourcées, la confidentialité et l’évaluation. Lis les
+explications, ouvre les fiches « En savoir plus » hors ligne, cherche dans le
+glossaire et, si tu le souhaites, copie ou enregistre ta carte de score. Joue en français ou en anglais, sans compte dans
 le jeu. Les liens externes ne s’ouvrent que si tu les sélectionnes et peuvent
 nécessiter une connexion Internet ou un compte.
 
 ## Draft certification notes
 
-- Start on Play. On a clean first launch, start level 1 in Classic and match
-  Data, Model and Prompt, selecting the next action after each explanation and
+- A clean first launch opens the Welcome screen. Start level 1 in Classic and
+  match Data, Model and Prompt, selecting the next action after each explanation and
   See results after the third. The guided order applies to the first level 1
   Classic round only.
 - To test sharing, choose Share result. Copy and save are optional; LinkedIn and
@@ -282,7 +303,7 @@ nécessiter une connexion Internet ou un compte.
 - **Public policy URL:** [not yet published]
 
 AI Jargon Bingo stores game settings, unlocked levels, best scores, encountered
-term IDs and the current round in a `progress.json` file in the Windows app
+term IDs, whether the Welcome screen was dismissed and the current round in a `progress.json` file in the Windows app
 profile. The app uses that information to restore play and show progress. Its
 reviewed gameplay and sharing code does not send game scores to a developer
 server and does not ask for an in-game account. Review the final package and

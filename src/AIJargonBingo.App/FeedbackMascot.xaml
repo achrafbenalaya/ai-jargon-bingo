@@ -4,38 +4,45 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     IsHitTestVisible="False"
     AutomationProperties.AccessibilityView="Raw">
-    <Viewbox Width="104" Height="88">
-        <Grid Width="104" Height="88">
-            <Ellipse Width="82" Height="14" VerticalAlignment="Bottom"
-                     Fill="{ThemeResource GameBorderBrush}" />
-            <Border Width="88" Height="66" VerticalAlignment="Top" Margin="0,8,0,0"
-                    CornerRadius="30" Background="{ThemeResource GameBorderBrush}" />
-            <Border Width="88" Height="66" VerticalAlignment="Top" Margin="0,3,0,0"
-                    CornerRadius="30" BorderThickness="3"
-                    BorderBrush="{ThemeResource MatchedForegroundBrush}"
-                    Background="{ThemeResource GameSurfaceBrush}">
+    <Viewbox Width="104" Height="96">
+        <Grid Width="104" Height="96">
+            <Ellipse Width="9" Height="9" VerticalAlignment="Top" Margin="0,0,0,0"
+                     Fill="{ThemeResource MascotShellBrush}" />
+            <Rectangle Width="3" Height="13" VerticalAlignment="Top" Margin="0,7,0,0"
+                       Fill="{ThemeResource MascotShellBrush}" />
+            <Border Width="88" Height="66" VerticalAlignment="Top" Margin="0,19,0,0"
+                    CornerRadius="30" BorderThickness="4"
+                    BorderBrush="{ThemeResource MascotShellBrush}"
+                    Background="{ThemeResource MascotFaceBrush}">
                 <Grid>
                     <Ellipse Width="9" Height="12" Margin="0,0,24,8"
-                             Fill="{ThemeResource MatchedForegroundBrush}" />
+                             Fill="{ThemeResource MascotDetailBrush}" />
                     <Ellipse Width="9" Height="12" Margin="24,0,0,8"
-                             Fill="{ThemeResource MatchedForegroundBrush}" />
+                             Fill="{ThemeResource MascotDetailBrush}" />
                     <Path x:Name="AttentiveMouth" Data="M 0,0 Q 9,5 18,0"
-                          Stroke="{ThemeResource MatchedForegroundBrush}" StrokeThickness="3"
+                          Stroke="{ThemeResource MascotDetailBrush}" StrokeThickness="3"
                           StrokeStartLineCap="Round" StrokeEndLineCap="Round"
                           HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,13" />
                     <Path x:Name="HappyMouth" Data="M 0,0 Q 10,13 20,0"
-                          Stroke="{ThemeResource MatchedForegroundBrush}" StrokeThickness="3"
+                          Stroke="{ThemeResource MascotDetailBrush}" StrokeThickness="3"
                           StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed"
                           HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,10" />
                     <Path x:Name="ConcernedMouth" Data="M 0,4 Q 9,-2 18,4"
-                          Stroke="{ThemeResource MatchedForegroundBrush}" StrokeThickness="3"
+                          Stroke="{ThemeResource MascotDetailBrush}" StrokeThickness="3"
                           StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed"
                           HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,12" />
                     <Path x:Name="CelebrationMouth" Data="M 0,0 Q 10,17 20,0 Z"
-                          Fill="{ThemeResource MatchedForegroundBrush}" Visibility="Collapsed"
+                          Fill="{ThemeResource MascotDetailBrush}" Visibility="Collapsed"
                           HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,10" />
                 </Grid>
             </Border>
+            <Path x:Name="WaveArm" Data="M 0,22 L 14,12 L 12,0"
+                  Stroke="{ThemeResource MascotShellBrush}" StrokeThickness="4"
+                  StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                  Width="18" Height="26" Margin="0,30,0,0"
+                  HorizontalAlignment="Right" VerticalAlignment="Top" Visibility="Collapsed">
+                <Path.RenderTransform><RotateTransform x:Name="ArmRotation" CenterX="0" CenterY="22" /></Path.RenderTransform>
+            </Path>
         </Grid>
     </Viewbox>
 </UserControl>

@@ -29,6 +29,7 @@
     <Compile Include="..\..\src\AIJargonBingo.App\Services\LocalProgressStore.cs" Link="LocalProgressStore.cs" />
     <Compile Include="..\..\src\AIJargonBingo.App\Services\SaveWarning.cs" Link="SaveWarning.cs" />
     <Compile Include="..\..\src\AIJargonBingo.App\Services\ShareContent.cs" Link="ShareContent.cs" />
+    <Compile Include="..\..\src\AIJargonBingo.App\Services\TermIcons.cs" Link="TermIcons.cs" />
   </ItemGroup>
 
 </Project>

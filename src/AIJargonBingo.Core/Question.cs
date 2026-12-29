@@ -4,7 +4,16 @@ public sealed record LocalizedQuestion(
     string Term,
     string Clue,
     string Hint,
-    string Explanation);
+    string Explanation,
+    LearningDetails? Learning = null);
+
+public sealed record LearningDetails(
+    string Meaning,
+    string Example,
+    string WatchOut,
+    string SourceName,
+    string SourceUrl,
+    string ReviewedOn);
 
 public sealed record Question(
     string Id,

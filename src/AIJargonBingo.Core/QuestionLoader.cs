@@ -21,7 +21,7 @@ public static class QuestionLoader
 
         if (questions.Length != QuestionCatalog.LevelCount * QuestionCatalog.QuestionsPerLevel)
         {
-            throw new InvalidDataException("Question content must contain exactly 45 questions.");
+            throw new InvalidDataException($"Question content must contain exactly {QuestionCatalog.LevelCount * QuestionCatalog.QuestionsPerLevel} questions.");
         }
 
         var validated = new List<Question>(questions.Length);
@@ -70,6 +70,14 @@ public static class QuestionLoader
 
         ValidateText(question.En, question.Id, "en");
         ValidateText(question.Fr, question.Id, "fr");
+        if ((question.En!.Learning is null) != (question.Fr!.Learning is null))
+        {
+            throw new InvalidDataException($"Question '{question.Id}' must have learning details in both languages.");
+        }
+        if (question.En.Learning is null)
+        {
+            throw new InvalidDataException($"Question '{question.Id}' must have learning details.");
+        }
     }
 
     private static void ValidateText(LocalizedQuestion? text, string id, string language)
@@ -81,6 +89,18 @@ public static class QuestionLoader
             string.IsNullOrWhiteSpace(text.Explanation))
         {
             throw new InvalidDataException($"Question '{id}' must have nonempty {language} term, clue, hint, and explanation text.");
+        }
+
+        if (text.Learning is { } learning &&
+            (string.IsNullOrWhiteSpace(learning.Meaning) ||
+             string.IsNullOrWhiteSpace(learning.Example) ||
+             string.IsNullOrWhiteSpace(learning.WatchOut) ||
+             string.IsNullOrWhiteSpace(learning.SourceName) ||
+             !Uri.TryCreate(learning.SourceUrl, UriKind.Absolute, out var source) ||
+             source.Scheme != Uri.UriSchemeHttps ||
+             !DateOnly.TryParseExact(learning.ReviewedOn, "yyyy-MM-dd", out _)))
+        {
+            throw new InvalidDataException($"Question '{id}' has invalid {language} learning details.");
         }
     }
 

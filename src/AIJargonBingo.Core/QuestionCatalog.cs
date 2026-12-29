@@ -2,7 +2,7 @@ namespace AIJargonBingo.Core;
 
 public sealed class QuestionCatalog
 {
-    public const int LevelCount = 5;
+    public const int LevelCount = 10;
     public const int QuestionsPerLevel = 9;
 
     private readonly IReadOnlyList<Question> _questions;
@@ -35,7 +35,7 @@ public sealed class QuestionCatalog
     {
         if (level is < 1 or > LevelCount)
         {
-            throw new ArgumentOutOfRangeException(nameof(level), level, "Level must be between 1 and 5.");
+            throw new ArgumentOutOfRangeException(nameof(level), level, $"Level must be between 1 and {LevelCount}.");
         }
 
         return _byLevel[level];

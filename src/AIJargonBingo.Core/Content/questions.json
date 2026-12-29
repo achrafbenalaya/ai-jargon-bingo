@@ -6,13 +6,29 @@
       "term": "Data",
       "clue": "What are the examples a model learns from called?",
       "hint": "Think of a collection of labeled photos.",
-      "explanation": "Photos labeled cat or dog are training data."
+      "explanation": "Photos labeled cat or dog are training data.",
+      "learning": {
+        "meaning": "Training data consists of examples used to help a model learn patterns for a task.",
+        "example": "A supervised image classifier can learn from images labeled with the objects they contain.",
+        "watchOut": "Not all training data is labeled. Unsupervised learning can find patterns without labeled answers.",
+        "sourceName": "Microsoft Learn: Design training data for AI workloads",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/training-data-design",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Données",
       "clue": "Comment appelle-t-on les exemples utilisés pour entraîner un modèle ?",
       "hint": "Pense à un ensemble de photos étiquetées.",
-      "explanation": "Des photos étiquetées chat ou chien sont des données d’entraînement."
+      "explanation": "Des photos étiquetées chat ou chien sont des données d’entraînement.",
+      "learning": {
+        "meaning": "Les données d’entraînement sont des exemples qui aident un modèle à apprendre des régularités pour une tâche.",
+        "example": "Un classificateur d’images supervisé peut apprendre à partir d’images étiquetées selon les objets qu’elles contiennent.",
+        "watchOut": "Toutes les données d’entraînement ne sont pas étiquetées. L’apprentissage non supervisé peut trouver des régularités sans réponses étiquetées.",
+        "sourceName": "Microsoft Learn : concevoir des données d’entraînement pour l’IA",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/training-data-design",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -22,13 +38,29 @@
       "term": "Model",
       "clue": "What learns patterns and uses them on new inputs?",
       "hint": "It is the result of training.",
-      "explanation": "A trained model can classify a photo it has never seen."
+      "explanation": "A trained model can classify a photo it has never seen.",
+      "learning": {
+        "meaning": "A model is a system whose learned parameters help it process new inputs.",
+        "example": "A trained model can classify a photo it has never seen.",
+        "watchOut": "Its results can be wrong even after training.",
+        "sourceName": "Microsoft Learn: Training data",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/training-data-design",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Modèle",
       "clue": "Qu’est-ce qui apprend des régularités pour traiter de nouvelles entrées ?",
       "hint": "C’est le résultat de l’entraînement.",
-      "explanation": "Un modèle entraîné peut classer une photo inédite."
+      "explanation": "Un modèle entraîné peut classer une photo inédite.",
+      "learning": {
+        "meaning": "Un modèle est un système dont les paramètres appris l’aident à traiter de nouvelles entrées.",
+        "example": "Un modèle entraîné peut classer une photo inédite.",
+        "watchOut": "Ses résultats peuvent être erronés même après l’entraînement.",
+        "sourceName": "Microsoft Learn: Training data",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/training-data-design",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -38,13 +70,29 @@
       "term": "Prompt",
       "clue": "What do you call the instructions you give an AI?",
       "hint": "You type it into a chat box.",
-      "explanation": "“Summarize this in three lines” is a prompt."
+      "explanation": "“Summarize this in three lines” is a prompt.",
+      "learning": {
+        "meaning": "A prompt is the question or instruction supplied to an AI system.",
+        "example": "“Summarize this in three lines” is a prompt.",
+        "watchOut": "A clear prompt helps guide a response but does not guarantee accuracy.",
+        "sourceName": "OpenAI: Getting started with ChatGPT",
+        "sourceUrl": "https://openai.com/academy/getting-started/",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Prompt",
       "clue": "Comment appelle-t-on les consignes données à une IA ?",
       "hint": "Tu le saisis dans la zone de discussion.",
-      "explanation": "« Résume ce texte en trois lignes » est un prompt."
+      "explanation": "« Résume ce texte en trois lignes » est un prompt.",
+      "learning": {
+        "meaning": "Un prompt est la question ou la consigne fournie à un système d’IA.",
+        "example": "« Résume ce texte en trois lignes » est un prompt.",
+        "watchOut": "Un prompt clair guide la réponse sans en garantir l’exactitude.",
+        "sourceName": "OpenAI: Getting started with ChatGPT",
+        "sourceUrl": "https://openai.com/academy/getting-started/",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -54,13 +102,29 @@
       "term": "Token",
       "clue": "What small chunk of text does a language model process?",
       "hint": "One word can contain several.",
-      "explanation": "A token can be a word, part of a word or punctuation."
+      "explanation": "A token can be a word, part of a word or punctuation.",
+      "learning": {
+        "meaning": "A token is a unit used to represent text for processing by a language model.",
+        "example": "A token can be a word, part of a word or punctuation.",
+        "watchOut": "A token is not always a complete word.",
+        "sourceName": "Microsoft Learn: Understanding tokens",
+        "sourceUrl": "https://learn.microsoft.com/en-us/dotnet/ai/conceptual/understanding-tokens",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Jeton",
       "clue": "Quelle petite unité de texte un modèle de langage traite-t-il ?",
       "hint": "Un mot peut en contenir plusieurs.",
-      "explanation": "Un jeton peut être un mot, une partie de mot ou un signe de ponctuation."
+      "explanation": "Un jeton peut être un mot, une partie de mot ou un signe de ponctuation.",
+      "learning": {
+        "meaning": "Un jeton est une unité utilisée pour représenter le texte traité par un modèle de langage.",
+        "example": "Un jeton peut être un mot, une partie de mot ou un signe de ponctuation.",
+        "watchOut": "Un jeton n’est pas toujours un mot entier.",
+        "sourceName": "Microsoft Learn: Understanding tokens",
+        "sourceUrl": "https://learn.microsoft.com/en-us/dotnet/ai/conceptual/understanding-tokens",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -70,13 +134,29 @@
       "term": "Chatbot",
       "clue": "What kind of software holds a conversation with you?",
       "hint": "It takes turns with you.",
-      "explanation": "A support chatbot can answer questions about delivery."
+      "explanation": "A support chatbot can answer questions about delivery.",
+      "learning": {
+        "meaning": "A chatbot is software designed to exchange messages with a user.",
+        "example": "A support chatbot can answer questions about delivery.",
+        "watchOut": "A conversational reply can still be inaccurate.",
+        "sourceName": "OpenAI: Getting started with ChatGPT",
+        "sourceUrl": "https://openai.com/academy/getting-started/",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Agent de dialogue",
       "clue": "Quel logiciel dialogue avec toi par messages ?",
       "hint": "Il répond à tes messages.",
-      "explanation": "Un agent de dialogue peut répondre aux questions de livraison."
+      "explanation": "Un agent de dialogue peut répondre aux questions de livraison.",
+      "learning": {
+        "meaning": "Un agent de dialogue est un logiciel conçu pour échanger des messages avec un utilisateur.",
+        "example": "Un agent de dialogue peut répondre aux questions de livraison.",
+        "watchOut": "Une réponse conversationnelle peut néanmoins être inexacte.",
+        "sourceName": "OpenAI: Getting started with ChatGPT",
+        "sourceUrl": "https://openai.com/academy/getting-started/",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -86,13 +166,29 @@
       "term": "Training",
       "clue": "Which process adjusts a model using examples?",
       "hint": "It happens before you use the finished model.",
-      "explanation": "During training, a model can adjust its weights to reduce errors."
+      "explanation": "During training, a model can adjust its weights to reduce errors.",
+      "learning": {
+        "meaning": "Training adjusts model parameters using examples according to a learning objective.",
+        "example": "During training, a model can adjust its weights to reduce errors.",
+        "watchOut": "Training does not guarantee reliable performance on every new input.",
+        "sourceName": "Microsoft Learn: Generative AI",
+        "sourceUrl": "https://learn.microsoft.com/en-us/dotnet/ai/conceptual/how-genai-and-llms-work",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Entraînement",
       "clue": "Quel processus ajuste un modèle à partir d’exemples ?",
       "hint": "Il précède l’utilisation du modèle final.",
-      "explanation": "Pendant l’entraînement, un modèle peut ajuster ses poids pour réduire ses erreurs."
+      "explanation": "Pendant l’entraînement, un modèle peut ajuster ses poids pour réduire ses erreurs.",
+      "learning": {
+        "meaning": "L’entraînement ajuste les paramètres d’un modèle à partir d’exemples selon un objectif d’apprentissage.",
+        "example": "Pendant l’entraînement, un modèle peut ajuster ses poids pour réduire ses erreurs.",
+        "watchOut": "L’entraînement ne garantit pas une bonne performance sur toute nouvelle entrée.",
+        "sourceName": "Microsoft Learn: Generative AI",
+        "sourceUrl": "https://learn.microsoft.com/en-us/dotnet/ai/conceptual/how-genai-and-llms-work",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -102,13 +198,29 @@
       "term": "Bias",
       "clue": "What systematic tendency can make results unfair?",
       "hint": "It can come from unrepresentative examples.",
-      "explanation": "A speech model may perform worse for accents missing from training."
+      "explanation": "A speech model may perform worse for accents missing from training.",
+      "learning": {
+        "meaning": "Bias is a systematic tendency that can lead to different or unfair outcomes.",
+        "example": "A speech model may perform worse for accents missing from training.",
+        "watchOut": "It can arise at several stages, not only from training data.",
+        "sourceName": "Microsoft Learn: Responsible AI",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Biais",
       "clue": "Quelle tendance systématique peut rendre les résultats injustes ?",
       "hint": "Des exemples peu représentatifs peuvent en être la cause.",
-      "explanation": "Un modèle vocal peut moins bien reconnaître les accents absents de l’entraînement."
+      "explanation": "Un modèle vocal peut moins bien reconnaître les accents absents de l’entraînement.",
+      "learning": {
+        "meaning": "Un biais est une tendance systématique pouvant produire des résultats différents ou injustes.",
+        "example": "Un modèle vocal peut moins bien reconnaître les accents absents de l’entraînement.",
+        "watchOut": "Il peut apparaître à plusieurs étapes, pas seulement dans les données d’entraînement.",
+        "sourceName": "Microsoft Learn: Responsible AI",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -118,13 +230,29 @@
       "term": "Prediction",
       "clue": "What is a model’s estimate of an unknown value?",
       "hint": "Think of forecasting tomorrow’s sales.",
-      "explanation": "A sales forecast is a prediction, with some uncertainty."
+      "explanation": "A sales forecast is a prediction, with some uncertainty.",
+      "learning": {
+        "meaning": "A prediction is an estimate a model makes about an unknown or future outcome.",
+        "example": "A sales forecast is a prediction, with some uncertainty.",
+        "watchOut": "A prediction is not a guarantee of what will happen.",
+        "sourceName": "Microsoft Learn: Training data",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/training-data-design",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Prédiction",
       "clue": "Comment nomme-t-on l’estimation d’une valeur inconnue par un modèle ?",
       "hint": "Imagine les ventes prévues pour demain.",
-      "explanation": "Une prévision des ventes est une prédiction avec une part d’incertitude."
+      "explanation": "Une prévision des ventes est une prédiction avec une part d’incertitude.",
+      "learning": {
+        "meaning": "Une prédiction est une estimation produite par un modèle au sujet d’un résultat inconnu ou futur.",
+        "example": "Une prévision des ventes est une prédiction avec une part d’incertitude.",
+        "watchOut": "Une prédiction ne garantit pas ce qui se produira.",
+        "sourceName": "Microsoft Learn: Training data",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/training-data-design",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -134,13 +262,29 @@
       "term": "Output",
       "clue": "What general term covers whatever an AI returns?",
       "hint": "It’s the opposite of input.",
-      "explanation": "A generated image and a written reply are both outputs."
+      "explanation": "A generated image and a written reply are both outputs.",
+      "learning": {
+        "meaning": "An output is the result produced by a system in response to input.",
+        "example": "A generated image and a written reply are both outputs.",
+        "watchOut": "An output can be fluent or convincing without being correct.",
+        "sourceName": "Microsoft Learn: Generative AI",
+        "sourceUrl": "https://learn.microsoft.com/en-us/dotnet/ai/conceptual/how-genai-and-llms-work",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Sortie",
       "clue": "Quel terme général désigne ce que renvoie une IA ?",
       "hint": "C’est le contraire de l’entrée.",
-      "explanation": "Une image générée et une réponse écrite sont des sorties."
+      "explanation": "Une image générée et une réponse écrite sont des sorties.",
+      "learning": {
+        "meaning": "Une sortie est le résultat produit par un système à partir d’une entrée.",
+        "example": "Une image générée et une réponse écrite sont des sorties.",
+        "watchOut": "Une sortie peut être fluide ou convaincante sans être correcte.",
+        "sourceName": "Microsoft Learn: Generative AI",
+        "sourceUrl": "https://learn.microsoft.com/en-us/dotnet/ai/conceptual/how-genai-and-llms-work",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -150,13 +294,29 @@
       "term": "ChatGPT",
       "clue": "Which conversational assistant is made by OpenAI?",
       "hint": "Its name ends in GPT.",
-      "explanation": "You can ask ChatGPT to explain a difficult paragraph in plain language."
+      "explanation": "You can ask ChatGPT to explain a difficult paragraph in plain language.",
+      "learning": {
+        "meaning": "ChatGPT is a conversational AI assistant developed by OpenAI.",
+        "example": "You can ask ChatGPT to explain a difficult paragraph in plain language.",
+        "watchOut": "Review important answers; generated text can contain errors.",
+        "sourceName": "OpenAI: Getting started with ChatGPT",
+        "sourceUrl": "https://openai.com/academy/getting-started/",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "ChatGPT",
       "clue": "Quel assistant conversationnel est créé par OpenAI ?",
       "hint": "Son nom finit par GPT.",
-      "explanation": "Tu peux demander à ChatGPT de simplifier un paragraphe difficile."
+      "explanation": "Tu peux demander à ChatGPT de simplifier un paragraphe difficile.",
+      "learning": {
+        "meaning": "ChatGPT est un assistant conversationnel d’IA développé par OpenAI.",
+        "example": "Tu peux demander à ChatGPT de simplifier un paragraphe difficile.",
+        "watchOut": "Vérifie les réponses importantes : le texte généré peut contenir des erreurs.",
+        "sourceName": "OpenAI: Getting started with ChatGPT",
+        "sourceUrl": "https://openai.com/academy/getting-started/",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -166,13 +326,29 @@
       "term": "Claude",
       "clue": "Which assistant is developed by Anthropic?",
       "hint": "It shares a name with the painter Monet.",
-      "explanation": "Ask Claude to compare two drafts and highlight differences."
+      "explanation": "Ask Claude to compare two drafts and highlight differences.",
+      "learning": {
+        "meaning": "Claude is an AI assistant developed by Anthropic.",
+        "example": "Ask Claude to compare two drafts and highlight differences.",
+        "watchOut": "Review comparisons against the original documents.",
+        "sourceName": "Anthropic: Claude 2.1",
+        "sourceUrl": "https://www.anthropic.com/news/claude-2-1",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Claude",
       "clue": "Quel assistant est développé par Anthropic ?",
       "hint": "Il porte le prénom du peintre Monet.",
-      "explanation": "Demande à Claude de comparer deux brouillons et de relever les différences."
+      "explanation": "Demande à Claude de comparer deux brouillons et de relever les différences.",
+      "learning": {
+        "meaning": "Claude est un assistant d’IA développé par Anthropic.",
+        "example": "Demande à Claude de comparer deux brouillons et de relever les différences.",
+        "watchOut": "Vérifie les comparaisons à l’aide des documents originaux.",
+        "sourceName": "Anthropic: Claude 2.1",
+        "sourceUrl": "https://www.anthropic.com/news/claude-2-1",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -182,13 +358,29 @@
       "term": "Gemini",
       "clue": "Which AI assistant from Google shares its name with the twins of the zodiac?",
       "hint": "Its name starts with G.",
-      "explanation": "Ask Gemini for several ways to organize a study plan."
+      "explanation": "Ask Gemini for several ways to organize a study plan.",
+      "learning": {
+        "meaning": "Gemini is Google's family of AI assistants and models.",
+        "example": "Ask Gemini for several ways to organize a study plan.",
+        "watchOut": "Google advises checking Gemini's responses because they can contain mistakes.",
+        "sourceName": "Google: Use Gemini Apps",
+        "sourceUrl": "https://support.google.com/gemini/answer/13275745?hl=en",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Gemini",
       "clue": "Quel assistant IA de Google porte le nom anglais des Gémeaux ?",
       "hint": "Son nom commence par G.",
-      "explanation": "Demande à Gemini plusieurs façons de structurer un programme de révision."
+      "explanation": "Demande à Gemini plusieurs façons de structurer un programme de révision.",
+      "learning": {
+        "meaning": "Gemini désigne une famille d’assistants et de modèles d’IA de Google.",
+        "example": "Demande à Gemini plusieurs façons de structurer un programme de révision.",
+        "watchOut": "Google recommande de vérifier les réponses de Gemini, qui peuvent comporter des erreurs.",
+        "sourceName": "Google: Use Gemini Apps",
+        "sourceUrl": "https://support.google.com/gemini/answer/13275745?hl=en",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -198,13 +390,29 @@
       "term": "GitHub Copilot",
       "clue": "Which GitHub assistant can suggest code in your editor?",
       "hint": "It sounds like a second pilot.",
-      "explanation": "Ask GitHub Copilot for unit tests, then review and run them."
+      "explanation": "Ask GitHub Copilot for unit tests, then review and run them.",
+      "learning": {
+        "meaning": "GitHub Copilot is an assistant that can help developers write code and tests.",
+        "example": "Ask GitHub Copilot for unit tests, then review and run them.",
+        "watchOut": "Review generated tests and run them; they might not cover every case.",
+        "sourceName": "GitHub Docs: Writing tests with Copilot",
+        "sourceUrl": "https://docs.github.com/en/copilot/tutorials/write-tests",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "GitHub Copilot",
       "clue": "Quel assistant de GitHub peut proposer du code dans ton éditeur ?",
       "hint": "Son nom évoque un second pilote.",
-      "explanation": "Demande des tests unitaires à GitHub Copilot, puis vérifie-les et exécute-les."
+      "explanation": "Demande des tests unitaires à GitHub Copilot, puis vérifie-les et exécute-les.",
+      "learning": {
+        "meaning": "GitHub Copilot est un assistant qui peut aider à écrire du code et des tests.",
+        "example": "Demande des tests unitaires à GitHub Copilot, puis vérifie-les et exécute-les.",
+        "watchOut": "Relis et exécute les tests générés : ils peuvent oublier des cas.",
+        "sourceName": "GitHub Docs: Writing tests with Copilot",
+        "sourceUrl": "https://docs.github.com/en/copilot/tutorials/write-tests",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -212,15 +420,31 @@
     "level": 2,
     "en": {
       "term": "Transcription",
-      "clue": "Which tool turns a recording of a meeting into written words?",
+      "clue": "What is converting a meeting recording into written words called?",
       "hint": "It writes down what people say.",
-      "explanation": "A transcription tool creates a draft transcript. Check the names and numbers."
+      "explanation": "A transcription tool creates a draft transcript. Check the names and numbers.",
+      "learning": {
+        "meaning": "Transcription converts spoken audio into written text.",
+        "example": "A transcription tool creates a draft transcript. Check the names and numbers.",
+        "watchOut": "Names, numbers and speech in noisy recordings may be misrecognized.",
+        "sourceName": "Microsoft Learn: Azure Speech",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/overview",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Transcription",
-      "clue": "Quel outil convertit les paroles d’une réunion en texte ?",
+      "clue": "Comment appelle-t-on la conversion des paroles enregistrées d’une réunion en texte ?",
       "hint": "Il écrit ce qui est dit.",
-      "explanation": "Un outil de transcription produit une transcription provisoire. Vérifie les noms et les chiffres."
+      "explanation": "Un outil de transcription produit une transcription provisoire. Vérifie les noms et les chiffres.",
+      "learning": {
+        "meaning": "La transcription convertit la parole enregistrée en texte.",
+        "example": "Un outil de transcription produit une transcription provisoire. Vérifie les noms et les chiffres.",
+        "watchOut": "Les noms, les nombres et les paroles dans un enregistrement bruité peuvent être mal reconnus.",
+        "sourceName": "Microsoft Learn: Azure Speech",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/overview",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -228,15 +452,31 @@
     "level": 2,
     "en": {
       "term": "Image generator",
-      "clue": "Which tool could draw a new poster from a description?",
+      "clue": "What category names software specialized in creating pictures from descriptions?",
       "hint": "You describe a scene and receive a picture.",
-      "explanation": "An image generator can turn “a robot in a garden” into an illustration."
+      "explanation": "An image generator can turn “a robot in a garden” into an illustration.",
+      "learning": {
+        "meaning": "An image generator creates images from inputs such as a text description.",
+        "example": "An image generator can turn “a robot in a garden” into an illustration.",
+        "watchOut": "A generated image is not evidence that the depicted event occurred.",
+        "sourceName": "Microsoft Learn: Image generation",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/dall-e",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Générateur d’images",
-      "clue": "Quel outil peut créer une affiche à partir d’une description ?",
+      "clue": "Quelle catégorie désigne un logiciel spécialisé dans la création d’images à partir de descriptions ?",
       "hint": "Tu décris une scène et reçois un visuel.",
-      "explanation": "Un générateur d’images peut illustrer « un robot au jardin »."
+      "explanation": "Un générateur d’images peut illustrer « un robot au jardin ».",
+      "learning": {
+        "meaning": "Un générateur d’images crée des images à partir d’entrées comme une description textuelle.",
+        "example": "Un générateur d’images peut illustrer « un robot au jardin ».",
+        "watchOut": "Une image générée ne prouve pas que la scène représentée a eu lieu.",
+        "sourceName": "Microsoft Learn: Image generation",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/dall-e",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -244,15 +484,31 @@
     "level": 2,
     "en": {
       "term": "Translator",
-      "clue": "Which tool converts a French message into English?",
+      "clue": "What category names software specialized in converting text between languages?",
       "hint": "It changes the language.",
-      "explanation": "A translator can draft a message in another language. Check the tone."
+      "explanation": "A translator can draft a message in another language. Check the tone.",
+      "learning": {
+        "meaning": "A translator converts text from a source language to a target language.",
+        "example": "A translator can draft a message in another language. Check the tone.",
+        "watchOut": "Review important translations for meaning and tone.",
+        "sourceName": "Microsoft Learn: Text translation",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/ai-services/translator/text-translation/overview",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Traducteur",
-      "clue": "Quel outil convertit un message français en anglais ?",
+      "clue": "Quelle catégorie désigne un logiciel spécialisé dans la conversion de texte d’une langue à une autre ?",
       "hint": "Il change la langue.",
-      "explanation": "Un traducteur peut rédiger un message dans une autre langue. Vérifie le ton."
+      "explanation": "Un traducteur peut rédiger un message dans une autre langue. Vérifie le ton.",
+      "learning": {
+        "meaning": "Un traducteur convertit un texte d’une langue source vers une langue cible.",
+        "example": "Un traducteur peut rédiger un message dans une autre langue. Vérifie le ton.",
+        "watchOut": "Fais vérifier les traductions importantes pour le sens et le ton.",
+        "sourceName": "Microsoft Learn: Text translation",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/ai-services/translator/text-translation/overview",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -260,15 +516,31 @@
     "level": 2,
     "en": {
       "term": "Text to speech",
-      "clue": "Which tool reads an article aloud using a generated voice?",
+      "clue": "What is converting written text into a synthesized voice called?",
       "hint": "The input is text and the output is audio.",
-      "explanation": "Text to speech can read a lesson to someone on the move."
+      "explanation": "Text to speech can read a lesson to someone on the move.",
+      "learning": {
+        "meaning": "Text to speech converts written text into synthesized audio.",
+        "example": "Text to speech can read a lesson to someone on the move.",
+        "watchOut": "A generated voice may mispronounce unfamiliar names.",
+        "sourceName": "Microsoft Learn: Azure Speech",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/overview",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Synthèse vocale",
-      "clue": "Quel outil lit un article à voix haute avec une voix générée ?",
+      "clue": "Comment appelle-t-on la conversion de texte écrit en voix synthétisée ?",
       "hint": "Le texte entre, le son sort.",
-      "explanation": "La synthèse vocale peut lire une leçon pendant un trajet."
+      "explanation": "La synthèse vocale peut lire une leçon pendant un trajet.",
+      "learning": {
+        "meaning": "La synthèse vocale convertit un texte écrit en parole synthétisée.",
+        "example": "La synthèse vocale peut lire une leçon pendant un trajet.",
+        "watchOut": "Une voix générée peut mal prononcer des noms peu courants.",
+        "sourceName": "Microsoft Learn: Azure Speech",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/overview",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -276,15 +548,31 @@
     "level": 2,
     "en": {
       "term": "Summarizer",
-      "clue": "Which tool condenses a report into its key points?",
+      "clue": "What category names a tool specialized in condensing long text into key points?",
       "hint": "The result should be shorter.",
-      "explanation": "A summarizer can omit details. Compare important claims with the report."
+      "explanation": "A summarizer can omit details. Compare important claims with the report.",
+      "learning": {
+        "meaning": "A summarizer condenses longer material into a shorter account of key points.",
+        "example": "A summarizer can omit details. Compare important claims with the report.",
+        "watchOut": "A summary can omit or invent details; compare it with the original.",
+        "sourceName": "Microsoft Learn: Human review",
+        "sourceUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/azure-openai-human-review",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Outil de résumé",
-      "clue": "Quel outil réduit un rapport à ses points clés ?",
+      "clue": "Quelle catégorie désigne un outil spécialisé dans la réduction d’un texte long à ses points clés ?",
       "hint": "Le résultat doit être plus court.",
-      "explanation": "Un résumé peut omettre des détails. Compare les points importants au rapport."
+      "explanation": "Un résumé peut omettre des détails. Compare les points importants au rapport.",
+      "learning": {
+        "meaning": "Un outil de résumé condense un contenu long en une version plus courte de ses points clés.",
+        "example": "Un résumé peut omettre des détails. Compare les points importants au rapport.",
+        "watchOut": "Un résumé peut omettre ou inventer des détails : compare-le à l’original.",
+        "sourceName": "Microsoft Learn: Human review",
+        "sourceUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/azure-openai-human-review",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -294,13 +582,29 @@
       "term": "Role",
       "clue": "Which part of “Act as a teacher” gives the AI a perspective?",
       "hint": "Think of a job or character.",
-      "explanation": "Giving a role can guide style. It does not create expertise."
+      "explanation": "Giving a role can guide style. It does not create expertise.",
+      "learning": {
+        "meaning": "A role gives the model a perspective or job to adopt in a prompt.",
+        "example": "“Act as a teacher” suggests a role for the response.",
+        "watchOut": "A role instruction does not make the model a qualified professional.",
+        "sourceName": "Microsoft Learn: System message design",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/advanced-prompt-engineering",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Rôle",
       "clue": "Quelle notion de « Agis comme un professeur » donne une perspective à l’IA ?",
       "hint": "Pense à un métier ou à un personnage.",
-      "explanation": "Un rôle peut guider le style sans garantir une expertise."
+      "explanation": "Un rôle peut guider le style sans garantir une expertise.",
+      "learning": {
+        "meaning": "Un rôle donne au modèle une perspective ou une fonction à adopter dans un prompt.",
+        "example": "« Agis comme un professeur » suggère un rôle pour la réponse.",
+        "watchOut": "Une consigne de rôle ne transforme pas le modèle en professionnel qualifié.",
+        "sourceName": "Microsoft Learn: System message design",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/advanced-prompt-engineering",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -310,13 +614,29 @@
       "term": "Audience",
       "clue": "“For first-year students” identifies which part of the task?",
       "hint": "Who will read the answer?",
-      "explanation": "Naming the audience helps set the vocabulary level."
+      "explanation": "Naming the audience helps set the vocabulary level.",
+      "learning": {
+        "meaning": "The audience is the group for whom a response is intended.",
+        "example": "“For first-year students” identifies the intended audience.",
+        "watchOut": "Specifying an audience guides the response but does not guarantee suitability.",
+        "sourceName": "Microsoft Learn: Prompt engineering",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Public",
       "clue": "Que précise « pour des étudiants de première année » ?",
       "hint": "Qui va lire la réponse ?",
-      "explanation": "Préciser le public aide à adapter le vocabulaire."
+      "explanation": "Préciser le public aide à adapter le vocabulaire.",
+      "learning": {
+        "meaning": "Le public est le groupe auquel une réponse est destinée.",
+        "example": "« Pour des étudiants de première année » précise le public visé.",
+        "watchOut": "Préciser le public guide la réponse sans garantir qu’elle lui convienne.",
+        "sourceName": "Microsoft Learn: Prompt engineering",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -326,13 +646,29 @@
       "term": "Context",
       "clue": "What gives the AI background about your situation?",
       "hint": "Think about why you need help.",
-      "explanation": "“I’m planning a workshop for tomorrow” adds context."
+      "explanation": "“I’m planning a workshop for tomorrow” adds context.",
+      "learning": {
+        "meaning": "Context supplies background information that helps frame a request.",
+        "example": "“I’m planning a workshop tomorrow” adds background.",
+        "watchOut": "Do not include sensitive information unless sharing it is appropriate.",
+        "sourceName": "Microsoft Learn: Responsible AI",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Contexte",
       "clue": "Qu’est-ce qui donne à l’IA les informations de fond sur ta situation ?",
       "hint": "Pense à la raison de ta demande.",
-      "explanation": "« Je prépare un atelier pour demain » ajoute du contexte."
+      "explanation": "« Je prépare un atelier pour demain » ajoute du contexte.",
+      "learning": {
+        "meaning": "Le contexte fournit des informations de fond qui aident à cadrer une demande.",
+        "example": "« Je prépare un atelier demain » ajoute des informations de contexte.",
+        "watchOut": "N’inclus pas d’informations sensibles sans raison appropriée de les partager.",
+        "sourceName": "Microsoft Learn: Responsible AI",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -342,13 +678,29 @@
       "term": "Format",
       "clue": "What are you specifying with “Return a table”?",
       "hint": "Think of the structure of the answer.",
-      "explanation": "A table, checklist or paragraph is a format."
+      "explanation": "A table, checklist or paragraph is a format.",
+      "learning": {
+        "meaning": "Format describes the desired structure or presentation of a response.",
+        "example": "“Return a table” requests a particular presentation.",
+        "watchOut": "A model may still fail to follow the requested format.",
+        "sourceName": "Microsoft Learn: System message design",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/advanced-prompt-engineering",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Format",
       "clue": "Que précises-tu avec « Réponds sous forme de tableau » ?",
       "hint": "Pense à la structure de la réponse.",
-      "explanation": "Un tableau, une liste ou un paragraphe est un format."
+      "explanation": "Un tableau, une liste ou un paragraphe est un format.",
+      "learning": {
+        "meaning": "Le format décrit la structure ou la présentation souhaitée d’une réponse.",
+        "example": "« Présente le résultat sous forme de tableau » demande une présentation précise.",
+        "watchOut": "Le modèle peut néanmoins ne pas respecter le format demandé.",
+        "sourceName": "Microsoft Learn: System message design",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/advanced-prompt-engineering",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -358,13 +710,29 @@
       "term": "Constraint",
       "clue": "What is “Use at most 50 words”?",
       "hint": "It sets a limit.",
-      "explanation": "A constraint tells the model which boundary to respect."
+      "explanation": "A constraint tells the model which boundary to respect.",
+      "learning": {
+        "meaning": "A constraint is a boundary a request places on the response.",
+        "example": "“Use at most 50 words” specifies a length limit.",
+        "watchOut": "Check the output: instructions do not guarantee compliance.",
+        "sourceName": "Microsoft Learn: System message design",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/advanced-prompt-engineering",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Contrainte",
       "clue": "Que représente « Utilise au maximum 50 mots » ?",
       "hint": "Cela fixe une limite.",
-      "explanation": "Une contrainte donne une limite à respecter."
+      "explanation": "Une contrainte donne une limite à respecter.",
+      "learning": {
+        "meaning": "Une contrainte est une limite imposée à la réponse par la demande.",
+        "example": "« Utilise au maximum 50 mots » fixe une limite de longueur.",
+        "watchOut": "Vérifie la sortie : les consignes ne garantissent pas leur respect.",
+        "sourceName": "Microsoft Learn: System message design",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/advanced-prompt-engineering",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -374,13 +742,29 @@
       "term": "Example",
       "clue": "What do you give when you show a finished answer to imitate?",
       "hint": "It demonstrates what success looks like.",
-      "explanation": "A sample title illustrates the style you want."
+      "explanation": "A sample title illustrates the style you want.",
+      "learning": {
+        "meaning": "An example illustrates the kind of response or behavior requested.",
+        "example": "A sample title can demonstrate the requested style.",
+        "watchOut": "An example can guide a response without permanently retraining the model.",
+        "sourceName": "Microsoft Learn: Prompt engineering",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Exemple",
       "clue": "Que fournis-tu en montrant une réponse à imiter ?",
       "hint": "Cela montre le résultat souhaité.",
-      "explanation": "Un titre modèle illustre le style voulu."
+      "explanation": "Un titre modèle illustre le style voulu.",
+      "learning": {
+        "meaning": "Un exemple illustre le type de réponse ou de comportement demandé.",
+        "example": "Un titre modèle peut illustrer le style souhaité.",
+        "watchOut": "Un exemple peut guider une réponse sans réentraîner durablement le modèle.",
+        "sourceName": "Microsoft Learn: Prompt engineering",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -390,13 +774,29 @@
       "term": "Tone",
       "clue": "Which aspect changes when you ask for a friendlier reply?",
       "hint": "Formal and playful are two options.",
-      "explanation": "Tone affects how the same message feels."
+      "explanation": "Tone affects how the same message feels.",
+      "learning": {
+        "meaning": "Tone is the style or attitude conveyed by the response.",
+        "example": "Asking for a friendly reply requests a particular tone.",
+        "watchOut": "A confident or friendly tone does not establish accuracy.",
+        "sourceName": "Microsoft Learn: System message design",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/advanced-prompt-engineering",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Ton",
       "clue": "Quel aspect changes-tu en demandant une réponse plus chaleureuse ?",
       "hint": "Formel et ludique en sont deux.",
-      "explanation": "Le ton change la façon dont un message est perçu."
+      "explanation": "Le ton change la façon dont un message est perçu.",
+      "learning": {
+        "meaning": "Le ton est le style ou l’attitude que transmet la réponse.",
+        "example": "Demander une réponse amicale précise un ton.",
+        "watchOut": "Un ton assuré ou amical ne prouve pas l’exactitude.",
+        "sourceName": "Microsoft Learn: System message design",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/advanced-prompt-engineering",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -406,13 +806,29 @@
       "term": "Task",
       "clue": "Which part tells the AI what action to perform?",
       "hint": "Look for a verb like compare.",
-      "explanation": "“Compare these two proposals” states the task."
+      "explanation": "“Compare these two proposals” states the task.",
+      "learning": {
+        "meaning": "A task states the action the model is asked to perform.",
+        "example": "“Compare these two proposals” states an action.",
+        "watchOut": "Make the action specific and review the result.",
+        "sourceName": "Microsoft Learn: Prompt engineering",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Tâche",
       "clue": "Quelle partie indique l’action à accomplir ?",
       "hint": "Cherche un verbe comme comparer.",
-      "explanation": "« Compare ces deux propositions » précise la tâche."
+      "explanation": "« Compare ces deux propositions » précise la tâche.",
+      "learning": {
+        "meaning": "La tâche précise l’action demandée au modèle.",
+        "example": "« Compare ces deux propositions » indique une action.",
+        "watchOut": "Précise l’action et vérifie le résultat.",
+        "sourceName": "Microsoft Learn: Prompt engineering",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -422,13 +838,29 @@
       "term": "Iteration",
       "clue": "What is refining a request after seeing the first result called?",
       "hint": "You improve it over several rounds.",
-      "explanation": "Each iteration can clarify an ambiguous instruction."
+      "explanation": "Each iteration can clarify an ambiguous instruction.",
+      "learning": {
+        "meaning": "Iteration means revising a request or result through successive attempts.",
+        "example": "A follow-up can clarify a request after reading the first answer.",
+        "watchOut": "Repeated attempts can still repeat errors; verify important claims.",
+        "sourceName": "Microsoft Learn: System message design",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/advanced-prompt-engineering",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Itération",
       "clue": "Comment appelle-t-on le fait d’affiner une demande après le premier résultat ?",
       "hint": "Tu l’améliores en plusieurs étapes.",
-      "explanation": "Chaque itération peut clarifier une consigne ambiguë."
+      "explanation": "Chaque itération peut clarifier une consigne ambiguë.",
+      "learning": {
+        "meaning": "L’itération consiste à améliorer une demande ou un résultat par essais successifs.",
+        "example": "Une question complémentaire peut préciser une demande après la première réponse.",
+        "watchOut": "Les essais répétés peuvent reproduire des erreurs : vérifie les affirmations importantes.",
+        "sourceName": "Microsoft Learn: System message design",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/advanced-prompt-engineering",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -438,13 +870,29 @@
       "term": "Hallucination",
       "clue": "What do we call a plausible but invented fact in an AI answer?",
       "hint": "Imagine a convincing fake book title.",
-      "explanation": "A fabricated reference is a hallucination. Check the original source."
+      "explanation": "A fabricated reference is a hallucination. Check the original source.",
+      "learning": {
+        "meaning": "A hallucination is generated information that is fabricated or unsupported.",
+        "example": "A fabricated reference is a hallucination. Check the original source.",
+        "watchOut": "A plausible style or a citation does not prove a claim is true.",
+        "sourceName": "Microsoft Learn: Human review",
+        "sourceUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/azure-openai-human-review",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Hallucination",
       "clue": "Comment appelle-t-on un fait plausible mais inventé par une IA ?",
       "hint": "Imagine un titre de livre fictif mais convaincant.",
-      "explanation": "Une référence inventée est une hallucination. Vérifie la source originale."
+      "explanation": "Une référence inventée est une hallucination. Vérifie la source originale.",
+      "learning": {
+        "meaning": "Une hallucination est une information générée qui est inventée ou non étayée.",
+        "example": "Une référence inventée est une hallucination. Vérifie la source originale.",
+        "watchOut": "Un style plausible ou une citation ne prouvent pas qu’une affirmation est vraie.",
+        "sourceName": "Microsoft Learn: Human review",
+        "sourceUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/azure-openai-human-review",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -454,13 +902,29 @@
       "term": "Fact-checking",
       "clue": "What process compares a claim with reliable evidence?",
       "hint": "Look it up independently.",
-      "explanation": "Verify the date of an event on its organizer’s website."
+      "explanation": "Verify the date of an event on its organizer’s website.",
+      "learning": {
+        "meaning": "Fact-checking compares claims against reliable evidence.",
+        "example": "Verify the date of an event on its organizer’s website.",
+        "watchOut": "Use an appropriate independent or primary source when possible.",
+        "sourceName": "Microsoft Learn: Responsible AI in Discovery",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/microsoft-discovery/concept-responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Vérification des faits",
       "clue": "Quel processus confronte une affirmation à des preuves fiables ?",
       "hint": "Fais une recherche indépendante.",
-      "explanation": "Vérifie la date d’un événement sur le site de son organisateur."
+      "explanation": "Vérifie la date d’un événement sur le site de son organisateur.",
+      "learning": {
+        "meaning": "La vérification des faits compare des affirmations à des preuves fiables.",
+        "example": "Vérifie la date d’un événement sur le site de son organisateur.",
+        "watchOut": "Utilise si possible une source primaire ou indépendante adaptée.",
+        "sourceName": "Microsoft Learn: Responsible AI in Discovery",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/microsoft-discovery/concept-responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -470,13 +934,29 @@
       "term": "Source",
       "clue": "What is the original document behind a claim called?",
       "hint": "It is where the information came from.",
-      "explanation": "A research paper can be the source of a statistic."
+      "explanation": "A research paper can be the source of a statistic.",
+      "learning": {
+        "meaning": "A source is material from which information or a claim originates.",
+        "example": "A research paper can be the source of a statistic.",
+        "watchOut": "A source can be incomplete, incorrect or outdated.",
+        "sourceName": "Microsoft Learn: Responsible AI in Discovery",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/microsoft-discovery/concept-responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Source",
       "clue": "Comment appelle-t-on le document à l’origine d’une affirmation ?",
       "hint": "C’est l’origine de l’information.",
-      "explanation": "Une étude peut être la source d’une statistique."
+      "explanation": "Une étude peut être la source d’une statistique.",
+      "learning": {
+        "meaning": "Une source est un document ou contenu d’où provient une information ou une affirmation.",
+        "example": "Une étude peut être la source d’une statistique.",
+        "watchOut": "Une source peut être incomplète, inexacte ou périmée.",
+        "sourceName": "Microsoft Learn: Responsible AI in Discovery",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/microsoft-discovery/concept-responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -486,13 +966,29 @@
       "term": "Citation",
       "clue": "What points the reader to a supporting document?",
       "hint": "Look for a footnote or link.",
-      "explanation": "A citation may be incorrect. Open it and check what it says."
+      "explanation": "A citation may be incorrect. Open it and check what it says.",
+      "learning": {
+        "meaning": "A citation identifies material a reader can consult to trace a claim.",
+        "example": "A citation may be incorrect. Open it and check what it says.",
+        "watchOut": "Check that the cited material exists and supports the specific claim.",
+        "sourceName": "Microsoft Learn: Responsible AI in Discovery",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/microsoft-discovery/concept-responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Référence",
       "clue": "Qu’est-ce qui renvoie le lecteur vers un document justificatif ?",
       "hint": "Cherche une note ou un lien.",
-      "explanation": "Une référence peut être erronée. Ouvre-la et vérifie son contenu."
+      "explanation": "Une référence peut être erronée. Ouvre-la et vérifie son contenu.",
+      "learning": {
+        "meaning": "Une citation indique un contenu que le lecteur peut consulter pour retracer une affirmation.",
+        "example": "Une référence peut être erronée. Ouvre-la et vérifie son contenu.",
+        "watchOut": "Vérifie que le contenu cité existe et étaye bien l’affirmation précise.",
+        "sourceName": "Microsoft Learn: Responsible AI in Discovery",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/microsoft-discovery/concept-responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -502,13 +998,29 @@
       "term": "Privacy",
       "clue": "Which concern arises when pasting someone’s address into a public chat?",
       "hint": "It concerns personal information.",
-      "explanation": "Remove identifying details before sharing an example."
+      "explanation": "Remove identifying details before sharing an example.",
+      "learning": {
+        "meaning": "Privacy concerns how information about people is collected, used and protected.",
+        "example": "Remove identifying details before sharing an example.",
+        "watchOut": "Removing a name may not remove every identifying detail.",
+        "sourceName": "Microsoft Learn: Responsible AI",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Vie privée",
       "clue": "Quel enjeu soulève le partage de l’adresse de quelqu’un dans un chat public ?",
       "hint": "Cela concerne les informations personnelles.",
-      "explanation": "Retire les détails identifiants avant de partager un exemple."
+      "explanation": "Retire les détails identifiants avant de partager un exemple.",
+      "learning": {
+        "meaning": "La vie privée concerne la collecte, l’utilisation et la protection des informations sur les personnes.",
+        "example": "Retire les détails identifiants avant de partager un exemple.",
+        "watchOut": "Retirer un nom ne supprime pas forcément tous les détails identifiants.",
+        "sourceName": "Microsoft Learn: Responsible AI",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -518,13 +1030,29 @@
       "term": "Uncertainty",
       "clue": "What should a model acknowledge when the evidence is weak?",
       "hint": "It means not knowing for sure.",
-      "explanation": "A confident tone can hide uncertainty."
+      "explanation": "A confident tone can hide uncertainty.",
+      "learning": {
+        "meaning": "Uncertainty expresses limits in the evidence or confidence in an answer.",
+        "example": "A confident tone can hide uncertainty.",
+        "watchOut": "A fluent answer can still be uncertain or wrong.",
+        "sourceName": "Microsoft Learn: LLM fundamentals",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Incertitude",
       "clue": "Que devrait reconnaître un modèle si les preuves sont faibles ?",
       "hint": "C’est le fait de ne pas être sûr.",
-      "explanation": "Un ton assuré peut masquer une incertitude."
+      "explanation": "Un ton assuré peut masquer une incertitude.",
+      "learning": {
+        "meaning": "L’incertitude exprime les limites des preuves ou de la confiance dans une réponse.",
+        "example": "Un ton assuré peut masquer une incertitude.",
+        "watchOut": "Une réponse fluide peut néanmoins être incertaine ou fausse.",
+        "sourceName": "Microsoft Learn: LLM fundamentals",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -534,13 +1062,29 @@
       "term": "Deepfake",
       "clue": "What is a synthetic video that imitates a real person saying something?",
       "hint": "It can imitate a face or a voice.",
-      "explanation": "Verify an unexpected video through an independent channel."
+      "explanation": "Verify an unexpected video through an independent channel.",
+      "learning": {
+        "meaning": "A deepfake is synthetic or manipulated media that can imitate real people or events.",
+        "example": "Verify an unexpected video through an independent channel.",
+        "watchOut": "Visual appearance alone may not reveal manipulation; verify through trusted channels.",
+        "sourceName": "NIST: Distinguishing deepfakes",
+        "sourceUrl": "https://www.nist.gov/news-events/news/2026/12/nist-initiates-effort-help-distinguish-deepfakes-real-evidence",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Hypertrucage",
       "clue": "Comment appelle-t-on une vidéo synthétique qui imite une personne réelle ?",
       "hint": "Cela peut imiter un visage ou une voix.",
-      "explanation": "Vérifie une vidéo inattendue via un canal indépendant."
+      "explanation": "Vérifie une vidéo inattendue via un canal indépendant.",
+      "learning": {
+        "meaning": "Un hypertrucage est un contenu synthétique ou manipulé qui peut imiter des personnes ou des événements réels.",
+        "example": "Vérifie une vidéo inattendue via un canal indépendant.",
+        "watchOut": "L’apparence seule peut ne pas révéler la manipulation : vérifie par des canaux fiables.",
+        "sourceName": "NIST: Distinguishing deepfakes",
+        "sourceUrl": "https://www.nist.gov/news-events/news/2026/12/nist-initiates-effort-help-distinguish-deepfakes-real-evidence",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -550,13 +1094,29 @@
       "term": "Human review",
       "clue": "What step asks a person to check AI work before approval?",
       "hint": "A person makes the final judgment.",
-      "explanation": "A teacher checking generated quiz answers is human review."
+      "explanation": "A teacher checking generated quiz answers is human review.",
+      "learning": {
+        "meaning": "Human review involves a person checking AI output against the relevant evidence and criteria.",
+        "example": "A teacher checking generated quiz answers is human review.",
+        "watchOut": "Reviewers need suitable knowledge and can also make mistakes.",
+        "sourceName": "Microsoft Learn: Human review",
+        "sourceUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/azure-openai-human-review",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Contrôle humain",
       "clue": "Quelle étape demande à une personne de contrôler le travail de l’IA avant validation ?",
       "hint": "Une personne prend la décision finale.",
-      "explanation": "Un professeur qui vérifie les réponses d’un quiz généré effectue un contrôle humain."
+      "explanation": "Un professeur qui vérifie les réponses d’un quiz généré effectue un contrôle humain.",
+      "learning": {
+        "meaning": "La vérification humaine consiste à examiner une sortie d’IA avec les preuves et critères pertinents.",
+        "example": "Un professeur qui vérifie les réponses d’un quiz généré effectue un contrôle humain.",
+        "watchOut": "Les personnes qui vérifient doivent avoir les connaissances adaptées et peuvent aussi se tromper.",
+        "sourceName": "Microsoft Learn: Human review",
+        "sourceUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/azure-openai-human-review",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -566,13 +1126,29 @@
       "term": "Outdated data",
       "clue": "What could explain an AI giving last year’s opening hours?",
       "hint": "The information was once accurate.",
-      "explanation": "Time-sensitive details can change. Check the latest official listing."
+      "explanation": "Time-sensitive details can change. Check the latest official listing.",
+      "learning": {
+        "meaning": "Outdated data is information that no longer reflects the current situation.",
+        "example": "Time-sensitive details can change. Check the latest official listing.",
+        "watchOut": "Check the date and consult a current authoritative source for changing details.",
+        "sourceName": "Microsoft Learn: Responsible AI in Discovery",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/microsoft-discovery/concept-responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Données périmées",
       "clue": "Pourquoi une IA pourrait-elle donner les horaires de l’année passée ?",
       "hint": "L’information était correcte autrefois.",
-      "explanation": "Les informations peuvent changer. Consulte la fiche officielle la plus récente."
+      "explanation": "Les informations peuvent changer. Consulte la fiche officielle la plus récente.",
+      "learning": {
+        "meaning": "Des données périmées sont des informations qui ne reflètent plus la situation actuelle.",
+        "example": "Les informations peuvent changer. Consulte la fiche officielle la plus récente.",
+        "watchOut": "Vérifie la date et consulte une source officielle actuelle pour les informations changeantes.",
+        "sourceName": "Microsoft Learn: Responsible AI in Discovery",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/microsoft-discovery/concept-responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -582,13 +1158,29 @@
       "term": "Agent",
       "clue": "What AI system can pursue a goal by choosing and using tools?",
       "hint": "It can take several steps on your behalf.",
-      "explanation": "An agent could look up available times and draft an invitation."
+      "explanation": "An agent could look up available times and draft an invitation.",
+      "learning": {
+        "meaning": "An AI agent can combine a model with tools and a process for pursuing a task.",
+        "example": "An agent could look up available times and draft an invitation.",
+        "watchOut": "Its actions depend on the tools, permissions and controls provided.",
+        "sourceName": "Microsoft Learn: From LLMs to agents",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/journey/from-llms-to-agents",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Agent",
       "clue": "Quel système IA peut poursuivre un objectif en choisissant et utilisant des outils ?",
       "hint": "Il peut faire plusieurs étapes pour toi.",
-      "explanation": "Un agent peut rechercher des disponibilités et préparer une invitation."
+      "explanation": "Un agent peut rechercher des disponibilités et préparer une invitation.",
+      "learning": {
+        "meaning": "Un agent d’IA peut associer un modèle à des outils et à un processus pour accomplir une tâche.",
+        "example": "Un agent peut rechercher des disponibilités et préparer une invitation.",
+        "watchOut": "Ses actions dépendent des outils, autorisations et contrôles disponibles.",
+        "sourceName": "Microsoft Learn: From LLMs to agents",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/journey/from-llms-to-agents",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -598,13 +1190,29 @@
       "term": "Tool",
       "clue": "What external function lets an agent perform an action?",
       "hint": "A calculator is one example.",
-      "explanation": "An agent can call a calendar tool to check availability."
+      "explanation": "An agent can call a calendar tool to check availability.",
+      "learning": {
+        "meaning": "A tool is an external capability an agent can request to obtain information or act.",
+        "example": "An agent can call a calendar tool to check availability.",
+        "watchOut": "A tool call can fail or use incorrect inputs.",
+        "sourceName": "Microsoft Learn: LLM fundamentals",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Outil",
       "clue": "Quelle fonction externe permet à un agent d’effectuer une action ?",
       "hint": "Une calculatrice en est un exemple.",
-      "explanation": "Un agent peut appeler un outil de calendrier pour consulter les disponibilités."
+      "explanation": "Un agent peut appeler un outil de calendrier pour consulter les disponibilités.",
+      "learning": {
+        "meaning": "Un outil est une capacité externe qu’un agent peut solliciter pour obtenir des informations ou agir.",
+        "example": "Un agent peut appeler un outil de calendrier pour consulter les disponibilités.",
+        "watchOut": "Un appel d’outil peut échouer ou utiliser des entrées incorrectes.",
+        "sourceName": "Microsoft Learn: LLM fundamentals",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -614,13 +1222,29 @@
       "term": "Memory",
       "clue": "What lets an agent retain a preference for a later conversation?",
       "hint": "Think of remembering a preferred language.",
-      "explanation": "Memory can store a preference when enabled. Check what is saved."
+      "explanation": "Memory can store a preference when enabled. Check what is saved.",
+      "learning": {
+        "meaning": "Agent memory can retain selected information or conversation state for later use.",
+        "example": "Memory can store a preference when enabled. Check what is saved.",
+        "watchOut": "What is retained depends on the application and its settings.",
+        "sourceName": "Microsoft Learn: From LLMs to agents",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/journey/from-llms-to-agents",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Mémoire",
       "clue": "Qu’est-ce qui permet de conserver une préférence pour un échange ultérieur ?",
       "hint": "Pense au fait de retenir une langue préférée.",
-      "explanation": "La mémoire peut retenir une préférence si elle est activée. Vérifie ce qui est conservé."
+      "explanation": "La mémoire peut retenir une préférence si elle est activée. Vérifie ce qui est conservé.",
+      "learning": {
+        "meaning": "La mémoire d’un agent peut conserver des informations choisies ou l’état d’une conversation pour plus tard.",
+        "example": "La mémoire peut retenir une préférence si elle est activée. Vérifie ce qui est conservé.",
+        "watchOut": "Ce qui est conservé dépend de l’application et de ses paramètres.",
+        "sourceName": "Microsoft Learn: From LLMs to agents",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/journey/from-llms-to-agents",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -630,13 +1254,29 @@
       "term": "MCP",
       "clue": "Which open protocol connects AI applications to tools and data sources?",
       "hint": "Its full name is Model Context Protocol.",
-      "explanation": "An MCP server can expose a document search tool to a compatible client."
+      "explanation": "An MCP server can expose a document search tool to a compatible client.",
+      "learning": {
+        "meaning": "MCP is an open protocol connecting AI applications with external tools and data sources.",
+        "example": "An MCP server can expose a document search tool to a compatible client.",
+        "watchOut": "A connection still requires appropriate access controls and trust.",
+        "sourceName": "Model Context Protocol: Introduction",
+        "sourceUrl": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "MCP",
       "clue": "Quel protocole ouvert relie des applications IA à des outils et sources de données ?",
       "hint": "Son nom complet est Model Context Protocol.",
-      "explanation": "Un serveur MCP peut proposer un outil de recherche documentaire à un client compatible."
+      "explanation": "Un serveur MCP peut proposer un outil de recherche documentaire à un client compatible.",
+      "learning": {
+        "meaning": "MCP est un protocole ouvert qui relie des applications d’IA à des outils et sources de données externes.",
+        "example": "Un serveur MCP peut proposer un outil de recherche documentaire à un client compatible.",
+        "watchOut": "Une connexion nécessite toujours des contrôles d’accès et un niveau de confiance adaptés.",
+        "sourceName": "Model Context Protocol: Introduction",
+        "sourceUrl": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -646,13 +1286,29 @@
       "term": "Goal",
       "clue": "What describes the end result an agent should achieve?",
       "hint": "Think of the destination.",
-      "explanation": "“Find a time everyone can attend” defines a goal."
+      "explanation": "“Find a time everyone can attend” defines a goal.",
+      "learning": {
+        "meaning": "A goal describes the outcome an agent is trying to achieve.",
+        "example": "“Find a time everyone can attend” defines a goal.",
+        "watchOut": "A goal should not be treated as permission to take any action.",
+        "sourceName": "Microsoft Learn: Agentic loops",
+        "sourceUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agentic-loops-in-practice",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Objectif",
       "clue": "Qu’est-ce qui décrit le résultat final à atteindre ?",
       "hint": "Pense à la destination.",
-      "explanation": "« Trouve un créneau qui convient à tous » définit un objectif."
+      "explanation": "« Trouve un créneau qui convient à tous » définit un objectif.",
+      "learning": {
+        "meaning": "Un objectif décrit le résultat qu’un agent cherche à atteindre.",
+        "example": "« Trouve un créneau qui convient à tous » définit un objectif.",
+        "watchOut": "Un objectif ne donne pas l’autorisation d’effectuer n’importe quelle action.",
+        "sourceName": "Microsoft Learn: Agentic loops",
+        "sourceUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agentic-loops-in-practice",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -662,13 +1318,29 @@
       "term": "Plan",
       "clue": "What is an ordered set of steps toward a goal?",
       "hint": "It lays out what to do first and next.",
-      "explanation": "Checking calendars, comparing times and drafting an invitation form a plan."
+      "explanation": "Checking calendars, comparing times and drafting an invitation form a plan.",
+      "learning": {
+        "meaning": "A plan outlines steps that may lead toward an intended outcome.",
+        "example": "Checking calendars, comparing times and drafting an invitation form a plan.",
+        "watchOut": "A plan may need revision when a tool fails or new information appears.",
+        "sourceName": "Microsoft Learn: Agentic loops",
+        "sourceUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agentic-loops-in-practice",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Plan",
       "clue": "Comment appelle-t-on une suite d’étapes vers un objectif ?",
       "hint": "Cela indique quoi faire d’abord puis ensuite.",
-      "explanation": "Consulter les agendas, comparer les horaires et préparer une invitation forment un plan."
+      "explanation": "Consulter les agendas, comparer les horaires et préparer une invitation forment un plan.",
+      "learning": {
+        "meaning": "Un plan décrit des étapes susceptibles de mener au résultat souhaité.",
+        "example": "Consulter les agendas, comparer les horaires et préparer une invitation forment un plan.",
+        "watchOut": "Un plan peut devoir changer si un outil échoue ou si de nouvelles informations apparaissent.",
+        "sourceName": "Microsoft Learn: Agentic loops",
+        "sourceUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agentic-loops-in-practice",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -678,13 +1350,29 @@
       "term": "Approval",
       "clue": "What must an agent wait for when asking “May I send this?”",
       "hint": "You can accept or decline.",
-      "explanation": "A person can approve an email after reviewing the draft."
+      "explanation": "A person can approve an email after reviewing the draft.",
+      "learning": {
+        "meaning": "Approval is a person's decision to allow a proposed action.",
+        "example": "A person can approve an email after reviewing the draft.",
+        "watchOut": "The person should understand the action before approving it.",
+        "sourceName": "Microsoft Learn: Tool approvals",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/agents/tools/tool-approval",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Approbation",
       "clue": "Qu’attend un agent lorsqu’il demande « Puis-je envoyer ce message ? » ?",
       "hint": "Tu peux accepter ou refuser.",
-      "explanation": "Une personne peut approuver un courriel après relecture du brouillon."
+      "explanation": "Une personne peut approuver un courriel après relecture du brouillon.",
+      "learning": {
+        "meaning": "L’approbation est la décision d’une personne d’autoriser une action proposée.",
+        "example": "Une personne peut approuver un courriel après relecture du brouillon.",
+        "watchOut": "La personne doit comprendre l’action avant de l’approuver.",
+        "sourceName": "Microsoft Learn: Tool approvals",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/agents/tools/tool-approval",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -694,13 +1382,29 @@
       "term": "Permission",
       "clue": "What defines which files an agent is allowed to read?",
       "hint": "Think of access rights.",
-      "explanation": "Read-only permission lets a tool read a file without changing it."
+      "explanation": "Read-only permission lets a tool read a file without changing it.",
+      "learning": {
+        "meaning": "A permission defines an allowed operation or scope of access.",
+        "example": "Read-only permission lets a tool read a file without changing it.",
+        "watchOut": "Give an agent only the access needed for its task.",
+        "sourceName": "Microsoft Learn: Responsible AI",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Autorisation",
       "clue": "Qu’est-ce qui détermine quels fichiers un agent a le droit de lire ?",
       "hint": "Pense aux droits d’accès.",
-      "explanation": "Une autorisation de lecture seule permet de lire un fichier sans le modifier."
+      "explanation": "Une autorisation de lecture seule permet de lire un fichier sans le modifier.",
+      "learning": {
+        "meaning": "Une autorisation définit une opération ou une portée d’accès permise.",
+        "example": "Une autorisation de lecture seule permet de lire un fichier sans le modifier.",
+        "watchOut": "Ne donne à un agent que l’accès nécessaire à sa tâche.",
+        "sourceName": "Microsoft Learn: Responsible AI",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
     }
   },
   {
@@ -710,13 +1414,1469 @@
       "term": "Workflow",
       "clue": "What reusable sequence can run every time a new request arrives?",
       "hint": "It links a trigger to steps.",
-      "explanation": "A workflow can route new requests to a reviewer and record the outcome."
+      "explanation": "A workflow can route new requests to a reviewer and record the outcome.",
+      "learning": {
+        "meaning": "A workflow connects steps through a defined execution path.",
+        "example": "A workflow can route new requests to a reviewer and record the outcome.",
+        "watchOut": "A workflow should report errors and whether an operation actually succeeded.",
+        "sourceName": "Microsoft Learn: Agentic loops",
+        "sourceUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agentic-loops-in-practice",
+        "reviewedOn": "2026-12-29"
+      }
     },
     "fr": {
       "term": "Flux de travail",
       "clue": "Quelle séquence réutilisable peut démarrer à chaque nouvelle demande ?",
       "hint": "Elle relie un déclencheur à des étapes.",
-      "explanation": "Un flux de travail peut envoyer les demandes à un responsable et enregistrer le résultat."
+      "explanation": "Un flux de travail peut envoyer les demandes à un responsable et enregistrer le résultat.",
+      "learning": {
+        "meaning": "Un flux de travail relie des étapes selon un parcours d’exécution défini.",
+        "example": "Un flux de travail peut envoyer les demandes à un responsable et enregistrer le résultat.",
+        "watchOut": "Un flux de travail doit signaler les erreurs et indiquer si l’opération a réellement réussi.",
+        "sourceName": "Microsoft Learn: Agentic loops",
+        "sourceUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agentic-loops-in-practice",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q46",
+    "level": 6,
+    "en": {
+      "term": "Tokenizer",
+      "clue": "What converts input text into the units a language model processes?",
+      "hint": "It performs the splitting before the model processes the text.",
+      "explanation": "A tokenizer splits text into tokens and maps them to identifiers.",
+      "learning": {
+        "meaning": "A tokenizer splits text into tokens and maps them to identifiers.",
+        "example": "A tokenizer might split an unfamiliar word into several pieces.",
+        "watchOut": "Token boundaries depend on the tokenizer and are not always word boundaries.",
+        "sourceName": "Microsoft Learn: LLM fundamentals",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Tokeniseur",
+      "clue": "Quel outil convertit le texte en unités traitées par un modèle de langage ?",
+      "hint": "Il effectue le découpage avant le traitement par le modèle.",
+      "explanation": "Un tokeniseur découpe le texte en jetons et leur associe des identifiants.",
+      "learning": {
+        "meaning": "Un tokeniseur découpe le texte en jetons et leur associe des identifiants.",
+        "example": "Un tokeniseur peut découper un mot inhabituel en plusieurs morceaux.",
+        "watchOut": "Les frontières des jetons dépendent du tokeniseur et ne correspondent pas toujours aux mots.",
+        "sourceName": "Microsoft Learn: LLM fundamentals",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q47",
+    "level": 6,
+    "en": {
+      "term": "Vocabulary",
+      "clue": "What is the set of token types a tokenizer can use called?",
+      "hint": "It is the model's set of available token entries.",
+      "explanation": "A tokenizer's vocabulary is its set of possible token entries.",
+      "learning": {
+        "meaning": "A tokenizer's vocabulary is its set of possible token entries.",
+        "example": "The same vocabulary can contain whole words, word pieces and punctuation.",
+        "watchOut": "The vocabulary is not a dictionary of verified facts.",
+        "sourceName": "Microsoft Learn: LLM fundamentals",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Vocabulaire",
+      "clue": "Comment appelle-t-on l’ensemble des types de jetons qu’un tokeniseur peut utiliser ?",
+      "hint": "C’est l’ensemble des entrées de jetons disponibles.",
+      "explanation": "Le vocabulaire d’un tokeniseur est l’ensemble de ses entrées de jetons possibles.",
+      "learning": {
+        "meaning": "Le vocabulaire d’un tokeniseur est l’ensemble de ses entrées de jetons possibles.",
+        "example": "Un même vocabulaire peut contenir des mots entiers, des morceaux de mots et de la ponctuation.",
+        "watchOut": "Ce vocabulaire n’est pas un dictionnaire de faits vérifiés.",
+        "sourceName": "Microsoft Learn: LLM fundamentals",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q48",
+    "level": 6,
+    "en": {
+      "term": "Context window",
+      "clue": "What is the model's limit on the amount of tokenized conversation it can handle at once?",
+      "hint": "Think of the size of its working space for one request.",
+      "explanation": "A context window limits how many tokens a model can process in a request.",
+      "learning": {
+        "meaning": "A context window limits how many tokens a model can process in a request.",
+        "example": "A long conversation and retrieved passages can use up space needed for the answer.",
+        "watchOut": "The window is finite; it is not permanent memory.",
+        "sourceName": "Microsoft Learn: LLM fundamentals",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Fenêtre de contexte",
+      "clue": "Quelle limite fixe la quantité de conversation découpée en jetons que le modèle peut traiter à la fois ?",
+      "hint": "Pense à la taille de son espace de travail pour une requête.",
+      "explanation": "La fenêtre de contexte limite le nombre de jetons traitables par le modèle pour une requête.",
+      "learning": {
+        "meaning": "La fenêtre de contexte limite le nombre de jetons traitables par le modèle pour une requête.",
+        "example": "Une longue conversation et des passages récupérés peuvent prendre la place nécessaire à la réponse.",
+        "watchOut": "Cette fenêtre est limitée : ce n’est pas une mémoire permanente.",
+        "sourceName": "Microsoft Learn: LLM fundamentals",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q49",
+    "level": 6,
+    "en": {
+      "term": "Weights",
+      "clue": "What learned numerical values help determine a neural network's behavior?",
+      "hint": "They are adjusted during model training.",
+      "explanation": "Weights are numerical parameters learned by a neural network during training.",
+      "learning": {
+        "meaning": "Weights are numerical parameters learned by a neural network during training.",
+        "example": "Changing learned weights can change how a model responds to inputs.",
+        "watchOut": "Weights are not a list of source citations.",
+        "sourceName": "Microsoft Learn: LLM fundamentals",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Poids",
+      "clue": "Quelles valeurs numériques apprises contribuent au comportement d’un réseau neuronal ?",
+      "hint": "Elles sont ajustées pendant l’entraînement du modèle.",
+      "explanation": "Les poids sont des paramètres numériques appris par un réseau neuronal pendant l’entraînement.",
+      "learning": {
+        "meaning": "Les poids sont des paramètres numériques appris par un réseau neuronal pendant l’entraînement.",
+        "example": "Modifier les poids appris peut changer la manière dont un modèle réagit aux entrées.",
+        "watchOut": "Les poids ne constituent pas une liste de références documentaires.",
+        "sourceName": "Microsoft Learn: LLM fundamentals",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q50",
+    "level": 6,
+    "en": {
+      "term": "Pretraining",
+      "clue": "What initial training stage teaches a language model broad patterns from large amounts of text?",
+      "hint": "It produces a base model before later adaptation.",
+      "explanation": "Pretraining learns broad patterns, often by predicting the next token in large text collections.",
+      "learning": {
+        "meaning": "Pretraining learns broad patterns, often by predicting the next token in large text collections.",
+        "example": "A base model can learn language patterns from many documents before assistant-specific training.",
+        "watchOut": "Pretraining alone does not ensure the model follows instructions reliably.",
+        "sourceName": "Microsoft Learn: LLM fundamentals",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Préentraînement",
+      "clue": "Quelle étape initiale apprend à un modèle de langage des régularités générales à partir de nombreux textes ?",
+      "hint": "Elle produit un modèle de base avant les adaptations ultérieures.",
+      "explanation": "Le préentraînement apprend des régularités générales, souvent en prédisant le jeton suivant dans de grands corpus.",
+      "learning": {
+        "meaning": "Le préentraînement apprend des régularités générales, souvent en prédisant le jeton suivant dans de grands corpus.",
+        "example": "Un modèle de base peut apprendre des régularités de langue avant son adaptation comme assistant.",
+        "watchOut": "Le préentraînement seul ne garantit pas que le modèle suive correctement les instructions.",
+        "sourceName": "Microsoft Learn: LLM fundamentals",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q51",
+    "level": 6,
+    "en": {
+      "term": "Fine-tuning",
+      "clue": "What later training adapts a base model using additional examples?",
+      "hint": "It adjusts an already trained model for a particular behavior or task.",
+      "explanation": "Fine-tuning continues training a base model on additional data to adapt its behavior.",
+      "learning": {
+        "meaning": "Fine-tuning continues training a base model on additional data to adapt its behavior.",
+        "example": "Curated conversations can help adapt a base model to follow instructions.",
+        "watchOut": "Fine-tuning does not guarantee every answer will be accurate.",
+        "sourceName": "Microsoft Learn: LLM fundamentals",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Ajustement fin",
+      "clue": "Quel entraînement ultérieur adapte un modèle de base à l’aide d’exemples supplémentaires ?",
+      "hint": "Il ajuste un modèle déjà entraîné pour une tâche ou un comportement.",
+      "explanation": "L’ajustement fin poursuit l’entraînement d’un modèle de base avec d’autres données pour adapter son comportement.",
+      "learning": {
+        "meaning": "L’ajustement fin poursuit l’entraînement d’un modèle de base avec d’autres données pour adapter son comportement.",
+        "example": "Des conversations sélectionnées peuvent aider à adapter un modèle au suivi de consignes.",
+        "watchOut": "L’ajustement fin ne garantit pas l’exactitude de toutes les réponses.",
+        "sourceName": "Microsoft Learn: LLM fundamentals",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q52",
+    "level": 6,
+    "en": {
+      "term": "Inference",
+      "clue": "What is the stage called when a trained model processes a request to produce an answer?",
+      "hint": "It happens when you use the trained model.",
+      "explanation": "Inference is the use of a trained model to process input and produce output.",
+      "learning": {
+        "meaning": "Inference is the use of a trained model to process input and produce output.",
+        "example": "When you submit a question, generating the reply is an inference operation.",
+        "watchOut": "Inference is different from the earlier training that adjusted the weights.",
+        "sourceName": "Microsoft Learn: LLM fundamentals",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Inférence",
+      "clue": "Comment appelle-t-on l’étape où un modèle entraîné traite une requête pour produire une réponse ?",
+      "hint": "Elle a lieu lorsque tu utilises le modèle entraîné.",
+      "explanation": "L’inférence consiste à utiliser un modèle entraîné pour traiter une entrée et produire une sortie.",
+      "learning": {
+        "meaning": "L’inférence consiste à utiliser un modèle entraîné pour traiter une entrée et produire une sortie.",
+        "example": "Quand tu poses une question, la génération de la réponse est une opération d’inférence.",
+        "watchOut": "L’inférence est différente de l’entraînement préalable qui a ajusté les poids.",
+        "sourceName": "Microsoft Learn: LLM fundamentals",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q53",
+    "level": 6,
+    "en": {
+      "term": "Temperature",
+      "clue": "Which generation setting changes how broadly a model samples possible next tokens?",
+      "hint": "It can make generated wording more or less varied.",
+      "explanation": "Temperature is a sampling setting that affects variation in generated output.",
+      "learning": {
+        "meaning": "Temperature is a sampling setting that affects variation in generated output.",
+        "example": "A higher setting can lead to more varied wording for the same request.",
+        "watchOut": "A low temperature does not guarantee identical or correct responses.",
+        "sourceName": "Microsoft Learn: LLM fundamentals",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Température",
+      "clue": "Quel réglage de génération modifie la diversité des jetons susceptibles d’être sélectionnés ?",
+      "hint": "Il peut rendre les formulations plus ou moins variées.",
+      "explanation": "La température est un réglage d’échantillonnage qui influence la variété des sorties générées.",
+      "learning": {
+        "meaning": "La température est un réglage d’échantillonnage qui influence la variété des sorties générées.",
+        "example": "Un réglage plus élevé peut produire des formulations plus variées pour une même demande.",
+        "watchOut": "Une température basse ne garantit pas des réponses identiques ou exactes.",
+        "sourceName": "Microsoft Learn: LLM fundamentals",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q54",
+    "level": 6,
+    "en": {
+      "term": "Next-token prediction",
+      "clue": "What operation estimates which token could continue the sequence so far?",
+      "hint": "The model repeats this as it generates text.",
+      "explanation": "Next-token prediction estimates possible continuations from the tokens already in context.",
+      "learning": {
+        "meaning": "Next-token prediction estimates possible continuations from the tokens already in context.",
+        "example": "After producing one token, the model can use the updated sequence to predict another.",
+        "watchOut": "A plausible continuation is not automatically a true statement.",
+        "sourceName": "Microsoft Learn: LLM fundamentals",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Prédiction du jeton suivant",
+      "clue": "Quelle opération estime quel jeton pourrait continuer la séquence déjà produite ?",
+      "hint": "Le modèle la répète pendant la génération du texte.",
+      "explanation": "La prédiction du jeton suivant estime les continuations possibles à partir des jetons déjà présents dans le contexte.",
+      "learning": {
+        "meaning": "La prédiction du jeton suivant estime les continuations possibles à partir des jetons déjà présents dans le contexte.",
+        "example": "Après avoir produit un jeton, le modèle peut utiliser la séquence mise à jour pour en prédire un autre.",
+        "watchOut": "Une continuation plausible n’est pas forcément une affirmation vraie.",
+        "sourceName": "Microsoft Learn: LLM fundamentals",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q55",
+    "level": 7,
+    "en": {
+      "term": "RAG",
+      "clue": "What pattern retrieves documents and adds their content to a language model's input before answering?",
+      "hint": "Its initials stand for retrieval-augmented generation.",
+      "explanation": "RAG combines retrieval of relevant material with generation based on that material.",
+      "learning": {
+        "meaning": "RAG combines retrieval of relevant material with generation based on that material.",
+        "example": "A help assistant retrieves a company policy before drafting an answer.",
+        "watchOut": "Retrieval can improve answers but does not guarantee their truth.",
+        "sourceName": "Microsoft Learn: Retrieval augmented generation",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "RAG",
+      "clue": "Quelle méthode récupère des documents et ajoute leur contenu à l’entrée du modèle avant la réponse ?",
+      "hint": "Ses initiales désignent la génération augmentée par récupération.",
+      "explanation": "Le RAG combine la récupération de documents pertinents et la génération à partir de leur contenu.",
+      "learning": {
+        "meaning": "Le RAG combine la récupération de documents pertinents et la génération à partir de leur contenu.",
+        "example": "Un assistant récupère une politique interne avant de rédiger une réponse.",
+        "watchOut": "La récupération peut améliorer les réponses sans garantir leur exactitude.",
+        "sourceName": "Microsoft Learn: Retrieval augmented generation",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q56",
+    "level": 7,
+    "en": {
+      "term": "Search index",
+      "clue": "What organized structure helps a system find relevant stored content quickly?",
+      "hint": "A search system queries it to find documents.",
+      "explanation": "A search index organizes content to support efficient retrieval.",
+      "learning": {
+        "meaning": "A search index organizes content to support efficient retrieval.",
+        "example": "A document collection can be indexed before users ask questions about it.",
+        "watchOut": "An index is only as useful as the content and retrieval configuration behind it.",
+        "sourceName": "Microsoft Learn: Retrieval augmented generation",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Index de recherche",
+      "clue": "Quelle structure organisée aide un système à retrouver rapidement du contenu stocké ?",
+      "hint": "Un moteur de recherche l’interroge pour trouver des documents.",
+      "explanation": "Un index de recherche organise le contenu pour faciliter sa récupération.",
+      "learning": {
+        "meaning": "Un index de recherche organise le contenu pour faciliter sa récupération.",
+        "example": "Une collection de documents peut être indexée avant les questions des utilisateurs.",
+        "watchOut": "L’utilité d’un index dépend de son contenu et de la configuration de recherche.",
+        "sourceName": "Microsoft Learn: Retrieval augmented generation",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q57",
+    "level": 7,
+    "en": {
+      "term": "Chunking",
+      "clue": "What preparation step divides a long document into smaller passages for retrieval?",
+      "hint": "Think of splitting a document into manageable pieces.",
+      "explanation": "Chunking divides content into smaller pieces that can be indexed and retrieved.",
+      "learning": {
+        "meaning": "Chunking divides content into smaller pieces that can be indexed and retrieved.",
+        "example": "A long manual can be divided into sections before indexing.",
+        "watchOut": "Pieces that are too small or too large can make retrieval less useful.",
+        "sourceName": "Microsoft Learn: RAG chunking",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-chunking-phase",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Découpage en segments",
+      "clue": "Quelle étape de préparation divise un long document en passages plus courts à récupérer ?",
+      "hint": "Pense à découper le document en morceaux faciles à gérer.",
+      "explanation": "Le découpage en segments divise le contenu en morceaux qui peuvent être indexés et récupérés.",
+      "learning": {
+        "meaning": "Le découpage en segments divise le contenu en morceaux qui peuvent être indexés et récupérés.",
+        "example": "Un long manuel peut être divisé en sections avant son indexation.",
+        "watchOut": "Des morceaux trop petits ou trop grands peuvent rendre la recherche moins utile.",
+        "sourceName": "Microsoft Learn: RAG chunking",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-chunking-phase",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q58",
+    "level": 7,
+    "en": {
+      "term": "Grounding data",
+      "clue": "What retrieved material is supplied to the model to support its answer?",
+      "hint": "It is the supporting content added to the model's input.",
+      "explanation": "Grounding data is supporting content provided to a model for a particular response.",
+      "learning": {
+        "meaning": "Grounding data is supporting content provided to a model for a particular response.",
+        "example": "A retrieved policy paragraph can be supplied alongside a user's question.",
+        "watchOut": "If the supporting material is incomplete or wrong, the answer can still be wrong.",
+        "sourceName": "Microsoft Learn: Retrieval augmented generation",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Données d’ancrage",
+      "clue": "Quel contenu récupéré est fourni au modèle pour étayer sa réponse ?",
+      "hint": "Il s’agit du contenu de référence ajouté à l’entrée du modèle.",
+      "explanation": "Les données d’ancrage sont des contenus de référence fournis au modèle pour une réponse donnée.",
+      "learning": {
+        "meaning": "Les données d’ancrage sont des contenus de référence fournis au modèle pour une réponse donnée.",
+        "example": "Un paragraphe de règlement récupéré peut accompagner la question de l’utilisateur.",
+        "watchOut": "Si le contenu de référence est incomplet ou erroné, la réponse peut l’être aussi.",
+        "sourceName": "Microsoft Learn: Retrieval augmented generation",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q59",
+    "level": 7,
+    "en": {
+      "term": "Embedding",
+      "clue": "What numerical representation can encode content for similarity search?",
+      "hint": "It represents content as a vector of numbers.",
+      "explanation": "An embedding represents content as numbers that can be compared for similarity.",
+      "learning": {
+        "meaning": "An embedding represents content as numbers that can be compared for similarity.",
+        "example": "A search system can compare a question's embedding with document embeddings.",
+        "watchOut": "Numerical similarity does not prove that a passage is correct.",
+        "sourceName": "Microsoft Learn: Retrieval augmented generation",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Plongement vectoriel",
+      "clue": "Quelle représentation numérique peut encoder un contenu pour une recherche par similarité ?",
+      "hint": "Elle représente le contenu par un vecteur de nombres.",
+      "explanation": "Un plongement vectoriel représente un contenu par des nombres comparables pour mesurer une similarité.",
+      "learning": {
+        "meaning": "Un plongement vectoriel représente un contenu par des nombres comparables pour mesurer une similarité.",
+        "example": "Un moteur peut comparer le vecteur d’une question à ceux des documents.",
+        "watchOut": "Une similarité numérique ne prouve pas qu’un passage est exact.",
+        "sourceName": "Microsoft Learn: Retrieval augmented generation",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q60",
+    "level": 7,
+    "en": {
+      "term": "Vector search",
+      "clue": "Which search compares numerical representations to find conceptually similar content?",
+      "hint": "It works with vectors rather than only matching words.",
+      "explanation": "Vector search compares numerical vectors to find similar representations.",
+      "learning": {
+        "meaning": "Vector search compares numerical vectors to find similar representations.",
+        "example": "A search for a repair guide may find a passage with related wording.",
+        "watchOut": "A similar result can still be irrelevant or outdated.",
+        "sourceName": "Microsoft Learn: Hybrid search",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Recherche vectorielle",
+      "clue": "Quelle recherche compare des représentations numériques pour trouver des contenus conceptuellement proches ?",
+      "hint": "Elle utilise des vecteurs plutôt que les seuls mots correspondants.",
+      "explanation": "La recherche vectorielle compare des vecteurs numériques pour trouver des représentations similaires.",
+      "learning": {
+        "meaning": "La recherche vectorielle compare des vecteurs numériques pour trouver des représentations similaires.",
+        "example": "Une recherche de guide de réparation peut retrouver un passage formulé autrement.",
+        "watchOut": "Un résultat similaire peut néanmoins être hors sujet ou périmé.",
+        "sourceName": "Microsoft Learn: Hybrid search",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q61",
+    "level": 7,
+    "en": {
+      "term": "Keyword search",
+      "clue": "Which search looks for matching words or terms in text?",
+      "hint": "It can be useful for exact product codes.",
+      "explanation": "Keyword search uses textual terms to find matching content.",
+      "learning": {
+        "meaning": "Keyword search uses textual terms to find matching content.",
+        "example": "Searching for a specific product code can locate its manual.",
+        "watchOut": "A relevant passage may use different words and be missed.",
+        "sourceName": "Microsoft Learn: Hybrid search",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Recherche par mots-clés",
+      "clue": "Quelle recherche utilise des mots ou des termes correspondants dans le texte ?",
+      "hint": "Elle peut être utile pour retrouver un code produit exact.",
+      "explanation": "La recherche par mots-clés utilise des termes textuels pour trouver du contenu correspondant.",
+      "learning": {
+        "meaning": "La recherche par mots-clés utilise des termes textuels pour trouver du contenu correspondant.",
+        "example": "Chercher un code produit précis peut retrouver son manuel.",
+        "watchOut": "Un passage pertinent peut employer d’autres mots et ne pas être trouvé.",
+        "sourceName": "Microsoft Learn: Hybrid search",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q62",
+    "level": 7,
+    "en": {
+      "term": "Hybrid search",
+      "clue": "What search approach combines keyword and vector retrieval?",
+      "hint": "It brings two different search approaches together.",
+      "explanation": "Hybrid search combines results from text and vector searches.",
+      "learning": {
+        "meaning": "Hybrid search combines results from text and vector searches.",
+        "example": "A system can use both product-code matching and semantic similarity for the same query.",
+        "watchOut": "Combining searches can improve relevance but does not guarantee a correct answer.",
+        "sourceName": "Microsoft Learn: Hybrid search",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Recherche hybride",
+      "clue": "Quelle approche combine la recherche par mots-clés et la recherche vectorielle ?",
+      "hint": "Elle réunit deux méthodes de recherche différentes.",
+      "explanation": "La recherche hybride combine les résultats de recherches textuelles et vectorielles.",
+      "learning": {
+        "meaning": "La recherche hybride combine les résultats de recherches textuelles et vectorielles.",
+        "example": "Un système peut associer la recherche d’un code produit à une recherche par similarité.",
+        "watchOut": "Combiner les recherches peut améliorer la pertinence sans garantir une réponse exacte.",
+        "sourceName": "Microsoft Learn: Hybrid search",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q63",
+    "level": 7,
+    "en": {
+      "term": "Semantic ranking",
+      "clue": "What optional search step reorders initial results using their meaning and the query?",
+      "hint": "It ranks candidate results after the initial search.",
+      "explanation": "Semantic ranking can reorder initial search results to surface more relevant passages.",
+      "learning": {
+        "meaning": "Semantic ranking can reorder initial search results to surface more relevant passages.",
+        "example": "A ranker may promote a passage that better answers the user's question.",
+        "watchOut": "A high rank is not a guarantee of accuracy.",
+        "sourceName": "Microsoft Learn: Hybrid search",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Classement sémantique",
+      "clue": "Quelle étape facultative réordonne les premiers résultats selon leur sens et la requête ?",
+      "hint": "Elle classe les résultats candidats après la recherche initiale.",
+      "explanation": "Le classement sémantique peut réordonner les premiers résultats pour mettre en avant les passages plus pertinents.",
+      "learning": {
+        "meaning": "Le classement sémantique peut réordonner les premiers résultats pour mettre en avant les passages plus pertinents.",
+        "example": "Un système de classement peut faire remonter un passage qui répond mieux à la question.",
+        "watchOut": "Un classement élevé ne garantit pas l’exactitude.",
+        "sourceName": "Microsoft Learn: Hybrid search",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q64",
+    "level": 8,
+    "en": {
+      "term": "Personal information",
+      "clue": "What kind of information can identify a person, such as an email address?",
+      "hint": "It can relate data to an individual.",
+      "explanation": "Personal information includes data that identifies or relates to a person.",
+      "learning": {
+        "meaning": "Personal information includes data that identifies or relates to a person.",
+        "example": "A person's email address can be personal information.",
+        "watchOut": "Data that seems harmless alone can become identifying when combined.",
+        "sourceName": "Microsoft Learn: Personal information categories",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/personally-identifiable-information/concepts/entity-categories",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Données personnelles",
+      "clue": "Quel type d’information peut identifier une personne, comme une adresse électronique ?",
+      "hint": "Il peut relier des données à un individu.",
+      "explanation": "Les données personnelles comprennent des informations qui identifient une personne ou la concernent.",
+      "learning": {
+        "meaning": "Les données personnelles comprennent des informations qui identifient une personne ou la concernent.",
+        "example": "L’adresse électronique d’une personne peut être une donnée personnelle.",
+        "watchOut": "Des données apparemment anodines peuvent devenir identifiantes lorsqu’elles sont combinées.",
+        "sourceName": "Microsoft Learn: Personal information categories",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/personally-identifiable-information/concepts/entity-categories",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q65",
+    "level": 8,
+    "en": {
+      "term": "Data minimization",
+      "clue": "What practice means collecting only the information needed for a purpose?",
+      "hint": "It reduces unnecessary collection.",
+      "explanation": "Data minimization limits collection to information needed for a defined purpose.",
+      "learning": {
+        "meaning": "Data minimization limits collection to information needed for a defined purpose.",
+        "example": "A form asking for a meeting topic need not automatically ask for a home address.",
+        "watchOut": "Less data reduces exposure but does not eliminate privacy risk.",
+        "sourceName": "Microsoft Learn: Responsible AI in Azure workloads",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Minimisation des données",
+      "clue": "Quelle pratique consiste à collecter uniquement les informations nécessaires à un objectif ?",
+      "hint": "Elle réduit la collecte inutile.",
+      "explanation": "La minimisation des données limite la collecte aux informations nécessaires à une finalité définie.",
+      "learning": {
+        "meaning": "La minimisation des données limite la collecte aux informations nécessaires à une finalité définie.",
+        "example": "Un formulaire demandant le sujet d’une réunion n’a pas forcément besoin d’une adresse personnelle.",
+        "watchOut": "Collecter moins réduit l’exposition sans supprimer tout risque pour la vie privée.",
+        "sourceName": "Microsoft Learn: Responsible AI in Azure workloads",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q66",
+    "level": 8,
+    "en": {
+      "term": "Redaction",
+      "clue": "What action removes or masks sensitive parts of a document before sharing?",
+      "hint": "Black out the details you should not disclose.",
+      "explanation": "Redaction removes or masks selected sensitive information.",
+      "learning": {
+        "meaning": "Redaction removes or masks selected sensitive information.",
+        "example": "A reviewer can remove phone numbers from a document before submitting it.",
+        "watchOut": "Review the whole document: automated detection can miss sensitive details.",
+        "sourceName": "Microsoft Learn: Responsible AI in Azure workloads",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Masquage",
+      "clue": "Quelle action retire ou masque les parties sensibles d’un document avant son partage ?",
+      "hint": "Cache les détails qui ne doivent pas être divulgués.",
+      "explanation": "Le masquage retire ou cache des informations sensibles choisies.",
+      "learning": {
+        "meaning": "Le masquage retire ou cache des informations sensibles choisies.",
+        "example": "Une personne peut retirer les numéros de téléphone d’un document avant de l’envoyer.",
+        "watchOut": "Relis tout le document : une détection automatique peut manquer des éléments sensibles.",
+        "sourceName": "Microsoft Learn: Responsible AI in Azure workloads",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q67",
+    "level": 8,
+    "en": {
+      "term": "Consent",
+      "clue": "What agreement can a person give for a stated use of their information?",
+      "hint": "The person agrees to a described use.",
+      "explanation": "Consent is a person's agreement to a particular use of their information.",
+      "learning": {
+        "meaning": "Consent is a person's agreement to a particular use of their information.",
+        "example": "An application can ask a person whether their feedback may be used for a stated purpose.",
+        "watchOut": "Consent requirements depend on the context; a vague notice is not necessarily sufficient.",
+        "sourceName": "Microsoft Learn: Responsible AI in Azure workloads",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Consentement",
+      "clue": "Quel accord une personne peut-elle donner pour un usage annoncé de ses informations ?",
+      "hint": "La personne accepte un usage décrit.",
+      "explanation": "Le consentement est l’accord d’une personne pour un usage précis de ses informations.",
+      "learning": {
+        "meaning": "Le consentement est l’accord d’une personne pour un usage précis de ses informations.",
+        "example": "Une application peut demander si un avis peut être utilisé dans un but annoncé.",
+        "watchOut": "Les exigences de consentement dépendent du contexte ; une notice vague ne suffit pas nécessairement.",
+        "sourceName": "Microsoft Learn: Responsible AI in Azure workloads",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q68",
+    "level": 8,
+    "en": {
+      "term": "Retention period",
+      "clue": "What specifies how long information is kept before it is deleted or reviewed?",
+      "hint": "It concerns the duration of storage.",
+      "explanation": "A retention period sets how long information is kept for a purpose.",
+      "learning": {
+        "meaning": "A retention period sets how long information is kept for a purpose.",
+        "example": "A team can set a period for keeping conversation logs.",
+        "watchOut": "Keeping data longer than needed increases exposure.",
+        "sourceName": "Microsoft Learn: Responsible AI in Azure workloads",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Durée de conservation",
+      "clue": "Qu’est-ce qui précise combien de temps une information est gardée avant suppression ou réexamen ?",
+      "hint": "Cela concerne la durée de stockage.",
+      "explanation": "Une durée de conservation fixe combien de temps une information est gardée pour une finalité.",
+      "learning": {
+        "meaning": "Une durée de conservation fixe combien de temps une information est gardée pour une finalité.",
+        "example": "Une équipe peut définir une durée de conservation des journaux de conversation.",
+        "watchOut": "Conserver des données plus longtemps que nécessaire augmente leur exposition.",
+        "sourceName": "Microsoft Learn: Responsible AI in Azure workloads",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q69",
+    "level": 8,
+    "en": {
+      "term": "Access control",
+      "clue": "What limits which people or systems can read or use stored information?",
+      "hint": "It checks who is allowed to access the data.",
+      "explanation": "Access control restricts data use to authorized people or systems.",
+      "learning": {
+        "meaning": "Access control restricts data use to authorized people or systems.",
+        "example": "Only a support team with a business need might be allowed to read support records.",
+        "watchOut": "Access rules need review as roles and needs change.",
+        "sourceName": "Microsoft Learn: Responsible AI in Azure workloads",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Contrôle d’accès",
+      "clue": "Qu’est-ce qui limite les personnes ou systèmes autorisés à lire ou utiliser des informations stockées ?",
+      "hint": "Il vérifie qui est autorisé à accéder aux données.",
+      "explanation": "Le contrôle d’accès limite l’usage des données aux personnes ou systèmes autorisés.",
+      "learning": {
+        "meaning": "Le contrôle d’accès limite l’usage des données aux personnes ou systèmes autorisés.",
+        "example": "Seule une équipe d’assistance qui en a besoin peut être autorisée à lire ses dossiers.",
+        "watchOut": "Les règles d’accès doivent être revues lorsque les rôles et les besoins changent.",
+        "sourceName": "Microsoft Learn: Responsible AI in Azure workloads",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q70",
+    "level": 8,
+    "en": {
+      "term": "Encryption at rest",
+      "clue": "What protection encrypts information while it is stored?",
+      "hint": "It protects stored data rather than data moving across a network.",
+      "explanation": "Encryption at rest protects stored data by encoding it with encryption.",
+      "learning": {
+        "meaning": "Encryption at rest protects stored data by encoding it with encryption.",
+        "example": "A stored database can be encrypted on disk.",
+        "watchOut": "Encryption does not replace access controls or safe handling of keys.",
+        "sourceName": "Microsoft Learn: Responsible AI in Azure workloads",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Chiffrement au repos",
+      "clue": "Quelle protection chiffre les informations lorsqu’elles sont stockées ?",
+      "hint": "Elle concerne les données stockées, pas leur circulation sur un réseau.",
+      "explanation": "Le chiffrement au repos protège les données stockées en les chiffrant.",
+      "learning": {
+        "meaning": "Le chiffrement au repos protège les données stockées en les chiffrant.",
+        "example": "Une base de données peut être chiffrée sur disque.",
+        "watchOut": "Le chiffrement ne remplace ni les contrôles d’accès ni la bonne gestion des clés.",
+        "sourceName": "Microsoft Learn: Responsible AI in Azure workloads",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q71",
+    "level": 8,
+    "en": {
+      "term": "Encryption in transit",
+      "clue": "What protection encrypts information while it travels between systems?",
+      "hint": "It concerns data moving over a connection.",
+      "explanation": "Encryption in transit protects data as it moves between systems.",
+      "learning": {
+        "meaning": "Encryption in transit protects data as it moves between systems.",
+        "example": "An encrypted connection can protect a request sent to a service.",
+        "watchOut": "It does not by itself control how the recipient stores or uses the data.",
+        "sourceName": "Microsoft Learn: Responsible AI in Azure workloads",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Chiffrement en transit",
+      "clue": "Quelle protection chiffre les informations pendant leur circulation entre systèmes ?",
+      "hint": "Elle concerne les données en déplacement sur une connexion.",
+      "explanation": "Le chiffrement en transit protège les données lorsqu’elles circulent entre systèmes.",
+      "learning": {
+        "meaning": "Le chiffrement en transit protège les données lorsqu’elles circulent entre systèmes.",
+        "example": "Une connexion chiffrée peut protéger une requête envoyée à un service.",
+        "watchOut": "Elle ne contrôle pas à elle seule le stockage ou l’utilisation des données par le destinataire.",
+        "sourceName": "Microsoft Learn: Responsible AI in Azure workloads",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q72",
+    "level": 8,
+    "en": {
+      "term": "Data deletion",
+      "clue": "What action removes information when it no longer needs to be kept?",
+      "hint": "It is the opposite of keeping the record.",
+      "explanation": "Data deletion removes stored information according to applicable policies.",
+      "learning": {
+        "meaning": "Data deletion removes stored information according to applicable policies.",
+        "example": "A team can delete conversation logs after their retention period.",
+        "watchOut": "Deletion policies must account for copies and backups where applicable.",
+        "sourceName": "Microsoft Learn: Privacy in Microsoft 365 Backup",
+        "sourceUrl": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-privacy-security",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Suppression des données",
+      "clue": "Quelle action retire les informations lorsqu’il n’est plus nécessaire de les conserver ?",
+      "hint": "C’est le contraire de garder l’enregistrement.",
+      "explanation": "La suppression des données retire les informations stockées selon les règles applicables.",
+      "learning": {
+        "meaning": "La suppression des données retire les informations stockées selon les règles applicables.",
+        "example": "Une équipe peut supprimer des journaux de conversation après leur durée de conservation.",
+        "watchOut": "Les règles de suppression doivent tenir compte des copies et sauvegardes, le cas échéant.",
+        "sourceName": "Microsoft Learn: Privacy in Microsoft 365 Backup",
+        "sourceUrl": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-privacy-security",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q73",
+    "level": 9,
+    "en": {
+      "term": "Relevance",
+      "clue": "What quality asks whether an answer addresses the user's question?",
+      "hint": "A response can be fluent but off topic.",
+      "explanation": "Relevance concerns how well a response addresses the question.",
+      "learning": {
+        "meaning": "Relevance concerns how well a response addresses the question.",
+        "example": "An answer about store hours is relevant to a question about opening times.",
+        "watchOut": "A relevant answer may still contain incorrect facts.",
+        "sourceName": "Microsoft Learn: RAG evaluators",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Pertinence",
+      "clue": "Quelle qualité indique si une réponse traite la question posée ?",
+      "hint": "Une réponse peut être fluide tout en étant hors sujet.",
+      "explanation": "La pertinence concerne l’adéquation d’une réponse à la question posée.",
+      "learning": {
+        "meaning": "La pertinence concerne l’adéquation d’une réponse à la question posée.",
+        "example": "Une réponse sur les horaires du magasin est pertinente pour une question sur l’heure d’ouverture.",
+        "watchOut": "Une réponse pertinente peut néanmoins contenir des faits inexacts.",
+        "sourceName": "Microsoft Learn: RAG evaluators",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q74",
+    "level": 9,
+    "en": {
+      "term": "Groundedness",
+      "clue": "What quality checks whether an answer is supported by the supplied context?",
+      "hint": "Compare the answer with the material provided to the model.",
+      "explanation": "Groundedness concerns whether claims in an answer are supported by the supplied context.",
+      "learning": {
+        "meaning": "Groundedness concerns whether claims in an answer are supported by the supplied context.",
+        "example": "Compare a policy answer with the policy passages supplied to the model.",
+        "watchOut": "An answer can be grounded in a source that is itself wrong or outdated.",
+        "sourceName": "Microsoft Learn: RAG evaluators",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Ancrage",
+      "clue": "Quelle qualité vérifie si une réponse est étayée par le contexte fourni ?",
+      "hint": "Compare la réponse au contenu fourni au modèle.",
+      "explanation": "L’ancrage concerne le soutien des affirmations d’une réponse par le contexte fourni.",
+      "learning": {
+        "meaning": "L’ancrage concerne le soutien des affirmations d’une réponse par le contexte fourni.",
+        "example": "Compare une réponse sur un règlement aux passages fournis au modèle.",
+        "watchOut": "Une réponse peut être ancrée dans une source elle-même fausse ou périmée.",
+        "sourceName": "Microsoft Learn: RAG evaluators",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q75",
+    "level": 9,
+    "en": {
+      "term": "Completeness",
+      "clue": "What quality asks whether an answer includes the important expected information?",
+      "hint": "A partly correct answer may still leave something important out.",
+      "explanation": "Completeness concerns coverage of important expected information.",
+      "learning": {
+        "meaning": "Completeness concerns coverage of important expected information.",
+        "example": "A return-policy answer should include an important deadline as well as eligibility.",
+        "watchOut": "A complete answer is not necessarily accurate.",
+        "sourceName": "Microsoft Learn: RAG evaluators",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Exhaustivité",
+      "clue": "Quelle qualité indique si une réponse comprend les informations importantes attendues ?",
+      "hint": "Une réponse partiellement juste peut omettre un élément important.",
+      "explanation": "L’exhaustivité concerne la présence des informations importantes attendues.",
+      "learning": {
+        "meaning": "L’exhaustivité concerne la présence des informations importantes attendues.",
+        "example": "Une réponse sur les retours doit inclure un délai important ainsi que les conditions d’éligibilité.",
+        "watchOut": "Une réponse exhaustive n’est pas nécessairement exacte.",
+        "sourceName": "Microsoft Learn: RAG evaluators",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q76",
+    "level": 9,
+    "en": {
+      "term": "Reference answer",
+      "clue": "What expected answer can reviewers compare with an AI response?",
+      "hint": "It is prepared as a benchmark for a test question.",
+      "explanation": "A reference answer provides expected information for comparison during evaluation.",
+      "learning": {
+        "meaning": "A reference answer provides expected information for comparison during evaluation.",
+        "example": "A reviewed answer to a policy question can serve as a reference for test responses.",
+        "watchOut": "A reference answer also needs review and may become outdated.",
+        "sourceName": "Microsoft Learn: RAG evaluators",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Réponse de référence",
+      "clue": "À quelle réponse attendue les évaluateurs peuvent-ils comparer une réponse d’IA ?",
+      "hint": "Elle sert de repère pour une question de test.",
+      "explanation": "Une réponse de référence fournit les informations attendues pour une comparaison lors de l’évaluation.",
+      "learning": {
+        "meaning": "Une réponse de référence fournit les informations attendues pour une comparaison lors de l’évaluation.",
+        "example": "Une réponse vérifiée sur un règlement peut servir de référence aux réponses testées.",
+        "watchOut": "Une réponse de référence doit aussi être vérifiée et peut devenir périmée.",
+        "sourceName": "Microsoft Learn: RAG evaluators",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q77",
+    "level": 9,
+    "en": {
+      "term": "Evaluation dataset",
+      "clue": "What collection of test cases is used to assess an AI application?",
+      "hint": "It contains examples chosen for evaluation.",
+      "explanation": "An evaluation dataset is a collection of cases used to assess a system's behavior.",
+      "learning": {
+        "meaning": "An evaluation dataset is a collection of cases used to assess a system's behavior.",
+        "example": "A team can evaluate an assistant with a set of realistic questions and expected answers.",
+        "watchOut": "A small or unrepresentative set can miss important failures.",
+        "sourceName": "Microsoft Learn: Design a RAG solution",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Jeu d’évaluation",
+      "clue": "Quel ensemble de cas de test sert à évaluer une application d’IA ?",
+      "hint": "Il contient des exemples choisis pour l’évaluation.",
+      "explanation": "Un jeu d’évaluation est un ensemble de cas servant à examiner le comportement d’un système.",
+      "learning": {
+        "meaning": "Un jeu d’évaluation est un ensemble de cas servant à examiner le comportement d’un système.",
+        "example": "Une équipe peut évaluer un assistant avec des questions réalistes et des réponses attendues.",
+        "watchOut": "Un ensemble petit ou peu représentatif peut manquer des erreurs importantes.",
+        "sourceName": "Microsoft Learn: Design a RAG solution",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q78",
+    "level": 9,
+    "en": {
+      "term": "Retrieval evaluation",
+      "clue": "What test examines whether the search step finds useful material for a question?",
+      "hint": "It evaluates the search stage rather than only the final answer.",
+      "explanation": "Retrieval evaluation assesses the quality of content returned by the search step.",
+      "learning": {
+        "meaning": "Retrieval evaluation assesses the quality of content returned by the search step.",
+        "example": "A team checks whether policy search returns the passages needed to answer a question.",
+        "watchOut": "Good retrieval alone does not ensure the model uses the passages correctly.",
+        "sourceName": "Microsoft Learn: RAG evaluators",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Évaluation de la recherche",
+      "clue": "Quel test examine si l’étape de recherche trouve du contenu utile pour une question ?",
+      "hint": "Il évalue la recherche plutôt que seulement la réponse finale.",
+      "explanation": "L’évaluation de la recherche examine la qualité du contenu renvoyé par cette étape.",
+      "learning": {
+        "meaning": "L’évaluation de la recherche examine la qualité du contenu renvoyé par cette étape.",
+        "example": "Une équipe vérifie que la recherche de règlements retrouve les passages utiles à une question.",
+        "watchOut": "Une bonne recherche ne garantit pas que le modèle utilise correctement les passages.",
+        "sourceName": "Microsoft Learn: RAG evaluators",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q79",
+    "level": 9,
+    "en": {
+      "term": "Test query",
+      "clue": "What question is submitted to a system as part of an evaluation?",
+      "hint": "It is the input used in a test case.",
+      "explanation": "A test query is an input used to examine a system's response.",
+      "learning": {
+        "meaning": "A test query is an input used to examine a system's response.",
+        "example": "A test set might ask when a customer can return a product.",
+        "watchOut": "Include varied cases, not just questions the system answers easily.",
+        "sourceName": "Microsoft Learn: Design a RAG solution",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Requête de test",
+      "clue": "Quelle question soumet-on à un système dans le cadre d’une évaluation ?",
+      "hint": "C’est l’entrée utilisée dans un cas de test.",
+      "explanation": "Une requête de test est une entrée utilisée pour examiner la réponse d’un système.",
+      "learning": {
+        "meaning": "Une requête de test est une entrée utilisée pour examiner la réponse d’un système.",
+        "example": "Un jeu de test peut demander quand un client peut retourner un produit.",
+        "watchOut": "Il faut varier les cas et ne pas se limiter aux questions faciles pour le système.",
+        "sourceName": "Microsoft Learn: Design a RAG solution",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q80",
+    "level": 9,
+    "en": {
+      "term": "Scoring threshold",
+      "clue": "What cutoff turns an evaluation score into a pass or fail?",
+      "hint": "A score at or above this chosen value can be marked as passing.",
+      "explanation": "A scoring threshold is a chosen cutoff used to interpret an evaluation score.",
+      "learning": {
+        "meaning": "A scoring threshold is a chosen cutoff used to interpret an evaluation score.",
+        "example": "A team might flag scores below its chosen minimum for review.",
+        "watchOut": "Passing a threshold is not proof that every response is safe or correct.",
+        "sourceName": "Microsoft Learn: RAG evaluators",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Seuil de notation",
+      "clue": "Quelle valeur limite transforme un score d’évaluation en réussite ou échec ?",
+      "hint": "Un score égal ou supérieur à cette valeur peut être considéré comme réussi.",
+      "explanation": "Un seuil de notation est une valeur limite choisie pour interpréter un score d’évaluation.",
+      "learning": {
+        "meaning": "Un seuil de notation est une valeur limite choisie pour interpréter un score d’évaluation.",
+        "example": "Une équipe peut signaler les scores sous son minimum pour examen.",
+        "watchOut": "Dépasser un seuil ne prouve pas que toutes les réponses sont sûres ou exactes.",
+        "sourceName": "Microsoft Learn: RAG evaluators",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q81",
+    "level": 9,
+    "en": {
+      "term": "Human evaluation",
+      "clue": "What evaluation method asks people to assess responses against criteria?",
+      "hint": "A person makes the judgment rather than relying only on an automated score.",
+      "explanation": "Human evaluation uses people's judgments to assess responses against chosen criteria.",
+      "learning": {
+        "meaning": "Human evaluation uses people's judgments to assess responses against chosen criteria.",
+        "example": "Reviewers can inspect a sample of answers for mistakes and missing context.",
+        "watchOut": "People can disagree, so clear criteria and multiple perspectives help.",
+        "sourceName": "Microsoft Learn: Align judges with human feedback",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/databricks/mlflow3/genai/eval-monitor/align-judges",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Évaluation humaine",
+      "clue": "Quelle méthode d’évaluation demande à des personnes d’examiner les réponses selon des critères ?",
+      "hint": "Une personne porte un jugement au lieu de s’appuyer seulement sur un score automatique.",
+      "explanation": "L’évaluation humaine utilise le jugement de personnes pour examiner des réponses selon des critères choisis.",
+      "learning": {
+        "meaning": "L’évaluation humaine utilise le jugement de personnes pour examiner des réponses selon des critères choisis.",
+        "example": "Des personnes peuvent examiner un échantillon de réponses pour repérer erreurs et contexte manquant.",
+        "watchOut": "Les avis peuvent diverger : des critères clairs et plusieurs points de vue sont utiles.",
+        "sourceName": "Microsoft Learn: Align judges with human feedback",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/databricks/mlflow3/genai/eval-monitor/align-judges",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q82",
+    "level": 10,
+    "en": {
+      "term": "Tool call",
+      "clue": "What structured request asks an external tool to perform an operation?",
+      "hint": "The agent proposes the tool name and its arguments.",
+      "explanation": "A tool call requests an operation from an external tool with specified inputs.",
+      "learning": {
+        "meaning": "A tool call requests an operation from an external tool with specified inputs.",
+        "example": "An agent can request a weather lookup for a particular city.",
+        "watchOut": "The model requests the call; application code executes it if permitted.",
+        "sourceName": "Microsoft Learn: LLM fundamentals",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Appel d’outil",
+      "clue": "Quelle demande structurée sollicite une opération auprès d’un outil externe ?",
+      "hint": "L’agent propose le nom de l’outil et ses paramètres.",
+      "explanation": "Un appel d’outil demande une opération à un outil externe avec des entrées précisées.",
+      "learning": {
+        "meaning": "Un appel d’outil demande une opération à un outil externe avec des entrées précisées.",
+        "example": "Un agent peut demander la météo pour une ville précise.",
+        "watchOut": "Le modèle demande l’appel ; le code de l’application l’exécute si cela est autorisé.",
+        "sourceName": "Microsoft Learn: LLM fundamentals",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q83",
+    "level": 10,
+    "en": {
+      "term": "Tool result",
+      "clue": "What information comes back after an external tool runs?",
+      "hint": "The agent can inspect this response before deciding what to do next.",
+      "explanation": "A tool result is the response returned by a tool after an operation.",
+      "learning": {
+        "meaning": "A tool result is the response returned by a tool after an operation.",
+        "example": "A weather lookup can return a temperature or an error.",
+        "watchOut": "A returned result can be incomplete or wrong and may need checking.",
+        "sourceName": "Microsoft Learn: Design reliable agentic loops",
+        "sourceUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agentic-loops-in-practice",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Résultat d’outil",
+      "clue": "Quelle information revient après l’exécution d’un outil externe ?",
+      "hint": "L’agent peut examiner cette réponse avant de décider de la suite.",
+      "explanation": "Un résultat d’outil est la réponse renvoyée par un outil après une opération.",
+      "learning": {
+        "meaning": "Un résultat d’outil est la réponse renvoyée par un outil après une opération.",
+        "example": "Une recherche météo peut renvoyer une température ou une erreur.",
+        "watchOut": "Un résultat peut être incomplet ou erroné et nécessiter une vérification.",
+        "sourceName": "Microsoft Learn: Design reliable agentic loops",
+        "sourceUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agentic-loops-in-practice",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q84",
+    "level": 10,
+    "en": {
+      "term": "Read-only action",
+      "clue": "What kind of tool operation retrieves information without intentionally changing it?",
+      "hint": "Looking up a record is an example.",
+      "explanation": "A read-only action retrieves information rather than modifying the target data.",
+      "learning": {
+        "meaning": "A read-only action retrieves information rather than modifying the target data.",
+        "example": "An agent can read an existing ticket before summarizing it.",
+        "watchOut": "Read-only access still needs authorization and can expose sensitive information.",
+        "sourceName": "Microsoft Learn: Responsible AI in Azure workloads",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Action en lecture seule",
+      "clue": "Quel type d’opération d’outil consulte une information sans la modifier volontairement ?",
+      "hint": "Consulter un dossier en est un exemple.",
+      "explanation": "Une action en lecture seule récupère des informations sans modifier les données ciblées.",
+      "learning": {
+        "meaning": "Une action en lecture seule récupère des informations sans modifier les données ciblées.",
+        "example": "Un agent peut lire un ticket existant avant de le résumer.",
+        "watchOut": "La lecture nécessite aussi une autorisation et peut exposer des informations sensibles.",
+        "sourceName": "Microsoft Learn: Responsible AI in Azure workloads",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q85",
+    "level": 10,
+    "en": {
+      "term": "Write action",
+      "clue": "What kind of tool operation changes or creates data in an external system?",
+      "hint": "Updating a ticket is an example.",
+      "explanation": "A write action changes or creates data in a target system.",
+      "learning": {
+        "meaning": "A write action changes or creates data in a target system.",
+        "example": "An agent might update the status of an existing ticket.",
+        "watchOut": "Check permissions and consider approval before actions that change data.",
+        "sourceName": "Microsoft Learn: Responsible AI in Azure workloads",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Action d’écriture",
+      "clue": "Quel type d’opération d’outil modifie ou crée des données dans un système externe ?",
+      "hint": "Mettre à jour un ticket en est un exemple.",
+      "explanation": "Une action d’écriture modifie ou crée des données dans un système cible.",
+      "learning": {
+        "meaning": "Une action d’écriture modifie ou crée des données dans un système cible.",
+        "example": "Un agent peut mettre à jour le statut d’un ticket existant.",
+        "watchOut": "Vérifie les autorisations et envisage une validation avant une modification.",
+        "sourceName": "Microsoft Learn: Responsible AI in Azure workloads",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q86",
+    "level": 10,
+    "en": {
+      "term": "Approval request",
+      "clue": "What asks a person to allow or reject a proposed action before it runs?",
+      "hint": "It presents a proposed tool operation for a human decision.",
+      "explanation": "An approval request asks for a human decision before a specified action proceeds.",
+      "learning": {
+        "meaning": "An approval request asks for a human decision before a specified action proceeds.",
+        "example": "An agent can ask before sending a message or changing a record.",
+        "watchOut": "Approval should describe the action clearly; it is not blanket permission for unrelated actions.",
+        "sourceName": "Microsoft Learn: Tool approvals",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/agents/tools/tool-approval",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Demande d’approbation",
+      "clue": "Qu’est-ce qui demande à une personne d’autoriser ou de refuser une action proposée avant son exécution ?",
+      "hint": "Elle présente une opération d’outil pour décision humaine.",
+      "explanation": "Une demande d’approbation sollicite une décision humaine avant une action précise.",
+      "learning": {
+        "meaning": "Une demande d’approbation sollicite une décision humaine avant une action précise.",
+        "example": "Un agent peut demander une validation avant d’envoyer un message ou de modifier un dossier.",
+        "watchOut": "L’action doit être clairement décrite ; la validation n’autorise pas des actions sans rapport.",
+        "sourceName": "Microsoft Learn: Tool approvals",
+        "sourceUrl": "https://learn.microsoft.com/en-us/agent-framework/agents/tools/tool-approval",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q87",
+    "level": 10,
+    "en": {
+      "term": "Retry limit",
+      "clue": "What maximum bounds how many times a failed operation may be tried again?",
+      "hint": "It prevents endless repeated attempts.",
+      "explanation": "A retry limit bounds repeated attempts after a failure.",
+      "learning": {
+        "meaning": "A retry limit bounds repeated attempts after a failure.",
+        "example": "A workflow can stop after its allowed attempts rather than retry forever.",
+        "watchOut": "Before retrying a state-changing action, check whether the previous attempt already changed anything.",
+        "sourceName": "Microsoft Learn: Design reliable agentic loops",
+        "sourceUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agentic-loops-in-practice",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Limite de tentatives",
+      "clue": "Quelle limite fixe le nombre maximal de nouvelles tentatives après l’échec d’une opération ?",
+      "hint": "Elle empêche les répétitions sans fin.",
+      "explanation": "Une limite de tentatives borne les essais répétés après un échec.",
+      "learning": {
+        "meaning": "Une limite de tentatives borne les essais répétés après un échec.",
+        "example": "Un processus peut s’arrêter après le nombre autorisé de tentatives.",
+        "watchOut": "Avant de réessayer une action modificatrice, vérifie si l’essai précédent a déjà changé quelque chose.",
+        "sourceName": "Microsoft Learn: Design reliable agentic loops",
+        "sourceUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agentic-loops-in-practice",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q88",
+    "level": 10,
+    "en": {
+      "term": "Stopping condition",
+      "clue": "What explicit rule tells an agent when to end a loop?",
+      "hint": "It can be a completed task or a terminal failure.",
+      "explanation": "A stopping condition specifies when a process must stop.",
+      "learning": {
+        "meaning": "A stopping condition specifies when a process must stop.",
+        "example": "An agent can stop when the requested result has been verified.",
+        "watchOut": "Instructions alone may not enforce a limit; runtime controls can provide stronger boundaries.",
+        "sourceName": "Microsoft Learn: Design reliable agentic loops",
+        "sourceUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agentic-loops-in-practice",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Condition d’arrêt",
+      "clue": "Quelle règle explicite indique à un agent quand terminer une boucle ?",
+      "hint": "Elle peut correspondre à une tâche terminée ou à un échec définitif.",
+      "explanation": "Une condition d’arrêt précise quand un processus doit s’arrêter.",
+      "learning": {
+        "meaning": "Une condition d’arrêt précise quand un processus doit s’arrêter.",
+        "example": "Un agent peut s’arrêter lorsque le résultat demandé a été vérifié.",
+        "watchOut": "Les instructions seules peuvent ne pas imposer une limite ; des contrôles d’exécution peuvent la renforcer.",
+        "sourceName": "Microsoft Learn: Design reliable agentic loops",
+        "sourceUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agentic-loops-in-practice",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q89",
+    "level": 10,
+    "en": {
+      "term": "Audit trail",
+      "clue": "What record helps people inspect an agent's actions and their outcomes later?",
+      "hint": "It records a history of activity.",
+      "explanation": "An audit trail records actions and outcomes so they can be reviewed.",
+      "learning": {
+        "meaning": "An audit trail records actions and outcomes so they can be reviewed.",
+        "example": "A record can show that a ticket was updated and whether the operation succeeded.",
+        "watchOut": "Logs can contain sensitive data and need appropriate access controls.",
+        "sourceName": "Microsoft Learn: Responsible AI in Azure workloads",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Piste d’audit",
+      "clue": "Quel historique aide à examiner plus tard les actions d’un agent et leurs résultats ?",
+      "hint": "Il conserve une trace des activités.",
+      "explanation": "Une piste d’audit enregistre des actions et leurs résultats pour permettre leur examen.",
+      "learning": {
+        "meaning": "Une piste d’audit enregistre des actions et leurs résultats pour permettre leur examen.",
+        "example": "Un historique peut indiquer qu’un ticket a été modifié et si l’opération a réussi.",
+        "watchOut": "Les journaux peuvent contenir des données sensibles et nécessitent des contrôles d’accès adaptés.",
+        "sourceName": "Microsoft Learn: Responsible AI in Azure workloads",
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+        "reviewedOn": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "q90",
+    "level": 10,
+    "en": {
+      "term": "Result verification",
+      "clue": "What check confirms that an action produced the intended outcome?",
+      "hint": "It checks the observable result rather than assuming success.",
+      "explanation": "Result verification checks evidence that an action achieved its intended outcome.",
+      "learning": {
+        "meaning": "Result verification checks evidence that an action achieved its intended outcome.",
+        "example": "After updating a ticket, the system can read it back to check its new status.",
+        "watchOut": "A tool reporting success alone may not prove the user's objective was met.",
+        "sourceName": "Microsoft Learn: Design reliable agentic loops",
+        "sourceUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agentic-loops-in-practice",
+        "reviewedOn": "2026-12-29"
+      }
+    },
+    "fr": {
+      "term": "Vérification du résultat",
+      "clue": "Quel contrôle confirme qu’une action a produit l’effet attendu ?",
+      "hint": "Il examine le résultat observable plutôt que de présumer la réussite.",
+      "explanation": "La vérification du résultat examine les preuves qu’une action a atteint son objectif.",
+      "learning": {
+        "meaning": "La vérification du résultat examine les preuves qu’une action a atteint son objectif.",
+        "example": "Après une mise à jour, le système peut relire le ticket pour vérifier son nouveau statut.",
+        "watchOut": "Un outil qui annonce sa réussite ne prouve pas toujours que l’objectif de l’utilisateur est atteint.",
+        "sourceName": "Microsoft Learn: Design reliable agentic loops",
+        "sourceUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agentic-loops-in-practice",
+        "reviewedOn": "2026-12-29"
+      }
     }
   }
 ]

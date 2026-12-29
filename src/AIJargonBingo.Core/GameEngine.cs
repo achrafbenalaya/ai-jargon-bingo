@@ -84,7 +84,9 @@ public sealed class GameEngine
             Mode = mode,
             Seed = seed,
             TileIds = tileIds,
-            ClueOrder = clueOrder
+            ClueOrder = clueOrder,
+            HasPreviousBestSnapshot = true,
+            PreviousBest = Progress.GetBestScore(level, mode)
         };
         Progress.ActiveRound = round;
         return round;
@@ -134,6 +136,9 @@ public sealed class GameEngine
 
         round.WrongIdsThisClue.Add(termId);
         round.TotalErrors++;
+        var clueId = round.ClueOrder[round.CurrentClueIndex];
+        if (!round.RetriedClueIds.Contains(clueId, StringComparer.Ordinal))
+            round.RetriedClueIds.Add(clueId);
         return SelectionOutcome.Incorrect;
     }
 
@@ -209,6 +214,14 @@ public sealed class GameEngine
             position < round.TileIds.Count && matched.Contains(round.TileIds[position])));
     }
 
+    public IReadOnlyList<int> WinningPositions()
+    {
+        if (ActiveRound is not { } round || !IsWin()) return [];
+        if (round.Mode == GameMode.FullBoard) return Enumerable.Range(0, round.TileIds.Count).ToArray();
+        var matched = round.MatchedIds.ToHashSet(StringComparer.Ordinal);
+        return ClassicWinningLines.First(line => line.All(position => matched.Contains(round.TileIds[position]))).ToArray();
+    }
+
     public bool AbandonActiveRound()
     {
         if (ActiveRound is null || ActiveRound.Phase == RoundPhase.Complete)
@@ -253,6 +266,11 @@ public sealed class GameEngine
         {
             throw new InvalidDataException("The saved round has invalid counters or clue index.");
         }
+
+        if (round.RetriedClueIds is null || round.RetriedClueIds.Distinct(StringComparer.Ordinal).Count() != round.RetriedClueIds.Count ||
+            round.RetriedClueIds.Any(id => !ids.Contains(id)) ||
+            round.PreviousBest is < 0 or > 100)
+            throw new InvalidDataException("The saved round has invalid retry or personal-best information.");
 
         var matched = round.MatchedIds.ToHashSet(StringComparer.Ordinal);
         var wrong = round.WrongIdsThisClue.ToHashSet(StringComparer.Ordinal);

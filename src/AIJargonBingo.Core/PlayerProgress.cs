@@ -7,6 +7,7 @@ public sealed class PlayerProgress
     public string Language { get; set; } = "en-US";
     public string Theme { get; set; } = "System";
     public bool SoundEnabled { get; set; }
+    public bool WelcomeDismissed { get; set; }
     public int HighestUnlockedLevel { get; set; } = 1;
     public Dictionary<int, int?> BestClassic { get; set; } = CreateEmptyScores();
     public Dictionary<int, int?> BestFull { get; set; } = CreateEmptyScores();
@@ -68,7 +69,7 @@ public sealed class PlayerProgress
     {
         if (level is < 1 or > QuestionCatalog.LevelCount)
         {
-            throw new ArgumentOutOfRangeException(nameof(level), level, "Level must be between 1 and 5.");
+            throw new ArgumentOutOfRangeException(nameof(level), level, $"Level must be between 1 and {QuestionCatalog.LevelCount}.");
         }
     }
 }
