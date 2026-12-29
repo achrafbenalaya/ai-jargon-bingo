@@ -149,25 +149,78 @@ public sealed partial class MainPage : Page
         foreach (var level in Enumerable.Range(1, QuestionCatalog.LevelCount).Where(level => level != _featuredLevel))
         {
             var unlocked = level <= progress.HighestUnlockedLevel;
+            var content = new StackPanel { Spacing = 10 };
+            content.Children.Add(new FontIcon
+            {
+                Glyph = ((char)(level switch
+                {
+                    1 => Symbol.Library,
+                    2 => Symbol.Contact,
+                    3 => Symbol.Message,
+                    4 => Symbol.Important,
+                    _ => Symbol.World
+                })).ToString(),
+                FontFamily = new Microsoft.UI.Xaml.Media.FontFamily("Segoe MDL2 Assets"),
+                HorizontalAlignment = HorizontalAlignment.Left,
+                FontSize = 32
+            });
+            content.Children.Add(new TextBlock
+            {
+                Text = F("LevelTitle", level, LevelName(level)),
+                FontSize = 19,
+                FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
+                TextWrapping = TextWrapping.Wrap
+            });
+            content.Children.Add(new TextBlock
+            {
+                Text = unlocked ? BestScoreText(level) : $"🔒 {T("Locked")}",
+                TextWrapping = TextWrapping.Wrap
+            });
             var button = new Button
             {
-                Content = new TextBlock
-                {
-                    Text = $"{F("LevelTitle", level, LevelName(level))}\n{(unlocked ? BestScoreText(level) : $"🔒 {T("Locked")}")}",
-                    TextWrapping = TextWrapping.Wrap
-                },
+                Content = content,
                 Tag = level,
                 IsEnabled = unlocked,
-                MinHeight = 88,
-                MinWidth = 220,
-                Margin = new Thickness(0, 0, 12, 12)
+                MinHeight = 160,
+                Padding = new Thickness(20),
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+                HorizontalContentAlignment = HorizontalAlignment.Stretch,
+                VerticalContentAlignment = VerticalAlignment.Top,
+                CornerRadius = new CornerRadius(12)
             };
             AutomationProperties.SetName(button, $"{F("LevelTitle", level, LevelName(level))}, {(unlocked ? BestScoreText(level) : T("Locked"))}");
             button.Click += Level_Click;
             LevelCards.Children.Add(button);
         }
 
+        ArrangeLevelCards(LevelCards.ActualWidth);
         ShowPanel(PlayPanel);
+    }
+
+    private void HeroLayout_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        var showArt = e.NewSize.Width >= 560;
+        HeroArtColumn.Width = showArt ? new GridLength(2, GridUnitType.Star) : new GridLength(0);
+        HeroArt.Visibility = showArt ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void LevelCards_SizeChanged(object sender, SizeChangedEventArgs e) => ArrangeLevelCards(e.NewSize.Width);
+
+    private void ArrangeLevelCards(double width)
+    {
+        var columns = width >= 820 ? 4 : width >= 420 ? 2 : 1;
+        LevelCards.ColumnDefinitions.Clear();
+        LevelCards.RowDefinitions.Clear();
+        for (var column = 0; column < columns; column++)
+            LevelCards.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        for (var row = 0; row < (LevelCards.Children.Count + columns - 1) / columns; row++)
+            LevelCards.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        for (var index = 0; index < LevelCards.Children.Count; index++)
+        {
+            if (LevelCards.Children[index] is not FrameworkElement card) continue;
+            Grid.SetRow(card, index / columns);
+            Grid.SetColumn(card, index % columns);
+        }
     }
 
     private string BestScoreText(int level)
@@ -221,6 +274,8 @@ public sealed partial class MainPage : Page
         ShowPanel(BoardPanel);
         BoardTitle.Text = F("BoardTitle", round.Level, LevelName(round.Level), ModeName(round.Mode));
         BoardStats.Text = F("BoardStats", round.MatchedIds.Count, round.Score);
+        BoardProgress.Value = round.MatchedIds.Count;
+        BoardInstructions.Text = T(round.Mode == GameMode.FullBoard ? "FullBoardInstructions" : "ClassicInstructions");
         ClueNumber.Text = F("ClueNumber", round.CurrentClueIndex + 1);
         ClueText.Text = clue.GetText(ContentLanguage).Clue;
         HintText.Text = clue.GetText(ContentLanguage).Hint;
@@ -243,20 +298,55 @@ public sealed partial class MainPage : Page
             var matched = round.MatchedIds.Contains(id);
             var wrong = round.WrongIdsThisClue.Contains(id);
             var status = T(matched ? "Matched" : wrong ? "WrongTile" : "Available");
+            var label = new TextBlock
+            {
+                Text = $"{(matched ? "✓ " : wrong ? "↻ " : "")}{term}",
+                TextWrapping = TextWrapping.Wrap,
+                TextAlignment = TextAlignment.Center,
+                FontSize = 17,
+                FontWeight = Microsoft.UI.Text.FontWeights.SemiBold
+            };
+            if (matched || wrong)
+                label.Style = (Style)Application.Current.Resources[matched ? "MatchedTileText" : "WrongTileText"];
+            var tileContent = new StackPanel
+            {
+                Spacing = 10,
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+                VerticalAlignment = VerticalAlignment.Center
+            };
+            tileContent.Children.Add(new FontIcon
+            {
+                Glyph = ((char)((index % 3) switch
+                {
+                    0 => Symbol.Library,
+                    1 => Symbol.Message,
+                    _ => Symbol.OutlineStar
+                })).ToString(),
+                FontFamily = new Microsoft.UI.Xaml.Media.FontFamily("Segoe MDL2 Assets"),
+                FontSize = 26
+            });
+            tileContent.Children.Add(label);
+            var tileBorder = new Border
+            {
+                Child = tileContent,
+                Padding = new Thickness(8),
+                CornerRadius = new CornerRadius(10),
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+                VerticalAlignment = VerticalAlignment.Stretch
+            };
+            if (matched || wrong)
+                tileBorder.Style = (Style)Application.Current.Resources[matched ? "MatchedTileContent" : "WrongTileContent"];
             var button = new Button
             {
-                Content = new TextBlock
-                {
-                    Text = $"{(matched ? "✓ " : wrong ? "↻ " : "")}{term}",
-                    TextWrapping = TextWrapping.Wrap,
-                    TextAlignment = TextAlignment.Center
-                },
+                Content = tileBorder,
                 Tag = id,
-                MinHeight = 90,
+                MinHeight = 118,
                 MinWidth = 44,
+                Padding = new Thickness(0),
                 HorizontalAlignment = HorizontalAlignment.Stretch,
-                HorizontalContentAlignment = HorizontalAlignment.Center,
-                VerticalContentAlignment = VerticalAlignment.Center,
+                HorizontalContentAlignment = HorizontalAlignment.Stretch,
+                VerticalContentAlignment = VerticalAlignment.Stretch,
+                CornerRadius = new CornerRadius(12),
                 IsEnabled = round.Phase == RoundPhase.Asking && !matched && !wrong
             };
             AutomationProperties.SetName(button, F("TileName", term, status, index / 3 + 1, index % 3 + 1));
@@ -314,6 +404,9 @@ public sealed partial class MainPage : Page
     {
         if (_engine?.ActiveRound is not { } round || _catalog is null) return;
         ResultsSummary.Text = $"{LevelName(round.Level)} · {ModeName(round.Mode)} · {round.Score}/100";
+        ResultLevel.Text = F("LevelTitle", round.Level, LevelName(round.Level)) + $" · {ModeName(round.Mode)}";
+        ResultScore.Text = $"{round.Score}/100";
+        ResultHints.Text = F("ShareHints", round.HintsUsed);
         ResultsTerms.Children.Clear();
         foreach (var id in round.MatchedIds)
         {
@@ -328,6 +421,7 @@ public sealed partial class MainPage : Page
         FullBoardButton.Visibility = _engine.Progress.ClassicCompletedLevels.Contains(round.Level) ? Visibility.Visible : Visibility.Collapsed;
         NextLevelButton.Visibility = round.Level < QuestionCatalog.LevelCount ? Visibility.Visible : Visibility.Collapsed;
         ResultsProgressButton.Visibility = round.Level == QuestionCatalog.LevelCount ? Visibility.Visible : Visibility.Collapsed;
+        ArrangeResultActions(ResultsActions.ActualWidth);
         ShowPanel(ResultsPanel);
     }
 
@@ -456,6 +550,7 @@ public sealed partial class MainPage : Page
         ErrorTitle.Text = T("LoadError");
         RetryButton.Content = T("Retry");
         PlayIntro.Text = T("Intro");
+        PlayHeading.Text = T("ChooseLevel");
         MoreLevelsText.Text = T("MoreLevels");
         ContinueButton.Content = T("Continue");
         BoardBackButton.Content = T("BackPlay");
@@ -636,6 +731,34 @@ public sealed partial class MainPage : Page
         TilesColumn.Width = wide ? new GridLength(65, GridUnitType.Star) : new GridLength(0);
         Grid.SetRow(TileGrid, wide ? 0 : 1);
         Grid.SetColumn(TileGrid, wide ? 1 : 0);
+    }
+
+    private void ResultsLayout_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        var wide = e.NewSize.Width >= 772;
+        ResultsTermsColumn.Width = wide ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
+        Grid.SetRow(ResultsTermsCard, wide ? 0 : 1);
+        Grid.SetColumn(ResultsTermsCard, wide ? 1 : 0);
+    }
+
+    private void ResultsActions_SizeChanged(object sender, SizeChangedEventArgs e) => ArrangeResultActions(e.NewSize.Width);
+
+    private void ArrangeResultActions(double width)
+    {
+        var columns = width >= 800 ? 3 : width >= 500 ? 2 : 1;
+        var visible = ResultsActions.Children.OfType<FrameworkElement>()
+            .Where(item => item.Visibility == Visibility.Visible).ToList();
+        ResultsActions.ColumnDefinitions.Clear();
+        ResultsActions.RowDefinitions.Clear();
+        for (var column = 0; column < columns; column++)
+            ResultsActions.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        for (var row = 0; row < (visible.Count + columns - 1) / columns; row++)
+            ResultsActions.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        for (var index = 0; index < visible.Count; index++)
+        {
+            Grid.SetRow(visible[index], index / columns);
+            Grid.SetColumn(visible[index], index % columns);
+        }
     }
 
     private void TileGrid_KeyDown(object sender, KeyRoutedEventArgs e)

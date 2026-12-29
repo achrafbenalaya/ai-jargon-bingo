@@ -12,6 +12,7 @@
   <data name="LoadError" xml:space="preserve"><value>Impossible de charger les questions</value></data>
   <data name="Retry" xml:space="preserve"><value>Réessayer</value></data>
   <data name="Intro" xml:space="preserve"><value>Découvre le vocabulaire de l’IA, indice après indice.</value></data>
+  <data name="ChooseLevel" xml:space="preserve"><value>Choisis un niveau</value></data>
   <data name="NextFeatured" xml:space="preserve"><value>TON PROCHAIN NIVEAU</value></data>
   <data name="CurrentFeatured" xml:space="preserve"><value>TA PARTIE EN COURS</value></data>
   <data name="LevelTitle" xml:space="preserve"><value>Niveau {0} · {1}</value></data>
@@ -30,6 +31,8 @@
   <data name="FullBoard" xml:space="preserve"><value>Grille complète</value></data>
   <data name="BoardTitle" xml:space="preserve"><value>Niveau {0} · {1} · {2}</value></data>
   <data name="BoardStats" xml:space="preserve"><value>{0} sur 9 associés · Score {1}/100</value></data>
+  <data name="ClassicInstructions" xml:space="preserve"><value>Aligne trois cases, même en diagonale. Erreur −10 · Aide −5.</value></data>
+  <data name="FullBoardInstructions" xml:space="preserve"><value>Trouve les neuf réponses. Erreur −10 · Aide −5.</value></data>
   <data name="ClueNumber" xml:space="preserve"><value>INDICE {0} SUR 9</value></data>
   <data name="Hint" xml:space="preserve"><value>Afficher l’aide (−5 points)</value></data>
   <data name="Correct" xml:space="preserve"><value>✓ Bonne réponse !</value></data>

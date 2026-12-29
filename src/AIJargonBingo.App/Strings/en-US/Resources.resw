@@ -12,6 +12,7 @@
   <data name="LoadError" xml:space="preserve"><value>Questions could not be loaded</value></data>
   <data name="Retry" xml:space="preserve"><value>Try again</value></data>
   <data name="Intro" xml:space="preserve"><value>Learn AI vocabulary, one clue at a time.</value></data>
+  <data name="ChooseLevel" xml:space="preserve"><value>Choose a level</value></data>
   <data name="NextFeatured" xml:space="preserve"><value>YOUR NEXT LEVEL</value></data>
   <data name="CurrentFeatured" xml:space="preserve"><value>YOUR CURRENT ROUND</value></data>
   <data name="LevelTitle" xml:space="preserve"><value>Level {0} · {1}</value></data>
@@ -30,6 +31,8 @@
   <data name="FullBoard" xml:space="preserve"><value>Full board</value></data>
   <data name="BoardTitle" xml:space="preserve"><value>Level {0} · {1} · {2}</value></data>
   <data name="BoardStats" xml:space="preserve"><value>{0} of 9 matched · Score {1}/100</value></data>
+  <data name="ClassicInstructions" xml:space="preserve"><value>Match three in a row, column or diagonal. Wrong answer −10 · Hint −5.</value></data>
+  <data name="FullBoardInstructions" xml:space="preserve"><value>Match all nine tiles. Wrong answer −10 · Hint −5.</value></data>
   <data name="ClueNumber" xml:space="preserve"><value>CLUE {0} OF 9</value></data>
   <data name="Hint" xml:space="preserve"><value>Show hint (−5 points)</value></data>
   <data name="Correct" xml:space="preserve"><value>✓ Correct!</value></data>
