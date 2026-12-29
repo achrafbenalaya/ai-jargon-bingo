@@ -8,7 +8,7 @@ been supplied. Do not publish until the open decisions and checks below are reso
 
 - The x64 Release app build passed with zero warnings and errors using
   `dotnet build src\AIJargonBingo.App\AIJargonBingo.App.csproj --configuration Release -p:Platform=x64 -r win-x64 -p:SelfContained=true`.
-  The latest Release test run passed: 46 passed, none failed or skipped, using
+  The latest Release test run passed: 48 passed, none failed or skipped, using
   `dotnet test tests\AIJargonBingo.Tests\AIJargonBingo.Tests.csproj --configuration Release`.
   The locally registered Release build previously loaded questions and prior
   progress, saved a hint, and restored its 95/100 score and hint after restart.
@@ -93,15 +93,19 @@ been supplied. Do not publish until the open decisions and checks below are reso
   an approximately 2880-by-1541 physical-pixel app window. UI Automation drove
   Classic to completion on all five levels: level 1 in English and levels 2–5
   in French. It also completed level 1 Full Board in English and level 2 Full
-  Board in French. The automation selected answers using the bundled question
-  content; this was not a human content review or a clean-device test.
+  Board in French. On the revisit, it completed both Classic and Full Board on
+  all five levels in English, with nine matches in each Full Board round. The
+  automation selected answers using the bundled question content; this was not
+  a human content review or a clean-device test.
 - On the native level 1 Classic board, one hint and one wrong answer reduced
   the score from 100 to 85. Closing and reopening restored the hint, wrong-answer
   feedback and score; after retry, the wrong tile remained disabled for that
   clue. Completing the round showed 85/100. A native level 5 Classic replay
   reached 0/100 after ten wrong answers and finished; Progress still showed its
-  earlier 100/100 Classic best. Other duplicate-input and all eight Classic win
-  lines are covered by automated rule tests, not eight native playthroughs.
+  earlier 100/100 Classic best. Other duplicate-input behavior is covered by
+  automated rule tests. On the revisit, all eight Classic win lines were also
+  exercised through the native UI on level 1 using deliberately controlled
+  saved-round clue orders; these were not naturally randomized playthroughs.
 - On that same 150% configuration, native copy and PNG save were exercised in
   both languages and both modes. The copied text included the mode, score,
   hints and board, and each exported PNG was inspected and measured 1200×630.
@@ -126,11 +130,23 @@ been supplied. Do not publish until the open decisions and checks below are reso
   launch and other DPI settings remain unverified.
 - The Release test command
   `dotnet test tests\AIJargonBingo.Tests\AIJargonBingo.Tests.csproj --configuration Release`
-  passed 46 tests with none failed or skipped. The added save/reload integration
+  passed 48 tests with none failed or skipped. The save/reload integration
   test completes both modes sequentially on every level, checking unlocks,
-  scores and persisted progress. The Release build command
+  scores and persisted progress. Two additional tests use exclusively locked
+  files in a temporary directory to check unavailable reads, preserved saves
+  after a blocked write, and a successful retry. These are file-sharing failures,
+  not ACL-denial tests. Existing share-action tests inject exceptions and
+  unsuccessful returns into the action wrapper; they do not exercise denied
+  clipboard access or a failed browser launch through the native UI. The
+  Release build command
   `dotnet build src\AIJargonBingo.App\AIJargonBingo.App.csproj --configuration Release -p:Platform=x64 -r win-x64 -p:SelfContained=true`
   succeeded with zero warnings and errors.
+- During the issue #4 revisit, all three connected monitors reported 144 DPI
+  (150% scaling); no other DPI was available without changing shared settings.
+  Windows Sandbox was not present and VM enumeration was denied, so no isolated
+  Windows environment was available for the remaining OS-integration checks.
+  Complete those checks on an isolated Windows VM or test machine with
+  controllable permissions, networking, browser and display scaling.
 - Issue #3 validation on Windows 11 Pro x64 build 26300, at 150% display
   scaling, used a separate development package identity and the native UI.
   At an approximately 1575-by-1350 physical-pixel window, Play previously
