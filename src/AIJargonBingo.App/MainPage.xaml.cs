@@ -28,6 +28,7 @@ public sealed partial class MainPage : Page
     private bool _updatingSettings;
     private int _featuredLevel = 1;
     private readonly List<Button> _tileButtons = [];
+    private readonly FeedbackSoundPlayer _feedbackSounds = new();
 
     public MainPage()
     {
@@ -272,6 +273,7 @@ public sealed partial class MainPage : Page
     {
         if (_engine?.ActiveRound is not { } round || _catalog is null || _engine.CurrentClue is not { } clue) return;
         ShowPanel(BoardPanel);
+        BoardMascot.Show(GameplayFeedbackMapping.ForRound(round));
         BoardTitle.Text = F("BoardTitle", round.Level, LevelName(round.Level), ModeName(round.Mode));
         BoardStats.Text = F("BoardStats", round.MatchedIds.Count, round.Score);
         BoardProgress.Value = round.MatchedIds.Count;
@@ -364,7 +366,9 @@ public sealed partial class MainPage : Page
     private async void Tile_Click(object sender, RoutedEventArgs e)
     {
         if (_engine is null) return;
-        if (_engine.Select((string)((Button)sender).Tag) == SelectionOutcome.Ignored) return;
+        var outcome = _engine.Select((string)((Button)sender).Tag);
+        if (outcome == SelectionOutcome.Ignored) return;
+        _feedbackSounds.Play(GameplayFeedbackMapping.ForSelection(outcome), _engine.Progress.SoundEnabled);
         ShowBoard();
         FeedbackText.Focus(FocusState.Programmatic);
         Announce(FeedbackText);
@@ -389,6 +393,7 @@ public sealed partial class MainPage : Page
         {
             if (_engine.SeeResults())
             {
+                _feedbackSounds.Play(GameplayFeedbackMapping.ForRound(_engine.ActiveRound), _engine.Progress.SoundEnabled);
                 ShowResults();
                 await SaveAsync();
             }
@@ -404,6 +409,7 @@ public sealed partial class MainPage : Page
     private void ShowResults()
     {
         if (_engine?.ActiveRound is not { } round || _catalog is null) return;
+        ResultsMascot.Show(GameplayFeedbackMapping.ForRound(round));
         ResultsSummary.Text = $"{LevelName(round.Level)} · {ModeName(round.Mode)} · {round.Score}/100";
         ResultLevel.Text = F("LevelTitle", round.Level, LevelName(round.Level)) + $" · {ModeName(round.Mode)}";
         ResultScore.Text = $"{round.Score}/100";
@@ -602,6 +608,10 @@ public sealed partial class MainPage : Page
         ThemePicker.Items.Add(T("Light"));
         ThemePicker.Items.Add(T("Dark"));
         ThemePicker.SelectedIndex = _engine.Progress.Theme switch { "Light" => 1, "Dark" => 2, _ => 0 };
+        SoundToggle.Header = T("Sound");
+        SoundToggle.OnContent = T("SoundOn");
+        SoundToggle.OffContent = T("SoundOff");
+        SoundToggle.IsOn = _engine.Progress.SoundEnabled;
         _updatingSettings = false;
     }
 
@@ -701,6 +711,13 @@ public sealed partial class MainPage : Page
         if (_updatingSettings || _engine is null || ThemePicker.SelectedIndex < 0) return;
         _engine.Progress.Theme = ThemePicker.SelectedIndex switch { 1 => "Light", 2 => "Dark", _ => "System" };
         ApplyTheme();
+        await SaveAsync();
+    }
+
+    private async void SoundToggle_Toggled(object sender, RoutedEventArgs e)
+    {
+        if (_updatingSettings || _engine is null) return;
+        _engine.Progress.SoundEnabled = SoundToggle.IsOn;
         await SaveAsync();
     }
 
