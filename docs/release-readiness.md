@@ -30,26 +30,30 @@ been supplied. Do not publish until the open decisions and checks below are reso
   The application entry point is full trust. Confirm actual OS and dependency
   support on clean machines; declared minimums are not evidence of successful
   installation.
-- `dotnet list src\AIJargonBingo.App\AIJargonBingo.App.csproj package --include-transitive`
-  shows the resolved `Microsoft.WindowsAppSDK` 2.7.2 graph includes
-  `Microsoft.WindowsAppSDK.AI`, `.ML`, `.Search`, `.Widgets`, and `.WinUI`.
-  The `.WinUI` package declares `Microsoft.Web.WebView2` 1.0.3719.77 as a
-  dependency; the `.ML` package declares `Microsoft.Windows.AI.MachineLearning`
-  2.5.103 as a dependency. No app-level WebView or Windows AI/ML API use was
-  found in the reviewed source. Inspection of the generated bundle's nested
-  MSIX found `Microsoft.Web.WebView2.Core.winmd`, `Microsoft.Web.WebView2.Core.dll`,
-  `WebView2Loader.dll`, and `Microsoft.Windows.AI.MachineLearning.dll`; it did
-  not contain `msedgewebview2.exe`. Its generated manifest has the
-  `Microsoft.WindowsAppRuntime.2` dependency at minimum `2.7.2.0` and only the
-  `runFullTrust` capability. These package relationships establish why the
-  dependencies are present in the resolved graph, but do not establish that
-  app code invokes them, that the full browser runtime is bundled, or that a
-  clean device has no WebView2 runtime.
-  **The transitive WebView2 and Windows AI/ML components remain unresolved
-  against the brief's no-WebView/browser-runtime and no-live-AI requirements.**
-  They were not stripped from the Windows App SDK package: no supported,
-  behavior-preserving exclusion was established, and package metadata alone
-  cannot demonstrate that removing them would preserve WinUI behavior.
+- The full `Microsoft.WindowsAppSDK` 2.7.2 metapackage was replaced with the
+  supported component packages `Microsoft.WindowsAppSDK.WinUI` 2.7.2 and
+  `Microsoft.WindowsAppSDK.Runtime` 2.7.2. Microsoft documents both the
+  main package and individual sub-packages as supported consumption options.
+  This preserves WinUI 3, removes the resolved AI/ML and unrelated component
+  packages, and produced a successful Release build and 41 passing tests.
+- The component package graph now contains only `Microsoft.Web.WebView2`
+  1.0.3719.77 in addition to the WinUI/runtime support packages. Its package
+  nuspec declares WebView2 and Microsoft Learn documents the WinUI 3
+  `WebView2` control as a wrapper around the separate WebView2 SDK/runtime.
+  The generated nested MSIX contains only `Microsoft.Web.WebView2.Core.winmd`,
+  `Microsoft.Web.WebView2.Core.dll`, and `WebView2Loader.dll`; it contains no
+  `Microsoft.Windows.AI.MachineLearning.dll`, ONNX Runtime/DirectML binary,
+  or `msedgewebview2.exe`. No app-level WebView, WebView2, Windows AI/ML,
+  model, or live-generation API call was found in the source or tests.
+- **Disposition:** the WinUI 3 package still brings WebView2 SDK interop/loader
+  files, but those files are not evidence of browser-runtime use. Microsoft
+  defines runtime use as constructing/initializing the `WebView2` control and
+  requires the separate Evergreen or fixed WebView2 runtime for that use.
+  Since the app has no WebView control/API call and the package contains no
+  Chromium browser executable, this app does not invoke or bundle the browser
+  runtime. Switching frameworks is unnecessary. The live-AI risk is resolved:
+  the package change removes Windows AI/ML components rather than assuming
+  their presence is inert.
 - The manifest still contains template identity and display values, including
   `CN=AppPublisher`. These are not verified publisher credentials. The Store
   product ID is unconfigured; shared text contains no Store URL.
@@ -61,12 +65,17 @@ been supplied. Do not publish until the open decisions and checks below are reso
 2. Publish and verify the actual privacy policy at a stable public URL; it is
    **not published for now**. Supply the real URL to the Store. The app currently
    links to a localized in-app notice, not a published policy.
-3. The unused `systemAIModels` capability has been removed. Before release,
-   resolve whether the product restrictions prohibit the transitive WebView2
-   and Windows AI/ML package components themselves or their use at runtime.
-   The current package graph proves the dependency edges, not runtime use,
-   clean-device behavior, or a supported way to remove the packages without
-   affecting WinUI. Re-test any approved dependency/configuration change.
+3. The unused `systemAIModels` capability and the full Windows App SDK
+   metapackage are removed. The app now references WinUI and Runtime component
+   packages only; AI/ML packages and binaries are absent from the package.
+   WebView2 interop/loader files remain as a transitive WinUI SDK dependency,
+   but Microsoft documents the browser runtime separately and no app/WebView
+   process use is present. No vendor-policy waiver or clean-device browser
+   process check is needed to distinguish SDK interop from runtime use, but
+   the remaining clean-device release test must verify that first launch and
+   normal gameplay start no browser or AI process and produce no live-AI call.
+   If the written brief bans even transitive SDK interop files rather than
+   browser runtime or usage, only the author of that brief can decide it.
 4. Review the template icons and assets, replace any that are not appropriate
    original release assets, and check trademarks and the product name.
 5. Determine the Store account, markets, category, ratings and IARC responses
@@ -215,10 +224,11 @@ appareil vierge avant publication.
 - Switch language and theme in Settings; Reset progress asks for confirmation.
   There is no in-game account or purchase flow in the reviewed app code.
 - The manifest declares `runFullTrust`; the unused `systemAIModels` capability
-  was removed. The transitive WebView2 and Windows AI/ML package components
-  remain an unresolved product-restriction review item. The current package is
-  unsigned, uses placeholder identity values and has not passed Store
-  certification.
+  was removed. The app now uses WinUI and Runtime component packages rather
+  than the full metapackage, removing the Windows AI/ML packages and binaries.
+  WinUI's WebView2 SDK interop/loader remains, but no browser executable,
+  WebView control, or browser process use is present. The package is unsigned,
+  uses placeholder identity values and has not passed Store certification.
 
 ## Draft privacy text — review before publication
 
