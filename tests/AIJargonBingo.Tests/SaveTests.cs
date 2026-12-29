@@ -1,5 +1,6 @@
 using AIJargonBingo.Core;
 using AIJargonBingo_App.Services;
+using System.Xml.Linq;
 
 namespace AIJargonBingo.Tests;
 
@@ -119,6 +120,31 @@ public sealed class SaveTests : IDisposable
         var store = new LocalProgressStore(Path.Combine(_directory, "missing"));
         Assert.Equal(ProgressLoadStatus.Unavailable, (await store.LoadAsync(_catalog)).Status);
         await Assert.ThrowsAsync<DirectoryNotFoundException>(() => store.SaveAsync(new PlayerProgress()));
+    }
+
+    [Theory]
+    [InlineData("en-US", false, "Error code: 0x80070020.")]
+    [InlineData("en-US", true, "Error code: 0x80070005.")]
+    [InlineData("fr-FR", false, "Code d’erreur : 0x80070020.")]
+    [InlineData("fr-FR", true, "Code d’erreur : 0x80070005.")]
+    public void SaveFailureShowsLocalizedCodeWithoutExceptionDetails(
+        string language, bool unauthorized, string expectedDetail)
+    {
+        var resources = XDocument.Load(Path.Combine(AppContext.BaseDirectory, "Strings", language, "Resources.resw"));
+        string Resource(string name) => resources.Root!.Elements("data")
+            .Single(element => (string?)element.Attribute("name") == name)
+            .Element("value")!.Value;
+        const string privateMessage = "Access denied to C:\\private\\progress.json";
+        Exception exception = unauthorized
+            ? new UnauthorizedAccessException(privateMessage)
+            : new IOException(privateMessage, unchecked((int)0x80070020));
+
+        var warning = SaveWarning.Format(Resource("SaveWarning"), Resource("SaveErrorCode"), exception);
+
+        Assert.StartsWith(Resource("SaveWarning"), warning);
+        Assert.EndsWith(expectedDetail, warning);
+        Assert.DoesNotContain(privateMessage, warning);
+        Assert.DoesNotContain("C:\\private", warning);
     }
 
     [Fact]

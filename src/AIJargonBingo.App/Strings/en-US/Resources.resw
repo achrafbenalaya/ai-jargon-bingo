@@ -84,6 +84,7 @@
   <data name="ResetMessage" xml:space="preserve"><value>This clears scores, settings and the current round.</value></data>
   <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="SaveWarning" xml:space="preserve"><value>Progress could not be saved. You can continue playing, but changes may be lost.</value></data>
+  <data name="SaveErrorCode" xml:space="preserve"><value>Error code: {0}.</value></data>
   <data name="RecoveredRound" xml:space="preserve"><value>The saved round was invalid and has been cleared. Your scores and settings were kept.</value></data>
   <data name="CorruptTitle" xml:space="preserve"><value>Saved progress could not be read</value></data>
   <data name="CorruptMessage" xml:space="preserve"><value>The damaged save was preserved separately. Start fresh?</value></data>
