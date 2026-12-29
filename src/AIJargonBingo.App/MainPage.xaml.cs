@@ -6,6 +6,8 @@ using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media.Imaging;
+using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Animation;
 using Windows.ApplicationModel;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Graphics.Imaging;
@@ -29,6 +31,15 @@ public sealed partial class MainPage : Page
     private int _featuredLevel = 1;
     private readonly List<Button> _tileButtons = [];
     private readonly FeedbackSoundPlayer _feedbackSounds = new();
+    private readonly List<Button> _practiceButtons = [];
+    private PracticeExercise _practice = new();
+    private string? _practiceFeedback;
+    private bool _welcomeTutorial;
+    private bool _updatingWelcomeLanguage;
+    private bool _welcomeNavigating;
+    private bool _startingRound;
+    private bool _openingResultGlossary;
+    private bool _glossaryReturnToResults;
 
     public MainPage()
     {
@@ -43,6 +54,13 @@ public sealed partial class MainPage : Page
     private GameLanguage ContentLanguage => _engine?.Progress.Language == "fr-FR" ? GameLanguage.French : GameLanguage.English;
     private string LevelName(int level) => T($"Level{level}");
     private string ModeName(GameMode mode) => T(mode == GameMode.Classic ? "Classic" : "FullBoard");
+
+    private static string LevelGlyph(int level) => level switch
+    {
+        1 => "\uE945", 2 => "\uE90F", 3 => "\uE8C8", 4 => "\uE7BA", 5 => "\uE99A",
+        6 => "\uE71B", 7 => "\uE8A5", 8 => "\uE72E", 9 => "\uE73E", 10 => "\uE8F1",
+        _ => throw new ArgumentOutOfRangeException(nameof(level))
+    };
 
     private async void MainPage_Loaded(object sender, RoutedEventArgs e)
     {
@@ -60,6 +78,9 @@ public sealed partial class MainPage : Page
             _store = new LocalProgressStore(ApplicationData.Current.LocalFolder.Path);
             var result = await _store.LoadAsync(_catalog);
             _engine = new GameEngine(_catalog, result.Progress);
+            if (result.Status == ProgressLoadStatus.New)
+                _engine.Progress.Language = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "fr"
+                    ? "fr-FR" : "en-US";
             _saveEnabled = result.Status is not (ProgressLoadStatus.Unavailable or ProgressLoadStatus.UnsupportedVersion);
             ApplyLanguage();
             ApplyTheme();
@@ -83,7 +104,8 @@ public sealed partial class MainPage : Page
                 await SaveAsync();
             }
             else if (!_saveEnabled) SetWarning(T("MemoryOnly"));
-            ShowPlay();
+            if (_engine.Progress.WelcomeDismissed) ShowPlay();
+            else ShowWelcome(false);
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or InvalidDataException)
         {
@@ -118,6 +140,7 @@ public sealed partial class MainPage : Page
     {
         LoadingPanel.Visibility = Visibility.Collapsed;
         ErrorPanel.Visibility = Visibility.Collapsed;
+        WelcomePanel.Visibility = Visibility.Collapsed;
         PlayPanel.Visibility = Visibility.Collapsed;
         BoardPanel.Visibility = Visibility.Collapsed;
         ResultsPanel.Visibility = Visibility.Collapsed;
@@ -125,8 +148,169 @@ public sealed partial class MainPage : Page
         GlossaryPanel.Visibility = Visibility.Collapsed;
         ProgressPanel.Visibility = Visibility.Collapsed;
         SettingsPanel.Visibility = Visibility.Collapsed;
+        Navigation.IsPaneVisible = panel != WelcomePanel;
         panel.Visibility = Visibility.Visible;
     }
+
+    private void ShowWelcome(bool tutorial)
+    {
+        _welcomeTutorial = tutorial;
+        _practice = new PracticeExercise();
+        _practiceFeedback = null;
+        WelcomeStart.Visibility = tutorial ? Visibility.Collapsed : Visibility.Visible;
+        WelcomeChoose.Visibility = tutorial ? Visibility.Collapsed : Visibility.Visible;
+        WelcomeBack.Visibility = tutorial ? Visibility.Visible : Visibility.Collapsed;
+        ShowPanel(WelcomePanel);
+        RenderPractice();
+        WelcomeMascot.Wave();
+    }
+
+    private void RenderPractice(bool animateWin = false)
+    {
+        if (_catalog is null) return;
+        PracticeGrid.Children.Clear();
+        _practiceButtons.Clear();
+        for (var index = 0; index < PracticeExercise.TileIds.Count; index++)
+        {
+            var id = PracticeExercise.TileIds[index];
+            var matched = id is "q01" or "q02" || (id == "q05" && _practice.Completed);
+            var term = _catalog.GetById(id).GetText(ContentLanguage).Term;
+            var label = new TextBlock
+            {
+                Text = matched ? $"✓ {term}" : term,
+                FontSize = 17,
+                TextWrapping = TextWrapping.Wrap,
+                TextAlignment = TextAlignment.Center,
+                FontWeight = Microsoft.UI.Text.FontWeights.SemiBold
+            };
+            if (matched) label.Style = (Style)Application.Current.Resources["MatchedTileText"];
+            var border = new Border
+            {
+                Child = label,
+                Padding = new Thickness(8),
+                CornerRadius = new CornerRadius(10),
+                HorizontalAlignment = HorizontalAlignment.Stretch
+            };
+            if (matched) border.Style = (Style)Application.Current.Resources["MatchedTileContent"];
+            var button = new Button
+            {
+                Tag = id,
+                Content = border,
+                MinHeight = 72,
+                MinWidth = 44,
+                Padding = new Thickness(0),
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+                HorizontalContentAlignment = HorizontalAlignment.Stretch,
+                IsEnabled = !matched && !_practice.Completed
+            };
+            AutomationProperties.SetName(button, F("TileName", term, T(matched ? "Matched" : "Available"), index / 3 + 1, index % 3 + 1));
+            Grid.SetRow(button, index / 3);
+            Grid.SetColumn(button, index % 3);
+            button.Click += PracticeTile_Click;
+            PracticeGrid.Children.Add(button);
+            _practiceButtons.Add(button);
+        }
+        if (_practice.Completed)
+        {
+            var line = new Border
+            {
+                Background = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["HeroAccentBrush"],
+                Height = 3,
+                Margin = new Thickness(16, 5, 16, 0),
+                VerticalAlignment = VerticalAlignment.Top,
+                IsHitTestVisible = false
+            };
+            Grid.SetColumnSpan(line, 3);
+            PracticeGrid.Children.Add(line);
+            if (animateWin && new Windows.UI.ViewManagement.UISettings().AnimationsEnabled)
+            {
+                var scale = new ScaleTransform();
+                line.RenderTransform = scale;
+                var animation = new DoubleAnimation
+                {
+                    From = 0,
+                    To = 1,
+                    Duration = new Duration(TimeSpan.FromMilliseconds(220))
+                };
+                Storyboard.SetTarget(animation, scale);
+                Storyboard.SetTargetProperty(animation, "ScaleX");
+                var storyboard = new Storyboard();
+                storyboard.Children.Add(animation);
+                storyboard.Begin();
+            }
+        }
+        WelcomeMascot.Show(_practice.Completed ? GameplayFeedback.Complete :
+            _practiceFeedback == "PracticeRetry" ? GameplayFeedback.Incorrect : GameplayFeedback.Attentive);
+        PracticeFeedback.Text = _practiceFeedback is null ? "" : T(_practiceFeedback);
+    }
+
+    private void PracticeTile_Click(object sender, RoutedEventArgs e)
+    {
+        var outcome = _practice.Select((string)((Button)sender).Tag);
+        if (outcome == SelectionOutcome.Ignored) return;
+        _practiceFeedback = outcome == SelectionOutcome.Correct ? "PracticeSuccess" : "PracticeRetry";
+        RenderPractice(animateWin: outcome == SelectionOutcome.Correct);
+        Announce(PracticeFeedback);
+    }
+
+    private async void WelcomeStart_Click(object sender, RoutedEventArgs e)
+    {
+        if (_welcomeNavigating || _welcomeTutorial) return;
+        _welcomeNavigating = true;
+        WelcomeStart.IsEnabled = WelcomeChoose.IsEnabled = false;
+        try { await StartRoundAsync(1, GameMode.Classic, dismissWelcome: true); }
+        finally
+        {
+            _welcomeNavigating = false;
+            WelcomeStart.IsEnabled = WelcomeChoose.IsEnabled = true;
+        }
+    }
+
+    private async void WelcomeChoose_Click(object sender, RoutedEventArgs e)
+    {
+        if (_welcomeNavigating || _welcomeTutorial || _engine is null) return;
+        _welcomeNavigating = true;
+        WelcomeStart.IsEnabled = WelcomeChoose.IsEnabled = false;
+        try
+        {
+            _engine.Progress.WelcomeDismissed = true;
+            ShowPlay();
+            await SaveAsync();
+        }
+        finally
+        {
+            _welcomeNavigating = false;
+            WelcomeStart.IsEnabled = WelcomeChoose.IsEnabled = true;
+        }
+    }
+
+    private void WelcomeBack_Click(object sender, RoutedEventArgs e)
+    {
+        ShowSettings();
+        HowToPlayButton.Focus(FocusState.Programmatic);
+    }
+
+    private void HowToPlay_Click(object sender, RoutedEventArgs e) => ShowWelcome(true);
+
+    private async void WelcomeLanguage_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_updatingWelcomeLanguage || _engine is null || WelcomeLanguage.SelectedIndex < 0) return;
+        _engine.Progress.Language = WelcomeLanguage.SelectedIndex == 1 ? "fr-FR" : "en-US";
+        ApplyLanguage();
+        RenderPractice();
+        await SaveAsync();
+    }
+
+    private void WelcomeLayout_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        var wide = e.NewSize.Width >= 820;
+        WelcomeTextColumn.Width = wide ? new GridLength(45, GridUnitType.Star) : new GridLength(1, GridUnitType.Star);
+        WelcomePracticeColumn.Width = wide ? new GridLength(55, GridUnitType.Star) : new GridLength(0);
+        Grid.SetRow(WelcomePracticeCard, wide ? 0 : 1);
+        Grid.SetColumn(WelcomePracticeCard, wide ? 1 : 0);
+    }
+
+    private void PracticeGrid_KeyDown(object sender, KeyRoutedEventArgs e) => MoveTileFocus(_practiceButtons, e);
 
     private void ShowPlay()
     {
@@ -141,47 +325,61 @@ public sealed partial class MainPage : Page
         FeaturedTitle.Text = F("LevelTitle", _featuredLevel, LevelName(_featuredLevel));
         FeaturedDescription.Text = T($"Description{_featuredLevel}");
         FeaturedStatus.Text = BestScoreText(_featuredLevel);
-        FeaturedButton.Content = F("StartLevel", _featuredLevel);
+        FeaturedButton.Content = progress.ActiveRound is { Phase: not RoundPhase.Complete } current
+            ? F("ResumeRound", current.Level, ModeName(current.Mode), current.MatchedIds.Count)
+            : F("StartLevel", _featuredLevel);
         FeaturedButton.IsEnabled = _featuredLevel <= progress.HighestUnlockedLevel;
-        ContinueButton.Visibility = progress.ActiveRound is { Phase: not RoundPhase.Complete }
-            ? Visibility.Visible : Visibility.Collapsed;
+        PlayProgress.Text = F("PlayProgress", progress.ClassicCompletedLevels.Count,
+            QuestionCatalog.LevelCount, progress.DistinctTermsSeen);
         LevelCards.Children.Clear();
 
         foreach (var level in Enumerable.Range(1, QuestionCatalog.LevelCount).Where(level => level != _featuredLevel))
         {
             var unlocked = level <= progress.HighestUnlockedLevel;
             var content = new StackPanel { Spacing = 10 };
-            content.Children.Add(new FontIcon
+            var icon = new FontIcon
             {
-                Glyph = ((char)(level switch
-                {
-                    1 => Symbol.Library,
-                    2 => Symbol.Contact,
-                    3 => Symbol.Message,
-                    4 => Symbol.Important,
-                    _ => Symbol.World
-                })).ToString(),
+                Glyph = LevelGlyph(level),
                 FontFamily = new Microsoft.UI.Xaml.Media.FontFamily("Segoe MDL2 Assets"),
                 HorizontalAlignment = HorizontalAlignment.Left,
                 FontSize = 32
-            });
-            content.Children.Add(new TextBlock
+            };
+            var title = new TextBlock
             {
                 Text = F("LevelTitle", level, LevelName(level)),
                 FontSize = 19,
                 FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
                 TextWrapping = TextWrapping.Wrap
-            });
-            content.Children.Add(new TextBlock
+            };
+            var status = new TextBlock
             {
-                Text = unlocked ? BestScoreText(level) : $"🔒 {T("Locked")}",
+                Text = unlocked ? BestScoreText(level) : F("UnlockRequires", level - 1),
                 TextWrapping = TextWrapping.Wrap
-            });
+            };
+            content.Children.Add(icon);
+            content.Children.Add(title);
+            content.Children.Add(status);
+            if (!unlocked)
+            {
+                var resources = Application.Current.Resources;
+                icon.Style = (Style)resources["LockedLevelCardIcon"];
+                title.Style = status.Style = (Style)resources["LockedLevelCardText"];
+                var lockedCard = new Border
+                {
+                    Child = content,
+                    MinHeight = 160,
+                    Padding = new Thickness(20),
+                    CornerRadius = new CornerRadius(12),
+                    Style = (Style)resources["LockedLevelCardBorder"]
+                };
+                AutomationProperties.SetName(lockedCard, $"{F("LevelTitle", level, LevelName(level))}, {F("UnlockRequires", level - 1)}");
+                LevelCards.Children.Add(lockedCard);
+                continue;
+            }
             var button = new Button
             {
                 Content = content,
                 Tag = level,
-                IsEnabled = unlocked,
                 MinHeight = 160,
                 Padding = new Thickness(20),
                 HorizontalAlignment = HorizontalAlignment.Stretch,
@@ -189,7 +387,7 @@ public sealed partial class MainPage : Page
                 VerticalContentAlignment = VerticalAlignment.Top,
                 CornerRadius = new CornerRadius(12)
             };
-            AutomationProperties.SetName(button, $"{F("LevelTitle", level, LevelName(level))}, {(unlocked ? BestScoreText(level) : T("Locked"))}");
+            AutomationProperties.SetName(button, $"{F("LevelTitle", level, LevelName(level))}, {BestScoreText(level)}");
             button.Click += Level_Click;
             LevelCards.Children.Add(button);
         }
@@ -209,7 +407,7 @@ public sealed partial class MainPage : Page
 
     private void ArrangeLevelCards(double width)
     {
-        var columns = width >= 820 ? 4 : width >= 420 ? 2 : 1;
+        var columns = width >= 820 ? 3 : width >= 420 ? 2 : 1;
         LevelCards.ColumnDefinitions.Clear();
         LevelCards.RowDefinitions.Clear();
         for (var column = 0; column < columns; column++)
@@ -230,32 +428,41 @@ public sealed partial class MainPage : Page
         return score is null ? T("NotCompleted") : F("BestClassic", score);
     }
 
-    private async Task StartRoundAsync(int level, GameMode mode)
+    private async Task StartRoundAsync(int level, GameMode mode, bool dismissWelcome = false)
     {
-        if (_engine is null) return;
-        if (_engine.ActiveRound is { Phase: not RoundPhase.Complete })
+        if (_engine is null || _startingRound) return;
+        _startingRound = true;
+        try
         {
-            var dialog = new ContentDialog
+            if (_engine.ActiveRound is { Phase: not RoundPhase.Complete })
             {
-                XamlRoot = XamlRoot,
-                Title = T("ReplaceTitle"),
-                Content = T("ReplaceMessage"),
-                PrimaryButtonText = T("Replace"),
-                CloseButtonText = T("KeepPlaying"),
-                DefaultButton = ContentDialogButton.Close
-            };
-            if (await dialog.ShowAsync() != ContentDialogResult.Primary) return;
-            _engine.AbandonActiveRound();
-        }
+                var dialog = new ContentDialog
+                {
+                    XamlRoot = XamlRoot,
+                    Title = T("ReplaceTitle"),
+                    Content = T("ReplaceMessage"),
+                    PrimaryButtonText = T("Replace"),
+                    CloseButtonText = T("KeepPlaying"),
+                    DefaultButton = ContentDialogButton.Close
+                };
+                if (await dialog.ShowAsync() != ContentDialogResult.Primary) return;
+                _engine.AbandonActiveRound();
+            }
 
-        _engine.Start(level, mode);
-        ShowBoard(focusClue: true);
-        await SaveAsync();
+            _engine.Start(level, mode);
+            if (dismissWelcome) _engine.Progress.WelcomeDismissed = true;
+            ShowBoard(focusClue: true);
+            await SaveAsync();
+        }
+        finally { _startingRound = false; }
     }
 
-    private async void Featured_Click(object sender, RoutedEventArgs e) => await StartRoundAsync(_featuredLevel, GameMode.Classic);
+    private async void Featured_Click(object sender, RoutedEventArgs e)
+    {
+        if (_engine?.ActiveRound is { Phase: not RoundPhase.Complete }) ShowBoard(focusClue: true);
+        else await StartRoundAsync(_featuredLevel, GameMode.Classic);
+    }
     private async void Level_Click(object sender, RoutedEventArgs e) => await StartRoundAsync((int)((Button)sender).Tag, GameMode.Classic);
-    private void Continue_Click(object sender, RoutedEventArgs e) => ShowBoard(focusClue: true);
     private void BackToPlay_Click(object sender, RoutedEventArgs e) => ShowPlay();
     private void Navigation_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
     {
@@ -263,7 +470,10 @@ public sealed partial class MainPage : Page
         switch ((string)item.Tag)
         {
             case "Play": ShowPlay(); break;
-            case "Glossary": ShowGlossary(); break;
+            case "Glossary":
+                if (!_openingResultGlossary) _glossaryReturnToResults = false;
+                ShowGlossary();
+                break;
             case "Progress": ShowProgress(); break;
             case "Settings": ShowSettings(); break;
         }
@@ -275,8 +485,9 @@ public sealed partial class MainPage : Page
         ShowPanel(BoardPanel);
         BoardMascot.Show(GameplayFeedbackMapping.ForRound(round));
         BoardTitle.Text = F("BoardTitle", round.Level, LevelName(round.Level), ModeName(round.Mode));
-        BoardStats.Text = F("BoardStats", round.MatchedIds.Count, round.Score);
+        BoardStats.Text = F(round.Mode == GameMode.Classic ? "ClassicBoardStats" : "FullBoardStats", round.MatchedIds.Count, round.Score);
         BoardProgress.Value = round.MatchedIds.Count;
+        BoardProgress.Visibility = round.Mode == GameMode.FullBoard ? Visibility.Visible : Visibility.Collapsed;
         BoardInstructions.Text = T(round.Mode == GameMode.FullBoard ? "FullBoardInstructions" : "ClassicInstructions");
         ClueNumber.Text = F("ClueNumber", round.CurrentClueIndex + 1);
         ClueText.Text = clue.GetText(ContentLanguage).Clue;
@@ -284,11 +495,36 @@ public sealed partial class MainPage : Page
         HintText.Visibility = round.HintUsed ? Visibility.Visible : Visibility.Collapsed;
         HintButton.IsEnabled = round.Phase == RoundPhase.Asking && !round.HintUsed;
         FeedbackPanel.Visibility = round.Phase == RoundPhase.Explained ? Visibility.Visible : Visibility.Collapsed;
+        LearningPanel.Visibility = Visibility.Collapsed;
+        LearnMoreButton.Visibility = Visibility.Collapsed;
 
         if (round.Phase == RoundPhase.Explained && _engine.FeedbackQuestion is { } feedback)
         {
-            FeedbackText.Text = $"{T(round.PendingIsCorrect == true ? "Correct" : "Incorrect")} {feedback.GetText(ContentLanguage).Explanation}";
+            var text = feedback.GetText(ContentLanguage);
+            FeedbackText.Text = $"{T(round.PendingIsCorrect == true ? "Correct" : "Incorrect")} {text.Term}. {text.Explanation}";
+            if (round.PendingIsCorrect == true && text.Learning is { } details)
+            {
+                var additional = string.Equals(text.Explanation.Trim(), details.Example.Trim(), StringComparison.Ordinal)
+                    ? details.Meaning
+                    : details.Example;
+                if (!string.IsNullOrWhiteSpace(additional) &&
+                    !string.Equals(text.Explanation.Trim(), additional.Trim(), StringComparison.Ordinal))
+                    FeedbackText.Text += $"\n{additional}";
+            }
             NextButton.Content = T(round.PendingIsCorrect == false ? "Retry" : _engine.IsWin() ? "Results" : "NextClue");
+            if (text.Learning is { } learning)
+            {
+                LearnMoreButton.Visibility = Visibility.Visible;
+                LearnMoreButton.Content = T("LearnMore");
+                LearningMeaningTitle.Text = T("LearningMeaning");
+                LearningExampleTitle.Text = T("LearningExample");
+                LearningWatchOutTitle.Text = T("LearningWatchOut");
+                LearningSourceTitle.Text = T("LearningSource");
+                LearningMeaning.Text = learning.Meaning;
+                LearningExample.Text = learning.Example;
+                LearningWatchOut.Text = learning.WatchOut;
+                LearningSource.Text = F("LearningSourceDetails", learning.SourceName, learning.SourceUrl, learning.ReviewedOn);
+            }
         }
 
         TileGrid.Children.Clear();
@@ -318,12 +554,7 @@ public sealed partial class MainPage : Page
             };
             tileContent.Children.Add(new FontIcon
             {
-                Glyph = ((char)((index % 3) switch
-                {
-                    0 => Symbol.Library,
-                    1 => Symbol.Message,
-                    _ => Symbol.OutlineStar
-                })).ToString(),
+                Glyph = TermIcons.Glyph(id),
                 FontFamily = new Microsoft.UI.Xaml.Media.FontFamily("Segoe MDL2 Assets"),
                 FontSize = 26
             });
@@ -361,6 +592,14 @@ public sealed partial class MainPage : Page
 
         if (focusClue)
             (round.Phase == RoundPhase.Explained ? FeedbackText : ClueText).Focus(FocusState.Programmatic);
+    }
+
+    private void LearnMore_Click(object sender, RoutedEventArgs e)
+    {
+        var opening = LearningPanel.Visibility != Visibility.Visible;
+        LearningPanel.Visibility = opening ? Visibility.Visible : Visibility.Collapsed;
+        LearnMoreButton.Content = T(opening ? "LearnLess" : "LearnMore");
+        if (opening) LearningMeaningTitle.Focus(FocusState.Programmatic);
     }
 
     private async void Tile_Click(object sender, RoutedEventArgs e)
@@ -414,15 +653,60 @@ public sealed partial class MainPage : Page
         ResultLevel.Text = F("LevelTitle", round.Level, LevelName(round.Level)) + $" · {ModeName(round.Mode)}";
         ResultScore.Text = $"{round.Score}/100";
         ResultHints.Text = F("ShareHints", round.HintsUsed);
+        ResultMistakes.Text = F("ResultMistakes", round.TotalErrors);
+        var best = _engine.Progress.GetBestScore(round.Level, round.Mode);
+        ResultBest.Text = F("ResultBest", best ?? round.Score);
+        if (round.HasPreviousBestSnapshot && round.PreviousBest is null)
+            ResultBest.Text += $" · {T("FirstCompletion")}";
+        else if (round.HasPreviousBestSnapshot && round.PreviousBest is { } previous && round.Score > previous)
+            ResultBest.Text += $" · {T("NewBest")}";
+        ResultMiniBoard.Children.Clear();
+        var winning = _engine.WinningPositions().ToHashSet();
+        for (var index = 0; index < round.TileIds.Count; index++)
+        {
+            var id = round.TileIds[index];
+            var matched = round.MatchedIds.Contains(id);
+            var term = _catalog.GetById(id).GetText(ContentLanguage).Term;
+            var tile = new Border
+            {
+                Padding = new Thickness(6),
+                CornerRadius = new CornerRadius(6),
+                Background = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources[matched ? "MatchedBackgroundBrush" : "GameSurfaceBrush"],
+                BorderBrush = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources[winning.Contains(index) ? "HeroAccentBrush" : "GameBorderBrush"],
+                BorderThickness = new Thickness(winning.Contains(index) ? 2 : 1),
+                Child = new TextBlock
+                {
+                    Text = $"{(matched ? "✓ " : "")}{term}",
+                    Foreground = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources[matched ? "MatchedForegroundBrush" : "TextFillColorPrimaryBrush"],
+                    FontSize = 13,
+                    TextWrapping = TextWrapping.Wrap,
+                    TextAlignment = TextAlignment.Center
+                }
+            };
+            AutomationProperties.SetName(tile, $"{term}, {T(winning.Contains(index) ? "WinningTile" : matched ? "Matched" : "Available")}");
+            Grid.SetRow(tile, index / 3);
+            Grid.SetColumn(tile, index % 3);
+            ResultMiniBoard.Children.Add(tile);
+        }
         ResultsTerms.Children.Clear();
         foreach (var id in round.MatchedIds)
         {
             var text = _catalog.GetById(id).GetText(ContentLanguage);
-            ResultsTerms.Children.Add(new TextBlock
+            var entry = new Button
             {
-                Text = $"✓ {text.Term} — {text.Explanation}",
-                TextWrapping = TextWrapping.Wrap
-            });
+                Content = new TextBlock
+                {
+                    Text = $"✓ {text.Term} — {text.Explanation}" +
+                        (round.RetriedClueIds.Contains(id) ? $" · {T("NeededRetry")}" : ""),
+                    TextWrapping = TextWrapping.Wrap
+                },
+                Tag = id,
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+                HorizontalContentAlignment = HorizontalAlignment.Stretch,
+                MinHeight = 44
+            };
+            entry.Click += ResultTerm_Click;
+            ResultsTerms.Children.Add(entry);
         }
 
         FullBoardButton.Visibility = _engine.Progress.ClassicCompletedLevels.Contains(round.Level) ? Visibility.Visible : Visibility.Collapsed;
@@ -439,7 +723,37 @@ public sealed partial class MainPage : Page
 
     private async void FullBoard_Click(object sender, RoutedEventArgs e)
     {
-        if (_engine?.ActiveRound is { } round) await StartRoundAsync(round.Level, GameMode.FullBoard);
+        if (_engine?.ActiveRound is not { } round) return;
+        var dialog = new ContentDialog
+        {
+            XamlRoot = XamlRoot,
+            Title = T("FullBoard"),
+            Content = T("FullBoardDescription"),
+            PrimaryButtonText = T("FullBoard"),
+            CloseButtonText = T("Cancel"),
+            DefaultButton = ContentDialogButton.Close
+        };
+        if (await dialog.ShowAsync() == ContentDialogResult.Primary)
+            await StartRoundAsync(round.Level, GameMode.FullBoard);
+    }
+
+    private void ResultTerm_Click(object sender, RoutedEventArgs e)
+    {
+        if (_catalog is null) return;
+        var id = (string)((Button)sender).Tag;
+        _glossaryReturnToResults = true;
+        _openingResultGlossary = true;
+        Navigation.SelectedItem = GlossaryNav;
+        _openingResultGlossary = false;
+        GlossarySearch.Text = _catalog.GetById(id).GetText(ContentLanguage).Term;
+        ShowGlossary();
+    }
+
+    private void GlossaryBack_Click(object sender, RoutedEventArgs e)
+    {
+        _glossaryReturnToResults = false;
+        Navigation.SelectedItem = PlayNav;
+        ShowResults();
     }
 
     private async void NextLevel_Click(object sender, RoutedEventArgs e)
@@ -559,7 +873,6 @@ public sealed partial class MainPage : Page
         PlayIntro.Text = T("Intro");
         PlayHeading.Text = T("ChooseLevel");
         MoreLevelsText.Text = T("MoreLevels");
-        ContinueButton.Content = T("Continue");
         BoardBackButton.Content = T("BackPlay");
         HintButton.Content = T("Hint");
         ResultsTitle.Text = T("LevelComplete");
@@ -580,6 +893,7 @@ public sealed partial class MainPage : Page
         LinkedInButton.Content = T("OpenLinkedIn");
         XButton.Content = T("OpenX");
         GlossaryTitle.Text = T("Glossary");
+        GlossaryBackButton.Content = T("BackToResults");
         GlossarySearch.Header = T("Search");
         AutomationProperties.SetName(GlossarySearch, T("Search"));
         GlossaryEmpty.Text = T("NoResults");
@@ -588,6 +902,23 @@ public sealed partial class MainPage : Page
         AboutText.Text = T("About");
         PrivacyLink.Content = T("PrivacyLink");
         ResetButton.Content = T("Reset");
+        HowToPlayButton.Content = T("HowToPlay");
+        WelcomeHeading.Text = T("WelcomeHeading");
+        WelcomeIntroduction.Text = T("WelcomeIntroduction");
+        WelcomeGoal.Text = T("WelcomeGoal");
+        WelcomeStart.Content = F("StartLevel", 1);
+        WelcomeChoose.Content = T("WelcomeChoose");
+        WelcomeBack.Content = T("BackSettings");
+        PracticeLabel.Text = T("PracticeLabel");
+        PracticeClue.Text = T("PracticeClue");
+        _updatingWelcomeLanguage = true;
+        WelcomeLanguage.Header = T("Language");
+        AutomationProperties.SetName(WelcomeLanguage, T("Language"));
+        WelcomeLanguage.Items.Clear();
+        WelcomeLanguage.Items.Add("English");
+        WelcomeLanguage.Items.Add("Français");
+        WelcomeLanguage.SelectedIndex = _engine?.Progress.Language == "fr-FR" ? 1 : 0;
+        _updatingWelcomeLanguage = false;
         UpdateSettingsControls();
     }
 
@@ -629,6 +960,7 @@ public sealed partial class MainPage : Page
 
     private void ShowGlossary()
     {
+        GlossaryBackButton.Visibility = _glossaryReturnToResults ? Visibility.Visible : Visibility.Collapsed;
         ShowPanel(GlossaryPanel);
         UpdateGlossary();
     }
@@ -646,7 +978,8 @@ public sealed partial class MainPage : Page
             if (search.Length > 0 &&
                 !text.Term.Contains(search, StringComparison.CurrentCultureIgnoreCase) &&
                 !text.Clue.Contains(search, StringComparison.CurrentCultureIgnoreCase) &&
-                !text.Explanation.Contains(search, StringComparison.CurrentCultureIgnoreCase)) continue;
+                !text.Explanation.Contains(search, StringComparison.CurrentCultureIgnoreCase) &&
+                !(text.Learning?.Example.Contains(search, StringComparison.CurrentCultureIgnoreCase) ?? false)) continue;
             GlossaryItems.Children.Add(new TextBlock
             {
                 Text = $"{text.Term} — {text.Explanation}",
@@ -659,19 +992,54 @@ public sealed partial class MainPage : Page
     private void ShowProgress()
     {
         if (_engine is null) return;
-        SeenCount.Text = F("SeenCount", _engine.Progress.DistinctTermsSeen);
+        SeenCount.Text = F("SeenCount", _engine.Progress.DistinctTermsSeen, QuestionCatalog.LevelCount * QuestionCatalog.QuestionsPerLevel);
         ProgressItems.Children.Clear();
         foreach (var level in Enumerable.Range(1, QuestionCatalog.LevelCount))
         {
             var classic = _engine.Progress.GetBestScore(level, GameMode.Classic);
             var full = _engine.Progress.GetBestScore(level, GameMode.FullBoard);
-            ProgressItems.Children.Add(new TextBlock
+            var content = new StackPanel { Spacing = 8 };
+            content.Children.Add(new TextBlock
             {
-                Text = $"{F("LevelTitle", level, LevelName(level))}\n{F("Scores", classic is null ? T("NoScore") : $"{classic}/100", full is null ? T("NoScore") : $"{full}/100")}",
+                Text = F("LevelTitle", level, LevelName(level)),
+                FontSize = 18,
+                FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
                 TextWrapping = TextWrapping.Wrap
             });
+            content.Children.Add(new TextBlock
+            {
+                Text = F("Scores", classic is null ? T("NoScore") : $"{classic}/100", full is null ? T("NoScore") : $"{full}/100"),
+                TextWrapping = TextWrapping.Wrap
+            });
+            ProgressItems.Children.Add(new Border
+            {
+                Child = content,
+                Padding = new Thickness(20),
+                CornerRadius = new CornerRadius(12),
+                Style = (Style)Application.Current.Resources["ProgressCardBorder"]
+            });
         }
+        ArrangeProgressItems(ProgressItems.ActualWidth);
         ShowPanel(ProgressPanel);
+    }
+
+    private void ProgressItems_SizeChanged(object sender, SizeChangedEventArgs e) => ArrangeProgressItems(e.NewSize.Width);
+
+    private void ArrangeProgressItems(double width)
+    {
+        var columns = width >= 820 ? 3 : width >= 420 ? 2 : 1;
+        ProgressItems.ColumnDefinitions.Clear();
+        ProgressItems.RowDefinitions.Clear();
+        for (var column = 0; column < columns; column++)
+            ProgressItems.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        for (var row = 0; row < (ProgressItems.Children.Count + columns - 1) / columns; row++)
+            ProgressItems.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        for (var index = 0; index < ProgressItems.Children.Count; index++)
+        {
+            if (ProgressItems.Children[index] is not FrameworkElement card) continue;
+            Grid.SetRow(card, index / columns);
+            Grid.SetColumn(card, index % columns);
+        }
     }
 
     private void ResultsProgress_Click(object sender, RoutedEventArgs e)
@@ -738,7 +1106,7 @@ public sealed partial class MainPage : Page
         ApplyLanguage();
         ApplyTheme();
         Navigation.SelectedItem = PlayNav;
-        ShowPlay();
+        ShowWelcome(false);
         await SaveAsync();
     }
 
@@ -779,10 +1147,12 @@ public sealed partial class MainPage : Page
         }
     }
 
-    private void TileGrid_KeyDown(object sender, KeyRoutedEventArgs e)
+    private void TileGrid_KeyDown(object sender, KeyRoutedEventArgs e) => MoveTileFocus(_tileButtons, e);
+
+    private void MoveTileFocus(List<Button> buttons, KeyRoutedEventArgs e)
     {
         if (FocusManager.GetFocusedElement(XamlRoot) is not Button focused) return;
-        var index = _tileButtons.IndexOf(focused);
+        var index = buttons.IndexOf(focused);
         if (index < 0) return;
         var step = e.Key switch
         {
@@ -796,9 +1166,9 @@ public sealed partial class MainPage : Page
         for (var next = index + step; next is >= 0 and < 9; next += step)
         {
             if (Math.Abs(step) == 1 && next / 3 != index / 3) break;
-            if (_tileButtons[next].IsEnabled)
+            if (buttons[next].IsEnabled)
             {
-                _tileButtons[next].Focus(FocusState.Keyboard);
+                buttons[next].Focus(FocusState.Keyboard);
                 e.Handled = true;
                 break;
             }

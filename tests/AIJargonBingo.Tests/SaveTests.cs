@@ -12,6 +12,64 @@ public sealed class SaveTests : IDisposable
     public SaveTests() => Directory.CreateDirectory(_directory);
 
     [Fact]
+    public async Task WelcomeFlagPersistsAndMissingLegacyFlagMeansReturningPlayer()
+    {
+        var store = new LocalProgressStore(_directory);
+        Assert.False((await store.LoadAsync(_catalog)).Progress.WelcomeDismissed);
+        var engine = new GameEngine(_catalog);
+        engine.Progress.BestClassic[1] = 0;
+        engine.Start(1, GameMode.Classic, 1);
+        engine.Select("q01");
+        await store.SaveAsync(engine.Progress);
+        Assert.False((await store.LoadAsync(_catalog)).Progress.WelcomeDismissed);
+
+        var path = Path.Combine(_directory, "progress.json");
+        var json = System.Text.Json.Nodes.JsonNode.Parse(await File.ReadAllTextAsync(path))!.AsObject();
+        json.Remove("welcomeDismissed");
+        await File.WriteAllTextAsync(path, json.ToJsonString());
+
+        var legacy = await store.LoadAsync(_catalog);
+        Assert.Equal(ProgressLoadStatus.Loaded, legacy.Status);
+        Assert.True(legacy.Progress.WelcomeDismissed);
+        Assert.Equal(0, legacy.Progress.BestClassic[1]);
+        Assert.Equal(RoundPhase.Explained, legacy.Progress.ActiveRound!.Phase);
+        Assert.Equal("q01", legacy.Progress.ActiveRound.PendingTermId);
+        await store.SaveAsync(legacy.Progress);
+        Assert.True((await store.LoadAsync(_catalog)).Progress.WelcomeDismissed);
+    }
+
+    [Fact]
+    public async Task RetryAndPreviousBestSurviveSaveAndLegacyRoundsStillLoad()
+    {
+        var store = new LocalProgressStore(_directory);
+        var engine = new GameEngine(_catalog);
+        engine.Progress.BestClassic[1] = 0;
+        engine.Start(1, GameMode.Classic, 1);
+        engine.Select("q04");
+        await store.SaveAsync(engine.Progress);
+        var loaded = await store.LoadAsync(_catalog);
+        Assert.Equal(ProgressLoadStatus.Loaded, loaded.Status);
+        Assert.Equal(new[] { "q01" }, loaded.Progress.ActiveRound!.RetriedClueIds);
+        Assert.True(loaded.Progress.ActiveRound.HasPreviousBestSnapshot);
+        Assert.Equal(0, loaded.Progress.ActiveRound.PreviousBest);
+
+        var path = Path.Combine(_directory, "progress.json");
+        var json = System.Text.Json.Nodes.JsonNode.Parse(await File.ReadAllTextAsync(path))!.AsObject();
+        var round = json["activeRound"]!.AsObject();
+        round.Remove("retriedClueIds");
+        round.Remove("hasPreviousBestSnapshot");
+        round.Remove("previousBest");
+        await File.WriteAllTextAsync(path, json.ToJsonString());
+
+        loaded = await store.LoadAsync(_catalog);
+        Assert.Equal(ProgressLoadStatus.Loaded, loaded.Status);
+        Assert.Empty(loaded.Progress.ActiveRound!.RetriedClueIds);
+        Assert.False(loaded.Progress.ActiveRound.HasPreviousBestSnapshot);
+        Assert.Equal(0, loaded.Progress.BestClassic[1]);
+        Assert.Equal(RoundPhase.Explained, loaded.Progress.ActiveRound.Phase);
+    }
+
+    [Fact]
     public async Task SoundSettingPersistsAndOlderSavesDefaultToOff()
     {
         var store = new LocalProgressStore(_directory);
@@ -219,6 +277,56 @@ public sealed class SaveTests : IDisposable
         Assert.Equal(95, loaded.Progress.ActiveRound!.Score);
         Assert.Equal(tiles, loaded.Progress.ActiveRound.TileIds);
         Assert.Equal(clues, loaded.Progress.ActiveRound.ClueOrder);
+    }
+
+    [Theory]
+    [InlineData(true, 6)]
+    [InlineData(false, 5)]
+    public async Task LegacyFiveLevelSavePreservesProgressAndUnlocksOnlyWhenCompleted(bool completed, int expectedUnlocked)
+    {
+        var progress = new PlayerProgress
+        {
+            HighestUnlockedLevel = 5,
+            GuidedClassicRoundPlayed = true,
+            Language = "fr-FR",
+            Theme = "Dark"
+        };
+        if (completed)
+        {
+            progress.ClassicCompletedLevels.Add(5);
+            progress.BestClassic[5] = 0;
+        }
+        var engine = new GameEngine(_catalog, progress);
+        engine.Start(5, GameMode.Classic, 42);
+        engine.Hint();
+        engine.Select(engine.CurrentClue!.Id);
+        var tiles = engine.ActiveRound!.TileIds.ToArray();
+        var clues = engine.ActiveRound.ClueOrder.ToArray();
+        var pendingId = engine.ActiveRound.PendingTermId;
+        var store = new LocalProgressStore(_directory);
+        await store.SaveAsync(progress);
+
+        var path = Path.Combine(_directory, "progress.json");
+        var json = System.Text.Json.Nodes.JsonNode.Parse(await File.ReadAllTextAsync(path))!.AsObject();
+        foreach (var level in Enumerable.Range(6, 5))
+        {
+            json["bestClassic"]!.AsObject().Remove(level.ToString());
+            json["bestFull"]!.AsObject().Remove(level.ToString());
+        }
+        await File.WriteAllTextAsync(path, json.ToJsonString());
+
+        var loaded = await store.LoadAsync(_catalog);
+        Assert.Equal(ProgressLoadStatus.Loaded, loaded.Status);
+        Assert.Equal(expectedUnlocked, loaded.Progress.HighestUnlockedLevel);
+        Assert.Equal(completed ? 0 : null, loaded.Progress.GetBestScore(5, GameMode.Classic));
+        Assert.Equal("fr-FR", loaded.Progress.Language);
+        Assert.Equal("Dark", loaded.Progress.Theme);
+        Assert.Equal(95, loaded.Progress.ActiveRound!.Score);
+        Assert.Equal(RoundPhase.Explained, loaded.Progress.ActiveRound.Phase);
+        Assert.Equal(pendingId, loaded.Progress.ActiveRound.PendingTermId);
+        Assert.Equal(tiles, loaded.Progress.ActiveRound.TileIds);
+        Assert.Equal(clues, loaded.Progress.ActiveRound.ClueOrder);
+        Assert.NotNull(new GameEngine(_catalog, loaded.Progress).Resume());
     }
 
     [Fact]

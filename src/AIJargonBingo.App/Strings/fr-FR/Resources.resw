@@ -8,6 +8,29 @@
   <data name="Glossary" xml:space="preserve"><value>Lexique</value></data>
   <data name="Progress" xml:space="preserve"><value>Progression</value></data>
   <data name="Settings" xml:space="preserve"><value>Paramètres</value></data>
+  <data name="ResumeRound" xml:space="preserve"><value>Reprendre niveau {0} · {1} · Cases trouvées : {2}</value></data>
+  <data name="PlayProgress" xml:space="preserve"><value>Niveaux terminés : {0} sur {1} · Termes trouvés : {2}</value></data>
+  <data name="UnlockRequires" xml:space="preserve"><value>Verrouillé · Termine le niveau {0} pour déverrouiller</value></data>
+  <data name="ClassicBoardStats" xml:space="preserve"><value>Cases trouvées : {0} · Points restants : {1}/100</value></data>
+  <data name="FullBoardStats" xml:space="preserve"><value>Cases trouvées : {0} sur 9 · Points restants : {1}/100</value></data>
+  <data name="ResultMistakes" xml:space="preserve"><value>Erreurs : {0}</value></data>
+  <data name="ResultBest" xml:space="preserve"><value>Meilleur score : {0}/100</value></data>
+  <data name="FirstCompletion" xml:space="preserve"><value>Premier niveau terminé !</value></data>
+  <data name="NewBest" xml:space="preserve"><value>Nouveau record personnel !</value></data>
+  <data name="NeededRetry" xml:space="preserve"><value>Plusieurs essais nécessaires</value></data>
+  <data name="WinningTile" xml:space="preserve"><value>case gagnante</value></data>
+  <data name="BackToResults" xml:space="preserve"><value>Retour aux résultats</value></data>
+  <data name="FullBoardDescription" xml:space="preserve"><value>Commence une nouvelle partie et trouve les neuf cases pour gagner.</value></data>
+  <data name="WelcomeHeading" xml:space="preserve"><value>Sauras-tu trouver le bon terme ?</value></data>
+  <data name="WelcomeIntroduction" xml:space="preserve"><value>Moi, c’est Byte. Lis mon indice et choisis la bonne case.</value></data>
+  <data name="WelcomeGoal" xml:space="preserve"><value>Aligne trois cases à l’horizontale, à la verticale ou en diagonale pour gagner.</value></data>
+  <data name="WelcomeChoose" xml:space="preserve"><value>Choisir un niveau</value></data>
+  <data name="PracticeLabel" xml:space="preserve"><value>Un essai pour découvrir le jeu · Sans perdre de points</value></data>
+  <data name="PracticeClue" xml:space="preserve"><value>Quel outil dialogue avec toi par messages ?</value></data>
+  <data name="PracticeSuccess" xml:space="preserve"><value>Bingo ! Un agent de dialogue répond à tes messages.</value></data>
+  <data name="PracticeRetry" xml:space="preserve"><value>Réessaie. Cherche un outil qui peut te répondre.</value></data>
+  <data name="HowToPlay" xml:space="preserve"><value>Comment jouer</value></data>
+  <data name="BackSettings" xml:space="preserve"><value>Retour aux paramètres</value></data>
   <data name="Sound" xml:space="preserve"><value>Sons du jeu</value></data>
   <data name="SoundOn" xml:space="preserve"><value>Activés</value></data>
   <data name="SoundOff" xml:space="preserve"><value>Désactivés</value></data>
@@ -29,18 +52,27 @@
   <data name="ReplaceMessage" xml:space="preserve"><value>Ta partie en cours sera perdue.</value></data>
   <data name="Replace" xml:space="preserve"><value>Remplacer la partie</value></data>
   <data name="KeepPlaying" xml:space="preserve"><value>Continuer à jouer</value></data>
-  <data name="BackPlay" xml:space="preserve"><value>← Jouer</value></data>
+  <data name="BackPlay" xml:space="preserve"><value>← Retour aux niveaux</value></data>
   <data name="Classic" xml:space="preserve"><value>Classique</value></data>
   <data name="FullBoard" xml:space="preserve"><value>Grille complète</value></data>
   <data name="BoardTitle" xml:space="preserve"><value>Niveau {0} · {1} · {2}</value></data>
   <data name="BoardStats" xml:space="preserve"><value>{0} sur 9 associés · Score {1}/100</value></data>
   <data name="ClassicInstructions" xml:space="preserve"><value>Aligne trois cases, même en diagonale. Erreur −10 · Aide −5.</value></data>
   <data name="FullBoardInstructions" xml:space="preserve"><value>Trouve les neuf réponses. Erreur −10 · Aide −5.</value></data>
-  <data name="ClueNumber" xml:space="preserve"><value>INDICE {0} SUR 9</value></data>
+  <data name="ClueNumber" xml:space="preserve"><value>INDICE {0}</value></data>
   <data name="Hint" xml:space="preserve"><value>Afficher l’aide (−5 points)</value></data>
   <data name="Correct" xml:space="preserve"><value>✓ Bonne réponse !</value></data>
   <data name="Incorrect" xml:space="preserve"><value>↻ Pas tout à fait. Réessaie.</value></data>
   <data name="NextClue" xml:space="preserve"><value>Indice suivant</value></data>
+  <data name="LearnMore" xml:space="preserve"><value>En savoir plus</value></data>
+  <data name="LearnLess" xml:space="preserve"><value>Fermer les détails</value></data>
+  <data name="LearningMeaning" xml:space="preserve"><value>Ce que cela signifie</value></data>
+  <data name="LearningExample" xml:space="preserve"><value>Exemple concret</value></data>
+  <data name="LearningWatchOut" xml:space="preserve"><value>À retenir</value></data>
+  <data name="LearningSource" xml:space="preserve"><value>Source</value></data>
+  <data name="LearningSourceDetails" xml:space="preserve"><value>{0}
+{1}
+Vérifié le : {2}</value></data>
   <data name="Results" xml:space="preserve"><value>Voir les résultats</value></data>
   <data name="Matched" xml:space="preserve"><value>associé</value></data>
   <data name="WrongTile" xml:space="preserve"><value>incorrect pour cet indice</value></data>
@@ -70,7 +102,7 @@
   <data name="BrowserFailed" xml:space="preserve"><value>Impossible d’ouvrir le site. Tu peux continuer à jouer.</value></data>
   <data name="Search" xml:space="preserve"><value>Rechercher un terme ou un exemple</value></data>
   <data name="NoResults" xml:space="preserve"><value>Aucun terme correspondant.</value></data>
-  <data name="SeenCount" xml:space="preserve"><value>Termes distincts rencontrés : {0} sur 45</value></data>
+  <data name="SeenCount" xml:space="preserve"><value>Termes distincts rencontrés : {0} sur {1}</value></data>
   <data name="Scores" xml:space="preserve"><value>Classique : {0} · Grille complète : {1}</value></data>
   <data name="NoScore" xml:space="preserve"><value>Non terminé</value></data>
   <data name="Language" xml:space="preserve"><value>Langue</value></data>
@@ -84,7 +116,7 @@
   <data name="Close" xml:space="preserve"><value>Fermer</value></data>
   <data name="Reset" xml:space="preserve"><value>Réinitialiser la progression</value></data>
   <data name="ResetTitle" xml:space="preserve"><value>Réinitialiser toute la progression ?</value></data>
-  <data name="ResetMessage" xml:space="preserve"><value>Les scores, les paramètres et la partie en cours seront effacés.</value></data>
+  <data name="ResetMessage" xml:space="preserve"><value>Les scores, les paramètres et la partie en cours seront effacés. L’accueil réapparaîtra.</value></data>
   <data name="Cancel" xml:space="preserve"><value>Annuler</value></data>
   <data name="SaveWarning" xml:space="preserve"><value>La progression n’a pas pu être enregistrée. Tu peux continuer à jouer, mais les changements risquent d’être perdus.</value></data>
   <data name="SaveErrorCode" xml:space="preserve"><value>Code d’erreur : {0}.</value></data>
@@ -98,9 +130,19 @@
   <data name="Level3" xml:space="preserve"><value>Mieux formuler</value></data>
   <data name="Level4" xml:space="preserve"><value>Repérer les erreurs</value></data>
   <data name="Level5" xml:space="preserve"><value>Agents IA</value></data>
+  <data name="Level6" xml:space="preserve"><value>Fonctionnement des modèles de langage</value></data>
+  <data name="Level7" xml:space="preserve"><value>De meilleures réponses avec des sources</value></data>
+  <data name="Level8" xml:space="preserve"><value>Données et vie privée</value></data>
+  <data name="Level9" xml:space="preserve"><value>Évaluer les réponses de l’IA</value></data>
+  <data name="Level10" xml:space="preserve"><value>Les agents en pratique</value></data>
   <data name="Description1" xml:space="preserve"><value>Associe chaque terme à sa définition.</value></data>
   <data name="Description2" xml:space="preserve"><value>Choisis le bon outil pour chaque tâche.</value></data>
   <data name="Description3" xml:space="preserve"><value>Transforme une demande vague en consigne claire.</value></data>
   <data name="Description4" xml:space="preserve"><value>Vérifie les sources et repère les erreurs.</value></data>
   <data name="Description5" xml:space="preserve"><value>Découvre comment les agents utilisent des outils.</value></data>
+  <data name="Description6" xml:space="preserve"><value>Découvre comment les modèles de langage traitent et produisent du texte.</value></data>
+  <data name="Description7" xml:space="preserve"><value>Découvre la recherche, l’ancrage et leurs limites.</value></data>
+  <data name="Description8" xml:space="preserve"><value>Apprends à mieux protéger les informations.</value></data>
+  <data name="Description9" xml:space="preserve"><value>Examine les réponses et découvre leur évaluation.</value></data>
+  <data name="Description10" xml:space="preserve"><value>Explore les actions d’outils, le contrôle et la vérification.</value></data>
 </root>

@@ -3,6 +3,9 @@
 These are unedited PNG window captures of the native WinUI app, not HTML
 mockups or generated UI. Open a numbered image at full size for readable text.
 
+This tour shows the earlier five-level design. See
+[current screenshots](../current/README.md) for the present interface.
+
 ## Capture conditions
 
 - App source: `1c464e9ad200004314e0bcafad8dc7dc19e0ebd3` (main, including

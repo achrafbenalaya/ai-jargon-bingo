@@ -47,6 +47,7 @@ public class GameEngineTests
         Assert.False(engine.Next());
         Assert.Equal(SelectionOutcome.Incorrect, engine.Select("q04"));
         Assert.Equal(90, engine.Score);
+        Assert.Equal(new[] { "q01" }, engine.ActiveRound!.RetriedClueIds);
         Assert.Equal(RoundPhase.Explained, engine.ActiveRound!.Phase);
         Assert.Equal("q04", engine.FeedbackQuestion!.Id);
         Assert.Equal(SelectionOutcome.Ignored, engine.Select("q05"));
@@ -56,6 +57,7 @@ public class GameEngineTests
         Assert.Equal(RoundPhase.Asking, engine.ActiveRound.Phase);
         Assert.Equal(SelectionOutcome.Ignored, engine.Select("q04"));
         Assert.Equal(90, engine.Score);
+        Assert.Equal(new[] { "q01" }, engine.ActiveRound.RetriedClueIds);
 
         Assert.True(engine.Hint());
         Assert.Equal(85, engine.Score);
@@ -102,13 +104,43 @@ public class GameEngineTests
                 if (index < lineIds.Length - 1)
                 {
                     Assert.False(engine.IsWin());
+                    Assert.Empty(engine.WinningPositions());
                     Assert.True(engine.Next());
                 }
             }
 
             Assert.True(engine.IsWin());
+            Assert.Equal(line, engine.WinningPositions());
             Assert.True(engine.SeeResults());
         }
+    }
+
+    [Fact]
+    public void AFinalTileCanCompleteTwoLinesButResultsCommitOnlyOnce()
+    {
+        var tileOrder = Catalog.GetLevel(1).Select(question => question.Id).ToArray();
+        var positions = new[] { 0, 2, 6, 8, 4 };
+        var firstClues = positions.Select(position => tileOrder[position]).ToArray();
+        var clueOrder = firstClues.Concat(tileOrder.Except(firstClues, StringComparer.Ordinal)).ToArray();
+        var engine = CreatePermutationEngine(tileOrder, clueOrder, 1);
+        engine.Start(1, GameMode.Classic, seed: 1);
+
+        for (var index = 0; index < firstClues.Length; index++)
+        {
+            Assert.Equal(SelectionOutcome.Correct, engine.Select(firstClues[index]));
+            if (index < firstClues.Length - 1)
+            {
+                Assert.False(engine.IsWin());
+                Assert.True(engine.Next());
+            }
+        }
+
+        Assert.True(engine.IsWin());
+        Assert.Equal(new[] { 0, 4, 8 }, engine.WinningPositions());
+        Assert.True(engine.SeeResults());
+        Assert.False(engine.SeeResults());
+        Assert.Equal(100, engine.Progress.GetBestScore(1, GameMode.Classic));
+        Assert.Equal(2, engine.Progress.HighestUnlockedLevel);
     }
 
     [Fact]
@@ -145,6 +177,7 @@ public class GameEngineTests
             else
             {
                 Assert.True(engine.IsWin());
+                Assert.Equal(Enumerable.Range(0, 9), engine.WinningPositions());
             }
         }
 
@@ -182,17 +215,19 @@ public class GameEngineTests
         Assert.Null(engine.Progress.GetBestScore(2, GameMode.Classic));
     }
 
-    [Fact]
-    public void LevelFiveCompletionDoesNotUnlockLevelSix()
+    [Theory]
+    [InlineData(5, 6)]
+    [InlineData(10, null)]
+    public void ClassicCompletionRespectsLevelBoundaries(int level, int? nextLevel)
     {
-        var levelIds = Catalog.GetLevel(5).Select(question => question.Id).ToArray();
+        var levelIds = Catalog.GetLevel(level).Select(question => question.Id).ToArray();
         var progress = new PlayerProgress
         {
-            HighestUnlockedLevel = QuestionCatalog.LevelCount,
+            HighestUnlockedLevel = level,
             GuidedClassicRoundPlayed = true
         };
-        var engine = CreatePermutationEngine(levelIds, levelIds, 5, progress);
-        engine.Start(5, GameMode.Classic, seed: 17);
+        var engine = CreatePermutationEngine(levelIds, levelIds, level, progress);
+        engine.Start(level, GameMode.Classic, seed: 17);
 
         foreach (var id in levelIds.Take(3))
         {
@@ -205,9 +240,12 @@ public class GameEngineTests
 
         Assert.True(engine.IsWin());
         Assert.True(engine.SeeResults());
-        Assert.Equal(5, progress.HighestUnlockedLevel);
-        Assert.Null(progress.GetNextLevelAfterClassicCompletion(5));
-        Assert.Throws<ArgumentOutOfRangeException>(() => engine.Start(6, GameMode.Classic, seed: 1));
+        Assert.Equal(nextLevel ?? level, progress.HighestUnlockedLevel);
+        Assert.Equal(nextLevel, progress.GetNextLevelAfterClassicCompletion(level));
+        if (nextLevel is null)
+            Assert.Throws<ArgumentOutOfRangeException>(() => engine.Start(11, GameMode.Classic, seed: 1));
+        else
+            Assert.NotNull(new GameEngine(Catalog, progress).Start(nextLevel.Value, GameMode.Classic, seed: 1));
     }
 
     [Fact]
@@ -260,6 +298,8 @@ public class GameEngineTests
         Assert.Equal(100, engine.Progress.GetBestScore(1, GameMode.Classic));
 
         var replay = engine.Start(1, GameMode.Classic, seed: 21);
+        Assert.True(replay.HasPreviousBestSnapshot);
+        Assert.Equal(100, replay.PreviousBest);
         do
         {
             Assert.True(engine.Hint());

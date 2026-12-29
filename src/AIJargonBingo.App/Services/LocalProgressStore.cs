@@ -62,6 +62,12 @@ public sealed class LocalProgressStore(string directory)
             if (progress is null || !IsValidProgress(progress, catalog))
                 throw new JsonException("Invalid progress values.");
 
+            if (!root.TryGetProperty("welcomeDismissed", out _))
+                progress.WelcomeDismissed = true;
+
+            if (progress.ClassicCompletedLevels.Contains(5))
+                progress.HighestUnlockedLevel = Math.Max(progress.HighestUnlockedLevel, 6);
+
             if (savedRound.ValueKind != JsonValueKind.Null)
             {
                 string[] roundFields = ["level", "mode", "seed", "tileIds", "clueOrder", "currentClueIndex",
