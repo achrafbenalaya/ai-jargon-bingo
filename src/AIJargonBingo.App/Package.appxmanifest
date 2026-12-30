@@ -9,15 +9,15 @@
   IgnorableNamespaces="uap uap10 rescap">
 
   <Identity
-    Name="1E5CC810-7539-4409-8E95-452F49CB9BD3"
-    Publisher="CN=AppPublisher"
+    Name="19050AchrafBenAlaya.ai-jargon-bingo"
+    Publisher="CN=FAC4C606-EAA8-4EE8-90EF-8BE1E2BE57B8"
     Version="1.0.0.0" />
 
   <mp:PhoneIdentity PhoneProductId="1E5CC810-7539-4409-8E95-452F49CB9BD3" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
   <Properties>
     <DisplayName>AIJargonBingo.App</DisplayName>
-    <PublisherDisplayName>AppPublisher</PublisherDisplayName>
+    <PublisherDisplayName>Achraf Ben Alaya</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
     <uap10:PackageIntegrity>
       <uap10:Content Enforcement="on"/>
