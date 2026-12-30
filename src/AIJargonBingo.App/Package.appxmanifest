@@ -16,7 +16,7 @@
   <mp:PhoneIdentity PhoneProductId="1E5CC810-7539-4409-8E95-452F49CB9BD3" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
   <Properties>
-    <DisplayName>AIJargonBingo.App</DisplayName>
+    <DisplayName>ai-jargon-bingo</DisplayName>
     <PublisherDisplayName>Achraf Ben Alaya</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
     <uap10:PackageIntegrity>
@@ -38,7 +38,7 @@
       Executable="$targetnametoken$.exe"
       EntryPoint="$targetentrypoint$">
       <uap:VisualElements
-        DisplayName="AIJargonBingo.App"
+        DisplayName="ai-jargon-bingo"
         Description="AIJargonBingo.App"
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
