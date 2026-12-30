@@ -68,14 +68,18 @@ Settings and progress are stored in `progress.json` in the app's local profile.
 Gameplay sends nothing to a server. Sharing happens only when you choose it.
 See the [draft privacy text](docs/release-readiness.md#draft-privacy-text--review-before-publication).
 
+The Partner Center identity differs from the earlier development identity.
+Windows uses a separate app profile for the new identity; old saves are not
+automatically migrated and remain in the old profile.
+
 ## Known limitations
 
 - The questions, sources and French text have not had a qualified independent
   review.
 - Narrator, high contrast, reduced motion, 200% text size, touch and
   disconnected offline use have not been verified.
-- The package is unsigned, uses a placeholder publisher and is not ready for
-  Microsoft Store submission. See [release readiness](docs/release-readiness.md).
+- The package is unsigned and is not ready for Microsoft Store submission.
+  See [release readiness](docs/release-readiness.md).
 
 ## Sounds
 

@@ -1,8 +1,23 @@
 # Release readiness — draft
 
-This is not a Store submission or an approved legal notice. The release identity,
-publisher, support contact, public privacy-policy URL and final listing have not
-been supplied. Do not publish until the open decisions and checks below are resolved.
+This is not a Store submission or an approved legal notice. The Partner Center
+identity has been supplied and applied; the support contact, public privacy-policy
+URL and final listing have not. Do not publish until the open decisions and checks
+below are resolved.
+
+## Partner Center identity
+
+- Package name: `19050AchrafBenAlaya.ai-jargon-bingo`
+- Publisher: `CN=FAC4C606-EAA8-4EE8-90EF-8BE1E2BE57B8`
+- Publisher display name: `Achraf Ben Alaya`
+- Store ID: `9N4FMWR69W68`; no Store link is enabled before the listing is live
+  and verified.
+- Package version: `1.0.0.0`; its availability in Partner Center has not been
+  checked.
+
+This identity differs from the previous development package. Windows keeps its
+local data in a separate app profile: the older profile is not overwritten, but
+its saves are not automatically migrated to the new identity.
 
 ## Current version: ten levels
 
@@ -78,8 +93,8 @@ do not verify the current one.
 
 ## Release blockers and decisions
 
-1. Provide the actual reserved Store identity, matching publisher, display name,
-   version and support contact. Do not use the template values as production identity.
+1. Verify the supplied Store identity and version in Partner Center, and provide
+   the support contact. Sign and validate the final package before distribution.
 2. Publish and verify the actual privacy policy at a stable public URL; it is
    **not published for now**. Supply the real URL to the Store. The app currently
    links to a localized in-app notice, not a published policy.
@@ -292,8 +307,8 @@ nécessiter une connexion Internet ou un compte.
   was removed. The app now uses WinUI and Runtime component packages rather
   than the full metapackage, removing the Windows AI/ML packages and binaries.
   WinUI's WebView2 SDK interop/loader remains, but no browser executable,
-  WebView control, or browser process use is present. The package is unsigned,
-  uses placeholder identity values and has not passed Store certification.
+  WebView control, or browser process use is present. The package is unsigned
+  and has not passed Store certification.
 
 ## Draft privacy text — review before publication
 
